@@ -1,0 +1,97 @@
+{
+  "schema": "umbra.osint.expansion.v1.0",
+  "mode": "live",
+  "generated_at": "2026-12-28T15:09:31.863593+00:00",
+  "status": "SUCCESS",
+  "coords": {
+    "lat": -6.9175,
+    "lon": 107.6191
+  },
+  "fusion": {
+    "expansion_score": 69,
+    "active_layers": [
+      "N_copernicus_stac",
+      "O_air_quality",
+      "P_nvd_cve",
+      "Q_jdih_regulation"
+    ],
+    "layer_count": 4,
+    "layers": [
+      {
+        "layer": "M_nasa_firms",
+        "status": "skipped_missing_key",
+        "note": "Set NASA_FIRMS_MAP_KEY env var to activate live VIIRS thermal feed.",
+        "hotspots": 0
+      },
+      {
+        "layer": "N_copernicus_stac",
+        "status": "ok",
+        "confidence": "C1",
+        "scene_count": 3,
+        "latest_scenes": [
+          {
+            "id": "S2A_48MYT_20261226_1_L2A",
+            "datetime": "2026-12-26T03:19:52.736000Z",
+            "cloud_cover": 99.026287
+          },
+          {
+            "id": "S2A_48MZT_20261226_1_L2A",
+            "datetime": "2026-12-26T03:19:47.875000Z",
+            "cloud_cover": 99.741167
+          },
+          {
+            "id": "S2B_48MYT_20261226_0_L2A",
+            "datetime": "2026-12-26T03:10:02.718000Z",
+            "cloud_cover": 98.800325
+          }
+        ]
+      },
+      {
+        "layer": "O_air_quality",
+        "status": "ok",
+        "confidence": "C1",
+        "pm2_5": 101.5,
+        "pm10": 102.0,
+        "us_aqi": 144,
+        "time": "2026-12-28T15:00"
+      },
+      {
+        "layer": "P_nvd_cve",
+        "status": "ok",
+        "confidence": "C1",
+        "keyword": "headscale",
+        "total_results": 2,
+        "sample": [
+          {
+            "id": "CVE-2023-47390",
+            "published": "2023-11-11T18:15:14.683"
+          },
+          {
+            "id": "CVE-2026-46484",
+            "published": "2026-06-08T20:17:01.437"
+          }
+        ]
+      },
+      {
+        "layer": "Q_jdih_regulation",
+        "status": "ok",
+        "confidence": "C2",
+        "reachable": 1,
+        "checks": [
+          {
+            "url": "https://peraturan.bpk.go.id/",
+            "status": "error",
+            "error": "HTTP Error 403: Forbidden"
+          },
+          {
+            "url": "https://jdih.komdigi.go.id/",
+            "status": 200,
+            "last_modified": null,
+            "etag": null,
+            "content_type": "text/html; charset=UTF-8"
+          }
+        ]
+      }
+    ]
+  }
+}
