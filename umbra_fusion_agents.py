@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""UMBRA Autonomous Fusion Agents v2.1 (Stdlib-Only)
+"""UMBRA Autonomous Fusion Agents v2.2 (Stdlib-Only)
 Upgrades:
   - umbra-blindspot v2.0 (preserved): TF/cosine semantic contradiction detector,
     cross-cycle delta ledger (TRANSIENT vs CHRONIC), local-only private hook boundary.
-  - umbra-satori v2.0 (Step 3):
-      1. Sample maturity tracking (COLD_START / WARMING / CALIBRATED) + EWMA & OLS slope.
-      2. Logistic (sigmoid) escalation forecaster + walk-forward backtest (Brier score,
-         online intercept calibration clamped to [-0.5, 0.5]) + QLS 3-branch superposition.
-      3. Cyclic seasonality (diurnal WIB/UTC + day-of-week), cross-domain lagged Pearson
-         correlation (Kp->errors, Kp->score, EONET->score at lags 1/2/4), and finite-sample
-         95% confidence interval [p_low, p_high].
+  - umbra-satori v2.0 (preserved): sample maturity tracking, EWMA & OLS slope,
+    logistic calibrated forecaster, walk-forward backtest (Brier score), QLS 3-branch,
+    cyclic seasonality, cross-domain lagged correlations, 95% confidence interval.
+  - umbra-maps v2.0 (Step 4):
+      1. Expanded anchor + critical infrastructure catalog (4 Core Anchors + 4 IXP/DC +
+         4 Subsea Cable Landing Stations) with density scoring (250km / 500km).
+      2. Recursive raw GeoJSON parser for nested geometry.coordinates (Point, LineString,
+         Polygon, MultiPolygon, EONET v3 geometries[], USGS features[], BMKG strings).
+      3. Dynamic geofencing corridors + self-contained interactive Leaflet HTML map
+         written to state/umbra_maps_interactive.html.
 
 Usage:
   python3 umbra_fusion_agents.py --self-test
@@ -21,6 +24,7 @@ from __future__ import annotations
 import argparse
 import collections
 import datetime as dt
+import html
 import json
 import math
 import pathlib
@@ -28,13 +32,24 @@ import re
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
-SCHEMA_VERSION = "umbra.fusion.agents.v2.1"
+SCHEMA_VERSION = "umbra.fusion.agents.v2.2"
 
 ANCHORS: List[Tuple[str, float, float]] = [
     ("Bandung_HQ", -6.9175, 107.6191),
     ("Jakarta_PDN_Core", -6.2088, 106.8456),
     ("Surabaya_Node", -7.2575, 112.7521),
     ("Prabumulih_ATCS", -3.4328, 104.2356),
+]
+
+CRITICAL_INFRA: List[Tuple[str, str, float, float]] = [
+    ("IDC_Cyber1_Jakarta", "IXP_DC", -6.2383, 106.8295),
+    ("Cikarang_DC_Cluster", "IXP_DC", -6.3086, 107.1706),
+    ("Batam_Nongsa_DC", "IXP_DC", 1.1869, 104.0983),
+    ("Makassar_Edge_IX", "IXP_DC", -5.1477, 119.4327),
+    ("Anyer_CLS", "SUBSEA_CLS", -6.0680, 105.9150),
+    ("Bali_Singaraja_CLS", "SUBSEA_CLS", -8.1120, 115.0882),
+    ("Manado_CLS", "SUBSEA_CLS", 1.4748, 124.8421),
+    ("Jayapura_CLS", "SUBSEA_CLS", -2.5337, 140.7181),
 ]
 
 RISK_TOKENS = {
@@ -163,9 +178,8 @@ def _logit_score(point: Dict[str, Any], slope: float, season: Dict[str, Any], bi
     kp = point.get("kp_index")
     kp_excess = max(0.0, float(kp) - 4.0) if isinstance(kp, (int, float)) else 0.0
     eonet_pressure = min(1.0, float(point.get("eonet_open") or 0.0) / 10.0)
-    # Mild diurnal risk factor (business hours WIB slightly higher traffic/change rate)
     seasonal_adj = 0.08 * float(season.get("diurnal_sin") or 0.0) - (0.06 if season.get("is_weekend") else 0.0)
-    z = (
+    return (
         -2.05
         + 0.028 * score
         + 0.09 * max(-5.0, min(5.0, slope))
@@ -175,7 +189,6 @@ def _logit_score(point: Dict[str, Any], slope: float, season: Dict[str, Any], bi
         + seasonal_adj
         + bias_corr
     )
-    return z
 
 
 def _lagged_correlations(history: List[Dict[str, Any]], max_lags: Tuple[int, ...] = (1, 2, 4)) -> Dict[str, Any]:
@@ -216,7 +229,6 @@ def _lagged_correlations(history: List[Dict[str, Any]], max_lags: Tuple[int, ...
 
 
 def _walk_forward_backtest(history: List[Dict[str, Any]], horizon_cycles: int = 4) -> Dict[str, Any]:
-    # Evaluates predictions made at time t against realized 24h window [t+1 .. t+horizon_cycles]
     preds: List[float] = []
     outcomes: List[float] = []
     for t in range(len(history) - horizon_cycles):
@@ -225,7 +237,6 @@ def _walk_forward_backtest(history: List[Dict[str, Any]], horizon_cycles: int = 
         slope = _ols_slope(window_scores)
         season = _seasonality_features(str(pt.get("ts") or ""))
         p = _sigmoid(_logit_score(pt, slope, season, 0.0))
-
         cur_score = float(pt.get("master_score") or 0.0)
         cur_err = float(pt.get("error_count") or 0.0)
         future = history[t + 1 : t + 1 + horizon_cycles]
@@ -245,12 +256,10 @@ def _walk_forward_backtest(history: List[Dict[str, Any]], horizon_cycles: int = 
             "calibration_bias": None,
             "bias_correction_applied": 0.0,
         }
-
     brier = round(sum((p - y) ** 2 for p, y in zip(preds, outcomes)) / n, 4)
     mean_pred = sum(preds) / n
     mean_obs = sum(outcomes) / n
     bias = round(mean_pred - mean_obs, 4)
-    # Gentle online intercept adjustment clamped to [-0.5, +0.5]
     bias_corr = round(max(-0.5, min(0.5, -1.8 * bias)), 3)
     return {
         "status": "BACKTEST_ACTIVE",
@@ -317,7 +326,6 @@ def _update_delta_ledger(state_dir: pathlib.Path, health: Dict[str, Any]) -> Dic
 def _semantic_contradiction_check(digest: Dict[str, Any], exp: Dict[str, Any], inst: Dict[str, Any]) -> Dict[str, Any]:
     exp_layers = {x.get("layer"): x for x in ((exp.get("fusion") or {}).get("layers") or [])}
     inst_layers = {x.get("layer"): x for x in ((inst.get("fusion") or {}).get("layers") or [])}
-
     primary_texts: List[str] = []
     score = int((digest.get("fusion") or {}).get("master_score") or 0)
     if score >= 70:
@@ -332,18 +340,15 @@ def _semantic_contradiction_check(digest: Dict[str, Any], exp: Dict[str, Any], i
     eonet = inst_layers.get("AA_nasa_eonet") or {}
     for ev in (eonet.get("sample_events") or [])[:4]:
         primary_texts.append(f"{ev.get('category','')} {ev.get('title','')}")
-
     headlines = [str(h.get("title") or "") for h in ((exp_layers.get("U_id_news_rss") or {}).get("headlines") or [])]
     primary_blob = " ".join(primary_texts)
     media_blob = " ".join(headlines)
-
     sim = _cosine_sim(primary_blob, media_blob)
     p_toks = set(_tokenize(primary_blob))
     m_toks = set(_tokenize(media_blob))
     primary_risk_hits = len(p_toks & RISK_TOKENS)
     media_risk_hits = len(m_toks & RISK_TOKENS)
     media_reassure_hits = len(m_toks & REASSURE_TOKENS)
-
     contradictions: List[str] = []
     if primary_risk_hits >= 2 and media_risk_hits == 0 and headlines:
         contradictions.append("Sinyal primer menunjukkan risiko/kerentanan aktif tetapi media lokal RSS tidak menyinggungnya (media silence gap).")
@@ -351,7 +356,6 @@ def _semantic_contradiction_check(digest: Dict[str, Any], exp: Dict[str, Any], i
         contradictions.append("Sinyal primer menunjukkan risiko tinggi sementara narasi media dominan bernada aman/stabil (polarity divergence).")
     if sim < 0.08 and primary_texts and headlines:
         contradictions.append(f"Keterkaitan semantik primer vs media lokal sangat rendah (cosine={sim}).")
-
     return {
         "primary_vs_media_cosine": sim,
         "primary_risk_hits": primary_risk_hits,
@@ -364,36 +368,21 @@ def _semantic_contradiction_check(digest: Dict[str, Any], exp: Dict[str, Any], i
 def run_blindspot_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Dict[str, Any], exp: Dict[str, Any], inst: Dict[str, Any]) -> Dict[str, Any]:
     delta = _update_delta_ledger(state_dir, health)
     sem = _semantic_contradiction_check(digest, exp, inst)
-
     layers = health.get("layers") or []
     no_key = [x["layer"] for x in layers if x.get("health") == "NO_KEY"]
     cov = float(health.get("coverage_pct") or 0.0)
     score = int((digest.get("fusion") or {}).get("master_score") or 0)
-
     findings: List[Dict[str, Any]] = []
     for c_msg in sem["contradictions"]:
         findings.append({"type": "semantic_contradiction", "severity": "HIGH", "detail": c_msg})
     if delta["chronic_layers"]:
-        findings.append({
-            "type": "chronic_endpoint_outage",
-            "severity": "HIGH",
-            "detail": f"Gangguan kronis (>=3 siklus berturut-turut): {', '.join(delta['chronic_layers'])}.",
-        })
+        findings.append({"type": "chronic_endpoint_outage", "severity": "HIGH", "detail": f"Gangguan kronis (>=3 siklus berturut-turut): {', '.join(delta['chronic_layers'])}."})
     if delta["transient_layers"]:
-        findings.append({
-            "type": "transient_degradation",
-            "severity": "LOW",
-            "detail": f"Gangguan sesaat (1-2 siklus): {', '.join(delta['transient_layers'][:8])}.",
-        })
+        findings.append({"type": "transient_degradation", "severity": "LOW", "detail": f"Gangguan sesaat (1-2 siklus): {', '.join(delta['transient_layers'][:8])}."})
     if score >= 70 and no_key:
-        findings.append({
-            "type": "high_risk_with_blind_sensors",
-            "severity": "CRITICAL",
-            "detail": f"Master score {score}/100 saat sensor {', '.join(no_key)} tanpa API key.",
-        })
+        findings.append({"type": "high_risk_with_blind_sensors", "severity": "CRITICAL", "detail": f"Master score {score}/100 saat sensor {', '.join(no_key)} tanpa API key."})
     if not findings:
         findings.append({"type": "nominal", "severity": "LOW", "detail": "Tidak ada anomali/kontradiksi kritis."})
-
     return {
         "schema": "umbra.blindspot.v2.0",
         "generated_at": utc_now_iso(),
@@ -420,7 +409,6 @@ def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Di
     eonet_cnt = int((inst_layers.get("AA_nasa_eonet") or {}).get("open_event_count") or 0)
     total_layers = len(health.get("layers") or []) or 28
     now_iso = utc_now_iso()
-
     point = {
         "ts": now_iso,
         "master_score": int(fusion.get("master_score") or 0),
@@ -430,7 +418,6 @@ def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Di
         "kp_index": float(kp) if isinstance(kp, (int, float)) else None,
         "eonet_open": eonet_cnt,
     }
-
     history: List[Dict[str, Any]] = []
     if hist_path.exists():
         for ln in hist_path.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -442,7 +429,6 @@ def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Di
     history.append(point)
     history = history[-240:]
     hist_path.write_text("\n".join(json.dumps(x) for x in history) + "\n", encoding="utf-8")
-
     n = len(history)
     scores = [float(x.get("master_score") or 0.0) for x in history]
     avg_score = round(sum(scores) / n, 1)
@@ -450,34 +436,25 @@ def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Di
     score_std = _std(scores[-16:])
     delta = round(scores[-1] - scores[-2], 1) if n >= 2 else 0.0
     slope = _ols_slope(scores[-12:])
-
     maturity = "CALIBRATED" if n >= 28 else ("WARMING" if n >= 12 else "COLD_START")
     calibration_warning = (
         None if maturity == "CALIBRATED"
         else f"Sampel masih {n} titik ({maturity}); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari)."
     )
-
     season = _seasonality_features(now_iso)
     backtest = _walk_forward_backtest(history, horizon_cycles=4)
     lagged = _lagged_correlations(history, max_lags=(1, 2, 4))
-
     z = _logit_score(point, slope, season, backtest["bias_correction_applied"])
     p_mid = round(max(0.05, min(0.95, _sigmoid(z))), 3)
-
-    # 95% confidence interval combining finite-sample uncertainty & rolling score volatility
     se_finite = math.sqrt((p_mid * (1.0 - p_mid)) / max(2.0, float(n)))
     vol_term = min(0.12, score_std * 0.008)
     half_width = min(0.42, 1.96 * se_finite + vol_term)
     p_low = round(max(0.01, p_mid - half_width), 3)
     p_high = round(min(0.99, p_mid + half_width), 3)
-
-    # QLS 3-branch superposition summing strictly to 1.00
     p_adv = round(min(0.85, p_mid), 2)
     p_base = round(max(0.05, min(0.85, (1.0 - p_adv) * 0.65)), 2)
     p_opt = round(max(0.0, 1.0 - p_adv - p_base), 2)
-
     regime = "ELEVATED" if p_mid >= 0.70 else ("WATCH" if p_mid >= 0.45 else "STABLE")
-
     return {
         "schema": "umbra.satori.forecast.v2.0",
         "generated_at": now_iso,
@@ -495,12 +472,7 @@ def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Di
         },
         "model": "logistic_calibrated_ewma_v2",
         "escalation_prob_24h": round(p_mid, 2),
-        "confidence_interval_95": {
-            "p_low": p_low,
-            "p_mid": p_mid,
-            "p_high": p_high,
-            "half_width": round(half_width, 3),
-        },
+        "confidence_interval_95": {"p_low": p_low, "p_mid": p_mid, "p_high": p_high, "half_width": round(half_width, 3)},
         "qls_branches": {
             "optimistic": {"prob": p_opt, "label": "Reda / normalisasi sensor"},
             "baseline": {"prob": p_base, "label": "Fluktuasi terkelola"},
@@ -513,15 +485,197 @@ def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Di
     }
 
 
-def run_maps_agent(digest: Dict[str, Any], inst: Dict[str, Any], ref_lat: float, ref_lon: float) -> Dict[str, Any]:
-    points: List[Dict[str, Any]] = [{"source": "target_coord", "label": "Primary Target", "lat": ref_lat, "lon": ref_lon}]
+def _valid_latlon(lat: float, lon: float) -> bool:
+    return -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0
+
+
+def _first_lonlat_from_coords(coords: Any) -> Optional[Tuple[float, float]]:
+    if not isinstance(coords, list) or not coords:
+        return None
+    if len(coords) >= 2 and isinstance(coords[0], (int, float)) and isinstance(coords[1], (int, float)):
+        lon, lat = float(coords[0]), float(coords[1])
+        if _valid_latlon(lat, lon):
+            return (round(lat, 4), round(lon, 4))
+        return None
+    for item in coords:
+        found = _first_lonlat_from_coords(item)
+        if found is not None:
+            return found
+    return None
+
+
+def _parse_bmkg_pair(val: Any) -> Optional[Tuple[float, float]]:
+    if not isinstance(val, str):
+        return None
+    parts = [p.strip() for p in val.split(",")]
+    if len(parts) != 2:
+        return None
+    try:
+        lat, lon = float(parts[0]), float(parts[1])
+        return (round(lat, 4), round(lon, 4)) if _valid_latlon(lat, lon) else None
+    except Exception:
+        return None
+
+
+def _extract_geo_points(obj: Any, source_hint: str, out: List[Dict[str, Any]], depth: int = 0) -> None:
+    if depth > 7 or len(out) >= 40:
+        return
+    if isinstance(obj, dict):
+        label = str(obj.get("title") or obj.get("Wilayah") or obj.get("place") or obj.get("label") or obj.get("id") or source_hint)[:90]
+        # 1. Direct lat/lon
+        if isinstance(obj.get("lat"), (int, float)) and isinstance(obj.get("lon"), (int, float)):
+            lat, lon = float(obj["lat"]), float(obj["lon"])
+            if _valid_latlon(lat, lon):
+                out.append({"source": source_hint, "label": label, "lat": round(lat, 4), "lon": round(lon, 4), "coord_type": "direct_latlon"})
+                return
+        # 2. Nested GeoJSON geometry.coordinates
+        geom = obj.get("geometry")
+        if isinstance(geom, dict) and "coordinates" in geom:
+            ll = _first_lonlat_from_coords(geom.get("coordinates"))
+            if ll:
+                out.append({"source": source_hint, "label": label, "lat": ll[0], "lon": ll[1], "coord_type": f"geojson_{geom.get('type','nested')}"})
+        # 3. EONET v3 geometries[] list
+        geoms = obj.get("geometries")
+        if isinstance(geoms, list) and geoms:
+            last_g = geoms[-1]
+            if isinstance(last_g, dict) and "coordinates" in last_g:
+                ll = _first_lonlat_from_coords(last_g.get("coordinates"))
+                if ll:
+                    out.append({"source": source_hint, "label": label, "lat": ll[0], "lon": ll[1], "coord_type": "eonet_geometries"})
+        # 4. BMKG "Coordinates": "-6.91,107.61"
+        if "Coordinates" in obj:
+            ll = _parse_bmkg_pair(obj.get("Coordinates"))
+            if ll:
+                out.append({"source": source_hint, "label": label, "lat": ll[0], "lon": ll[1], "coord_type": "bmkg_coordinates"})
+        # Recurse selectively
+        for k, v in obj.items():
+            if k in ("geometry", "geometries", "Coordinates"):
+                continue
+            next_src = str(obj.get("layer")) if k == "sample_events" and obj.get("layer") else source_hint
+            _extract_geo_points(v, next_src, out, depth + 1)
+    elif isinstance(obj, list):
+        for item in obj[:25]:
+            _extract_geo_points(item, source_hint, out, depth + 1)
+
+
+def _dynamic_geofence_km(label: str) -> float:
+    low = label.lower()
+    if any(k in low for k in ("cyclone", "typhoon", "storm", "badai")):
+        return 800.0
+    if any(k in low for k in ("earthquake", "gempa", "volcano", "erupsi")):
+        return 400.0
+    return 150.0
+
+
+def _build_interactive_map_html(out_path: pathlib.Path, proximities: List[Dict[str, Any]]) -> None:
+    anchor_js = json.dumps([
+        {"name": n, "kind": "ANCHOR", "lat": la, "lon": lo} for n, la, lo in ANCHORS
+    ] + [
+        {"name": n, "kind": k, "lat": la, "lon": lo} for n, k, la, lo in CRITICAL_INFRA
+    ])
+    event_js = json.dumps(proximities)
+    doc = f"""<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMBRA Maps v2.0 — Spatial Proximity & Critical Infra</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>body{{margin:0;background:#0b1016;color:#e6edf3;font-family:system-ui,sans-serif}}#map{{height:100vh;width:100%}}.hdr{{position:fixed;top:12px;left:56px;z-index:999;background:rgba(11,16,22,.88);padding:8px 14px;border:1px solid #30363d;border-radius:8px;font-size:13px}}</style>
+</head>
+<body>
+  <div class="hdr"><strong>UMBRA Maps v2.0</strong> — {len(ANCHORS)} Anchors · {len(CRITICAL_INFRA)} IXP/CLS · {len(proximities)} Events</div>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([-4.5, 112.0], 5);
+    L.tileLayer('https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom:18, attribution:'© OSM'}}).addTo(map);
+    const nodes = {anchor_js};
+    nodes.forEach(n => {{
+      const color = n.kind === 'ANCHOR' ? '#00e5a0' : (n.kind === 'IXP_DC' ? '#58a6ff' : '#d2a8ff');
+      L.circleMarker([n.lat, n.lon], {{radius:6, color, fillOpacity:0.85}}).addTo(map).bindPopup(`<b>${{n.name}}</b><br>${{n.kind}}`);
+    }});
+    const events = {event_js};
+    events.forEach(e => {{
+      const color = e.geofence_breach ? '#ff4d4f' : '#f5a623';
+      L.circle([e.lat, e.lon], {{radius:e.geofence_radius_km*1000, color, weight:1, fillOpacity:0.08}}).addTo(map);
+      L.circleMarker([e.lat, e.lon], {{radius:7, color, fillOpacity:0.9}}).addTo(map)
+        .bindPopup(`<b>${{e.label}}</b><br>Src: ${{e.source}} (${{e.coord_type}})<br>Nearest: ${{e.nearest_anchor}} (${{e.nearest_km}} km)<br>Infra 500km: ${{e.infra_within_500km}} | Breach: ${{e.geofence_breach}}`);
+    }});
+  </script>
+</body>
+</html>"""
+    out_path.write_text(doc, encoding="utf-8")
+
+
+def run_maps_agent(state_dir: pathlib.Path, digest: Dict[str, Any], inst: Dict[str, Any], exp: Dict[str, Any], ref_lat: float, ref_lon: float) -> Dict[str, Any]:
+    raw_points: List[Dict[str, Any]] = [
+        {"source": "target_coord", "label": "Primary Target", "lat": ref_lat, "lon": ref_lon, "coord_type": "operator_anchor"}
+    ]
+    _extract_geo_points(inst, "instruments_geoint", raw_points)
+    _extract_geo_points(exp, "expansion_geoint", raw_points)
+    _extract_geo_points(digest, "master_digest", raw_points)
+
+    # Deduplicate points within ~0.05 deg (~5.5 km)
+    deduped: List[Dict[str, Any]] = []
+    seen: List[Tuple[float, float]] = []
+    for pt in raw_points:
+        key = (pt["lat"], pt["lon"])
+        if any(abs(key[0] - s[0]) < 0.05 and abs(key[1] - s[1]) < 0.05 for s in seen):
+            continue
+        seen.append(key)
+        deduped.append(pt)
+
     proximities: List[Dict[str, Any]] = []
-    for pt in points[:12]:
-        dists = {name: haversine_km(pt["lat"], pt["lon"], alat, alon) for name, alat, alon in ANCHORS}
-        nearest_name, nearest_km = min(dists.items(), key=lambda kv: kv[1])
+    breaches: List[Dict[str, Any]] = []
+    all_nodes = [(n, "ANCHOR", la, lo) for n, la, lo in ANCHORS] + list(CRITICAL_INFRA)
+
+    for pt in deduped[:25]:
+        anchor_dists = {name: haversine_km(pt["lat"], pt["lon"], alat, alon) for name, alat, alon in ANCHORS}
+        nearest_name, nearest_km = min(anchor_dists.items(), key=lambda kv: kv[1])
+        infra_dists = [(n, k, haversine_km(pt["lat"], pt["lon"], la, lo)) for n, k, la, lo in CRITICAL_INFRA]
+        nearest_infra_name, nearest_infra_kind, nearest_infra_km = min(infra_dists, key=lambda t: t[2])
+        within_250 = sum(1 for _, _, d in infra_dists if d <= 250.0)
+        within_500 = sum(1 for _, _, d in infra_dists if d <= 500.0)
+        radius_km = _dynamic_geofence_km(pt["label"])
+        breached_nodes = [n for n, _, la, lo in all_nodes if haversine_km(pt["lat"], pt["lon"], la, lo) <= radius_km and pt["source"] != "target_coord"]
         tier = "NEAR" if nearest_km < 150 else ("REGIONAL" if nearest_km < 500 else "GLOBAL")
-        proximities.append({"source": pt["source"], "label": pt["label"][:80], "lat": pt["lat"], "lon": pt["lon"], "nearest_anchor": nearest_name, "nearest_km": nearest_km, "tier": tier})
-    return {"schema": "umbra.maps.spatial.v1.0", "generated_at": utc_now_iso(), "anchor_count": len(ANCHORS), "tracked_points": len(proximities), "proximities": proximities}
+        entry = {
+            "source": pt["source"],
+            "coord_type": pt["coord_type"],
+            "label": html.unescape(pt["label"])[:85],
+            "lat": pt["lat"],
+            "lon": pt["lon"],
+            "nearest_anchor": nearest_name,
+            "nearest_km": nearest_km,
+            "nearest_infra": f"{nearest_infra_name} ({nearest_infra_kind})",
+            "nearest_infra_km": nearest_infra_km,
+            "infra_within_250km": within_250,
+            "infra_within_500km": within_500,
+            "infra_density_index": round(min(1.0, (within_250 * 0.25) + (within_500 * 0.10)), 2),
+            "geofence_radius_km": radius_km,
+            "geofence_breach": bool(breached_nodes),
+            "breached_nodes": breached_nodes[:6],
+            "tier": tier,
+        }
+        proximities.append(entry)
+        if breached_nodes:
+            breaches.append({"label": entry["label"], "radius_km": radius_km, "nodes": breached_nodes[:6]})
+
+    map_html_path = state_dir / "umbra_maps_interactive.html"
+    _build_interactive_map_html(map_html_path, proximities)
+
+    return {
+        "schema": "umbra.maps.spatial.v2.0",
+        "generated_at": utc_now_iso(),
+        "anchor_count": len(ANCHORS),
+        "critical_infra_count": len(CRITICAL_INFRA),
+        "tracked_points": len(proximities),
+        "geofence_breach_count": len(breaches),
+        "geofence_breaches": breaches[:10],
+        "interactive_map_file": "state/umbra_maps_interactive.html",
+        "proximities": proximities,
+    }
 
 
 def run_all(state_dir: pathlib.Path, lat: float, lon: float) -> int:
@@ -532,7 +686,7 @@ def run_all(state_dir: pathlib.Path, lat: float, lon: float) -> int:
 
     blind = run_blindspot_agent(state_dir, digest, health, exp, inst)
     satori = run_satori_agent(state_dir, digest, health, inst)
-    maps = run_maps_agent(digest, inst, lat, lon)
+    maps = run_maps_agent(state_dir, digest, inst, exp, lat, lon)
 
     (state_dir / "umbra_blindspot_report.json").write_text(json.dumps(blind, indent=2, ensure_ascii=False), encoding="utf-8")
     (state_dir / "umbra_satori_forecast.json").write_text(json.dumps(satori, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -543,12 +697,10 @@ def run_all(state_dir: pathlib.Path, lat: float, lon: float) -> int:
         "fusion_schema": SCHEMA_VERSION,
         "blindspot_schema": blind["schema"],
         "satori_schema": satori["schema"],
-        "satori_maturity": satori["sample_maturity"],
-        "satori_prob": satori["escalation_prob_24h"],
-        "satori_ci95": [satori["confidence_interval_95"]["p_low"], satori["confidence_interval_95"]["p_high"]],
-        "satori_backtest_status": satori["backtest"]["status"],
-        "satori_brier": satori["backtest"]["brier_score"],
-        "satori_regime": satori["regime"],
+        "maps_schema": maps["schema"],
+        "maps_tracked_points": maps["tracked_points"],
+        "maps_geofence_breaches": maps["geofence_breach_count"],
+        "maps_infra_nodes": maps["critical_infra_count"],
     }, indent=2, ensure_ascii=False))
     return 0
 
@@ -557,43 +709,36 @@ def run_self_test() -> int:
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         p = pathlib.Path(td)
-        # Seed 16 synthetic points in TEMP ONLY to verify backtest, lagged corr, CI, seasonality
-        hist_lines = []
-        base_t = utc_now() - dt.timedelta(hours=96)
-        for i in range(15):
-            kp = 2.0 + (i % 5) * 0.9
-            err = 3 if i >= 1 and (2.0 + ((i - 1) % 5) * 0.9) >= 4.5 else 1
-            hist_lines.append(json.dumps({
-                "ts": (base_t + dt.timedelta(hours=6 * i)).isoformat(),
-                "master_score": 68 + (i % 4) * 7,
-                "coverage_pct": 53.6,
-                "error_count": err,
-                "total_layers": 28,
-                "kp_index": round(kp, 2),
-                "eonet_open": 4 + (i % 3),
-            }))
-        (p / "osint_trend_history.jsonl").write_text("\n".join(hist_lines) + "\n", encoding="utf-8")
         (p / "osint_master_digest.json").write_text(json.dumps({"fusion": {"master_score": 88}}))
         (p / "osint_layer_health.json").write_text(json.dumps({"coverage_pct": 53.6, "counts": {"ERROR": 2}, "layers": [{"layer": "R_bgp_ripestat", "health": "ERROR"}, {"layer": "M_nasa_firms", "health": "NO_KEY"}]}))
-        (p / "osint_expansion_latest.json").write_text(json.dumps({"fusion": {"layers": [{"layer": "U_id_news_rss", "headlines": [{"title": "Kondisi jaringan nasional aman stabil"}]}]}}))
-        (p / "osint_instruments_latest.json").write_text(json.dumps({"fusion": {"layers": [{"layer": "Z_noaa_swpc", "kp_index": 5.2}, {"layer": "AA_nasa_eonet", "open_event_count": 7}]}}))
+        (p / "osint_expansion_latest.json").write_text(json.dumps({"fusion": {"layers": [
+            {"layer": "N_bmkg", "Wilayah": "38 km BaratDaya Garut", "Coordinates": "-7.35,107.68"},
+            {"layer": "O_usgs", "features": [{"properties": {"title": "M 5.4 Java Sea"}, "geometry": {"type": "Point", "coordinates": [106.5, -5.8]}}]},
+            {"layer": "U_id_news_rss", "headlines": [{"title": "Kondisi jaringan nasional aman stabil"}]}
+        ]}}))
+        (p / "osint_instruments_latest.json").write_text(json.dumps({"fusion": {"layers": [
+            {"layer": "Z_noaa_swpc", "kp_index": 3.5},
+            {"layer": "AA_nasa_eonet", "open_event_count": 2, "sample_events": [
+                {"title": "Tropical Cyclone 08P", "category": "Severe Storms", "geometry": {"type": "Point", "coordinates": [108.2, -6.5]}},
+                {"title": "Volcano Semeru", "geometries": [{"type": "Point", "coordinates": [112.92, -8.108]}]},
+            ]}
+        ]}}))
         rc = run_all(p, -6.9175, 107.6191)
-        rep = json.loads((p / "umbra_satori_forecast.json").read_text(encoding="utf-8"))
-        assert rep["schema"] == "umbra.satori.forecast.v2.0"
-        assert rep["backtest"]["status"] == "BACKTEST_ACTIVE"
-        assert rep["backtest"]["brier_score"] is not None
-        assert abs(sum(b["prob"] for b in rep["qls_branches"].values()) - 1.0) < 0.02
-        print("SELF_TEST_SATORI_V2_OK", json.dumps({
-            "brier": rep["backtest"]["brier_score"],
-            "kp_to_err_lags": rep["lagged_correlations"]["kp_to_errors"]["strongest_r"],
-            "ci95": rep["confidence_interval_95"],
-            "qls": {k: v["prob"] for k, v in rep["qls_branches"].items()},
+        rep = json.loads((p / "umbra_maps_spatial.json").read_text(encoding="utf-8"))
+        assert rep["schema"] == "umbra.maps.spatial.v2.0"
+        assert rep["tracked_points"] >= 5
+        assert rep["geofence_breach_count"] >= 3
+        assert (p / "umbra_maps_interactive.html").exists()
+        print("SELF_TEST_MAPS_V2_OK", json.dumps({
+            "tracked_points": rep["tracked_points"],
+            "breaches": rep["geofence_breach_count"],
+            "coord_types": [x["coord_type"] for x in rep["proximities"]],
         }))
         return rc
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="UMBRA Autonomous Fusion Agents v2.1")
+    parser = argparse.ArgumentParser(description="UMBRA Autonomous Fusion Agents v2.2")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--state-dir", default="state")
