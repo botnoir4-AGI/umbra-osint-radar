@@ -1,1 +1,2 @@
 {"ts_utc": "2026-12-28T15:09:29.197484+00:00", "node": "runnervmee2he", "master_score": 100, "severity": "CRITICAL", "matched_profile_terms": ["headscale", "post-quantum"], "confidence": "C2", "orchestrator_sha256": "ee7b79c7b8c6e7f4ca157ab844508285fce16c940834b1e184ef6113989dc887"}
+{"ts_utc": "2026-12-28T15:21:55.032331+00:00", "node": "runnervmee2he", "master_score": 91, "severity": "CRITICAL", "matched_profile_terms": ["post-quantum"], "confidence": "C2", "orchestrator_sha256": "4ea412fcc3273cc81f9e41c127a1fb70aec09f8698145b48caa87352faa31076"}
