@@ -1,17 +1,17 @@
 {
   "schema": "umbra.satori.forecast.v1.0",
-  "generated_at": "2026-12-28T15:43:35.378920+00:00",
-  "samples": 1,
+  "generated_at": "2026-12-28T16:09:05.231360+00:00",
+  "samples": 2,
   "current": {
-    "ts": "2026-12-28T15:43:35.378750+00:00",
+    "ts": "2026-12-28T16:09:05.230653+00:00",
     "master_score": 91,
-    "coverage_pct": 50.0,
-    "error_count": 4,
+    "coverage_pct": 53.6,
+    "error_count": 3,
     "kp_index": null,
     "eonet_open": 8
   },
   "avg_master_score": 91.0,
   "delta_last_cycle": 0.0,
-  "escalation_prob_24h": 0.72,
-  "regime": "ELEVATED"
+  "escalation_prob_24h": 0.69,
+  "regime": "WATCH"
 }

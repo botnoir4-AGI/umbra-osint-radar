@@ -2,7 +2,7 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-28T15:42:53.873963+00:00",
+  "generated_at": "2026-12-28T16:08:44.356374+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -47,14 +47,9 @@
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "4a2cbb1105f770da7da03e097dea554e925b1a354a164f4e94d8bf00517ca508"
+    "chain_tip": "494d8d2ea992af5e557a0f7985d4fa02b6118127eaffee9f157545c99a2c3415"
   },
   "errors": [
-    {
-      "stage": "A_ct_logs",
-      "target": "headscale.net",
-      "error": "HTTP Error 502: Bad Gateway"
-    },
     {
       "stage": "A_ct_logs",
       "target": "tailscale.com",

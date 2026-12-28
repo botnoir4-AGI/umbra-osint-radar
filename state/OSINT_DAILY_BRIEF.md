@@ -1,16 +1,16 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-28T15:42Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-28T16:08Z
 
-- **Coverage:** **14/28 (50.0%)**
-- **Master Score:** **91/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.72)**
-- **Health Breakdown:** `OK=14 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=4`
+- **Coverage:** **15/28 (53.6%)**
+- **Master Score:** **91/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.69)**
+- **Health Breakdown:** `OK=15 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=3`
 
 ## umbra-blindspot (3 temuan)
-- **[HIGH] coverage_gap:** Hanya 50.0% endpoint aktif (8 degraded, 4 error, 2 no-key).
-- **[CRITICAL] high_risk_with_blind_sensors:** Master score 91/100 saat sensor G_threatfox, M_nasa_firms belum memiliki API key.
-- **[MEDIUM] geo_runner_asymmetry:** Endpoint infrastruktur/portal RI gagal dari runner AS (kemungkinan latency atau geo-filtering).
+- **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation.
+- **[CRITICAL] high_risk_with_blind_sensors:** Master score 91/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `1` | Avg Score: `91.0` | Delta: `0.0` | P(eskalasi 24j): **`0.72`**
+- Samples: `2` | Avg Score: `91.0` | Delta: `0.0` | P(eskalasi 24j): **`0.69`**
 
 ## umbra-maps (1 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -36,7 +36,7 @@
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **OK** | - |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
