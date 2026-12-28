@@ -1,0 +1,153 @@
+name: UMBRA OSINT v2.6 Autonomous Daily Sweep
+
+on:
+  schedule:
+    # 23:00 UTC = 06:00 WIB (setiap pagi otomatis tanpa klik manual)
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      lat:
+        description: 'Target latitude (default Bandung)'
+        required: false
+        default: '-6.9175'
+      lon:
+        description: 'Target longitude (default Bandung)'
+        required: false
+        default: '107.6191'
+      nvd_keyword:
+        description: 'Keyword untuk NVD CVE API 2.0'
+        required: false
+        default: 'headscale'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: umbra-osint-daily
+  cancel-in-progress: false
+
+jobs:
+  osint-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      # Opsional — isi di Settings > Secrets and variables > Actions bila ada
+      ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
+      NASA_FIRMS_MAP_KEY: ${{ secrets.NASA_FIRMS_MAP_KEY }}
+      NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+      TARGET_LAT: ${{ inputs.lat || '-6.9175' }}
+      TARGET_LON: ${{ inputs.lon || '107.6191' }}
+      NVD_KEYWORD: ${{ inputs.nvd_keyword || 'headscale' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12 (stdlib-only, zero pip install)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ensure state directory exists
+        run: mkdir -p state
+
+      - name: Syntax check all OSINT modules
+        run: |
+          python3 -m py_compile \
+            umbra_osint_collector_v1.py \
+            umbra_osint_precursor_adapter.py \
+            umbra_geoint_sensor_adapter.py \
+            umbra_osint_expansion_adapter.py \
+            umbra_osint_orchestrator.py
+
+      - name: Run Orchestrator --live (13 Cyber-Physical endpoints)
+        id: orchestrator
+        run: |
+          python3 umbra_osint_orchestrator.py \
+            --live \
+            --config osint_targets.json \
+            --out-dir state
+
+      - name: Run Expansion Adapter --live (Layers M-Q, 5 endpoints)
+        id: expansion
+        run: |
+          python3 umbra_osint_expansion_adapter.py \
+            --live \
+            --lat "$TARGET_LAT" \
+            --lon "$TARGET_LON" \
+            --keyword "$NVD_KEYWORD" > state/osint_expansion_latest.json
+
+      - name: Generate Human-Readable Daily Brief (Data + Narrative)
+        run: |
+          python3 - << 'EOF'
+          import json, pathlib
+
+          state = pathlib.Path("state")
+          digest = json.loads((state / "osint_master_digest.json").read_text(encoding="utf-8"))
+          exp = json.loads((state / "osint_expansion_latest.json").read_text(encoding="utf-8"))
+
+          fusion = digest.get("fusion", {})
+          comps = fusion.get("components", {})
+          ch = fusion.get("counter_hypothesis_seed", {})
+          exp_fusion = exp.get("fusion", {})
+          errors = digest.get("errors", [])
+
+          lines = [
+              f"# UMBRA OSINT Daily Brief — {digest.get('generated_at', '')[:10]}",
+              "",
+              f"- **Status:** `{digest.get('status')}` | **Mode:** `{digest.get('mode')}` | **Node:** `{digest.get('node')}`",
+              f"- **Master Score:** **{fusion.get('master_score', 0)}/100 ({fusion.get('severity', 'UNKNOWN')})**",
+              f"- **Expansion Score (Layers M-Q):** **{exp_fusion.get('expansion_score', 0)}/100** ({exp_fusion.get('layer_count', 0)} layer aktif)",
+              f"- **Adiguna Signal Matches:** `{', '.join(fusion.get('matched_profile_terms') or ['(none)'])}`",
+              f"- **Vault Chain Valid:** `{digest.get('vault_chain', {}).get('valid')}` (rows: `{digest.get('vault_chain', {}).get('rows_checked')}`)",
+              "",
+              "## Komponen Skor",
+              f"- Precursor (siber): `{comps.get('precursor_score', 0)}`",
+              f"- GEOINT (fisik): `{comps.get('geoint_score', 0)}`",
+              f"- Delta Bonus: `{comps.get('collector_delta_bonus', 0)}` | Cross-Domain Bonus: `{comps.get('cross_domain_bonus', 0)}` | Relevance Boost: `{comps.get('adiguna_relevance_boost', 0)}`",
+              "",
+              "## Layer Aktif",
+              f"- **Cyber:** `{', '.join(fusion.get('cyber_layers') or [])}`",
+              f"- **GEOINT:** `{', '.join(fusion.get('geoint_layers') or [])}`",
+              f"- **Expansion (M-Q):** `{', '.join(exp_fusion.get('active_layers') or [])}`",
+              "",
+              "## Counter-Hypothesis Seed",
+              f"- **H1 (Utama):** {ch.get('H1_primary', '')}",
+              f"- **H2 (Tandingan):** {ch.get('H2_counter', '')}",
+              f"- **Uji Pembeda:** {ch.get('falsification_check', '')}",
+              f"- **Confidence:** `{ch.get('confidence', 'C4')}`",
+              "",
+              f"## Error API ({len(errors)})",
+          ]
+          if errors:
+              for e in errors[:10]:
+                  lines.append(f"- `{e.get('stage')}` / `{e.get('target')}`: {e.get('error')}")
+          else:
+              lines.append("- Tidak ada error pada siklus ini.")
+
+          (state / "OSINT_DAILY_BRIEF.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          EOF
+
+      - name: Publish Summary to GitHub Actions Step Summary
+        run: cat state/OSINT_DAILY_BRIEF.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload state artifact (30-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: umbra-osint-state-${{ github.run_number }}
+          path: state/
+          retention-days: 30
+
+      - name: Commit updated digest, alerts, and brief back to repo
+        run: |
+          git config user.name "umbra-osint-bot"
+          git config user.email "umbra-osint-bot@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(osint): daily sweep $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git push
+          fi
