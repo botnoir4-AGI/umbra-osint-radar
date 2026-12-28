@@ -1,4 +1,4 @@
-name: UMBRA OSINT v2.8 Autonomous 6-Hour Sweep
+name: UMBRA OSINT v2.9 Autonomous 6-Hour Sweep (Global Instruments)
 
 on:
   schedule:
@@ -18,6 +18,10 @@ on:
         description: 'Keyword untuk NVD CVE API 2.0'
         required: false
         default: 'headscale'
+      target_ip:
+        description: 'IP target untuk Shodan InternetDB & GreyNoise'
+        required: false
+        default: '1.1.1.1'
       alert_threshold:
         description: 'Ambang skor untuk active push alert'
         required: false
@@ -38,7 +42,6 @@ jobs:
     env:
       PYTHONUNBUFFERED: '1'
       PYTHONDONTWRITEBYTECODE: '1'
-      # Opsional — isi di Settings > Secrets and variables > Actions bila ada
       ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
       NASA_FIRMS_MAP_KEY: ${{ secrets.NASA_FIRMS_MAP_KEY }}
       NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
@@ -49,6 +52,7 @@ jobs:
       GITHUB_REPOSITORY: ${{ github.repository }}
       TARGET_LAT: ${{ inputs.lat || '-6.9175' }}
       TARGET_LON: ${{ inputs.lon || '107.6191' }}
+      TARGET_IP: ${{ inputs.target_ip || '1.1.1.1' }}
       NVD_KEYWORD: ${{ inputs.nvd_keyword || 'headscale' }}
       ALERT_THRESHOLD: ${{ inputs.alert_threshold || '55' }}
 
@@ -71,11 +75,11 @@ jobs:
             umbra_osint_precursor_adapter.py \
             umbra_geoint_sensor_adapter.py \
             umbra_osint_expansion_adapter.py \
+            umbra_osint_instruments_adapter.py \
             umbra_osint_alert_dispatcher.py \
             umbra_osint_orchestrator.py
 
       - name: Run Orchestrator --live (13 Cyber-Physical endpoints)
-        id: orchestrator
         run: |
           python3 umbra_osint_orchestrator.py \
             --live \
@@ -83,7 +87,6 @@ jobs:
             --out-dir state
 
       - name: Run Expansion Adapter v2.0 --live (Layers M-U, 9 endpoints)
-        id: expansion
         run: |
           python3 umbra_osint_expansion_adapter.py \
             --live \
@@ -91,15 +94,21 @@ jobs:
             --lon "$TARGET_LON" \
             --keyword "$NVD_KEYWORD" > state/osint_expansion_latest.json
 
-      - name: Build 22-Endpoint Health Ledger & Dispatch Active Alerts
-        id: alerts
+      - name: Run Tier-1 Global Instruments --live (Layers V-AA, 6 endpoints)
+        run: |
+          python3 umbra_osint_instruments_adapter.py \
+            --live \
+            --ip "$TARGET_IP" \
+            --country ID > state/osint_instruments_latest.json
+
+      - name: Build 28-Endpoint Health Ledger & Dispatch Active Alerts
         run: |
           python3 umbra_osint_alert_dispatcher.py \
             --dispatch \
             --state-dir state \
             --threshold "$ALERT_THRESHOLD"
 
-      - name: Generate Human-Readable Brief with Health Table
+      - name: Generate Human-Readable Brief (Instruments + Health Table)
         run: |
           python3 - << 'EOF'
           import json, pathlib
@@ -107,65 +116,47 @@ jobs:
           state = pathlib.Path("state")
           digest = json.loads((state / "osint_master_digest.json").read_text(encoding="utf-8"))
           exp = json.loads((state / "osint_expansion_latest.json").read_text(encoding="utf-8"))
+          inst = json.loads((state / "osint_instruments_latest.json").read_text(encoding="utf-8"))
           health = json.loads((state / "osint_layer_health.json").read_text(encoding="utf-8"))
 
           fusion = digest.get("fusion", {})
-          comps = fusion.get("components", {})
-          ch = fusion.get("counter_hypothesis_seed", {})
-          exp_fusion = exp.get("fusion", {})
-          exp_layers = {x.get("layer"): x for x in exp_fusion.get("layers", [])}
-          errors = digest.get("errors", [])
+          inst_fusion = inst.get("fusion", {})
+          inst_map = {x.get("layer"): x for x in inst_fusion.get("layers", [])}
           counts = health.get("counts", {})
 
           lines = [
-              f"# UMBRA OSINT Brief v2.8 — {digest.get('generated_at', '')[:16]}Z",
+              f"# UMBRA OSINT Brief v2.9 — {digest.get('generated_at', '')[:16]}Z",
               "",
-              f"- **Status:** `{digest.get('status')}` | **Coverage:** **{health.get('usable_endpoints', 0)}/{health.get('total_endpoints', 22)} ({health.get('coverage_pct', 0)}%)**",
-              f"- **Master Score:** **{fusion.get('master_score', 0)}/100 ({fusion.get('severity', 'UNKNOWN')})** | **Expansion (M-U):** **{exp_fusion.get('expansion_score', 0)}/100**",
+              f"- **Coverage:** **{health.get('usable_endpoints', 0)}/{health.get('total_endpoints', 28)} ({health.get('coverage_pct', 0)}%)**",
+              f"- **Master Score:** **{fusion.get('master_score', 0)}/100 ({fusion.get('severity', 'UNKNOWN')})** | **Instruments (V-AA):** **{inst_fusion.get('instrument_score', 0)}/100**",
               f"- **Health Breakdown:** `OK={counts.get('OK',0)} | DEGRADED={counts.get('DEGRADED',0)} | NO_KEY={counts.get('NO_KEY',0)} | FALLBACK={counts.get('FALLBACK',0)} | ERROR={counts.get('ERROR',0)}`",
-              f"- **Vault Chain Valid:** `{digest.get('vault_chain', {}).get('valid')}` (rows: `{digest.get('vault_chain', {}).get('rows_checked')}`)",
               "",
-              "## Status Kesehatan 22 Endpoint (Anti Silent-Degradation)",
+              "## Tier-1 Global Instruments Telemetry (Layers V-AA)",
+          ]
+          v = inst_map.get("V_shodan_internetdb", {})
+          lines.append(f"- **Shodan InternetDB (`{v.get('ip', 'N/A')}`):** `{v.get('health')}`, ports `{v.get('port_count', 0)}` (`{v.get('ports_sample', [])}`), vulns `{v.get('vuln_count', 0)}`")
+          w = inst_map.get("W_greynoise_community", {})
+          lines.append(f"- **GreyNoise Community:** `{w.get('health')}`, classification `{w.get('classification')}`, noise `{w.get('noise')}`, riot `{w.get('riot')}` ({w.get('name')})")
+          x = inst_map.get("X_ripe_atlas", {})
+          lines.append(f"- **RIPE Atlas Probes (`{x.get('country_code', 'ID')}`):** `{x.get('health')}`, connected probes **`{x.get('connected_probe_count', 0)}`**")
+          y = inst_map.get("Y_celestrak_tle", {})
+          lines.append(f"- **CelesTrak GP/TLE (Stations):** `{y.get('health')}`, active objects **`{y.get('object_count', 0)}`**")
+          z = inst_map.get("Z_noaa_swpc", {})
+          lines.append(f"- **NOAA SWPC Space Weather:** `{z.get('health')}`, Kp Index **`{z.get('kp_index')}`** (`{z.get('storm_level')}`)")
+          aa = inst_map.get("AA_nasa_eonet", {})
+          lines.append(f"- **NASA EONET v3 Global Events:** `{aa.get('health')}`, open events **`{aa.get('open_event_count', 0)}`**")
+          for ev in (aa.get("sample_events") or [])[:4]:
+              lines.append(f"  - [{ev.get('category')}] {ev.get('title')}")
+
+          lines += [
+              "",
+              "## Status Kesehatan 28 Endpoint",
               "| Layer | Group | Health | Catatan |",
               "| :--- | :--- | :--- | :--- |",
           ]
           for row in health.get("layers", []):
               reason = (row.get("reason") or "-").replace("|", "/")
               lines.append(f"| `{row.get('layer')}` | {row.get('group')} | **{row.get('health')}** | {reason} |")
-
-          lines += ["", "## Sinyal Domain Baru (Layers Q-U)"]
-          q = exp_layers.get("Q_jdih_regulation", {})
-          lines.append(f"- **Layer Q (JDIH RI):** `{q.get('health', 'N/A')}`, HTML parsed `{q.get('html_parsed', 0)}`, keyword hits `{q.get('matched_item_count', 0)}`")
-          r = exp_layers.get("R_bgp_ripestat", {})
-          if r.get("asns"):
-              asn_txt = ", ".join(f"{a.get('asn')}: v4={a.get('v4_prefixes')}" for a in r["asns"])
-              lines.append(f"- **Layer R (BGP RIPEstat):** `{asn_txt}`")
-          s = exp_layers.get("S_lpse_tender", {})
-          lines.append(f"- **Layer S (LPSE/INAPROC):** `{s.get('health', 'N/A')}`, reachable `{s.get('reachable', 0)}`, matched items `{s.get('matched_item_count', 0)}`")
-          t = exp_layers.get("T_fx_macro", {})
-          rates = t.get("rates") or {}
-          if rates:
-              lines.append(f"- **Layer T (Macro FX USD):** `IDR={rates.get('IDR')}`, `EUR={rates.get('EUR')}`, `SGD={rates.get('SGD')}` ({t.get('date', '')})")
-          u = exp_layers.get("U_id_news_rss", {})
-          if u.get("headlines"):
-              lines.append(f"- **Layer U (Media Lokal RSS — {u.get('headline_count', 0)} judul terbaru):**")
-              for h in u["headlines"][:4]:
-                  lines.append(f"  - {h.get('title')} ({h.get('source') or 'RSS'})")
-
-          lines += [
-              "",
-              "## Counter-Hypothesis Seed",
-              f"- **H1 (Utama):** {ch.get('H1_primary', '')}",
-              f"- **H2 (Tandingan):** {ch.get('H2_counter', '')}",
-              f"- **Uji Pembeda:** {ch.get('falsification_check', '')}",
-              "",
-              f"## Error API Orchestrator ({len(errors)})",
-          ]
-          if errors:
-              for e in errors[:10]:
-                  lines.append(f"- `{e.get('stage')}` / `{e.get('target')}`: {e.get('error')}")
-          else:
-              lines.append("- Tidak ada error pada orchestrator siklus ini.")
 
           (state / "OSINT_DAILY_BRIEF.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           EOF
@@ -180,7 +171,7 @@ jobs:
           path: state/
           retention-days: 30
 
-      - name: Commit updated digest, health ledger, alerts, and brief back to repo
+      - name: Commit updated state back to repo
         run: |
           git config user.name "umbra-osint-bot"
           git config user.email "umbra-osint-bot@users.noreply.github.com"
@@ -188,6 +179,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(osint): sweep v2.8 $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git commit -m "chore(osint): sweep v2.9 $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
             git push
           fi
