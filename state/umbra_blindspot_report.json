@@ -1,7 +1,7 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2026-12-28T16:09:05.230638+00:00",
-  "coverage_pct": 53.6,
+  "generated_at": "2026-12-28T16:25:49.883629+00:00",
+  "coverage_pct": 46.4,
   "master_score": 91,
   "finding_count": 3,
   "semantic_check": {
@@ -15,7 +15,7 @@
   },
   "delta_summary": {
     "chronic_count": 0,
-    "transient_count": 11,
+    "transient_count": 13,
     "chronic_layers": []
   },
   "no_key_layers": [
