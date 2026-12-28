@@ -1,20 +1,19 @@
-# UMBRA OSINT Brief v2.9 — 2026-12-28T15:29Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-28T15:42Z
 
 - **Coverage:** **14/28 (50.0%)**
-- **Master Score:** **91/100 (CRITICAL)** | **Instruments (V-AA):** **56/100**
+- **Master Score:** **91/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.72)**
 - **Health Breakdown:** `OK=14 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=4`
 
-## Tier-1 Global Instruments Telemetry (Layers V-AA)
-- **Shodan InternetDB (`1.1.1.1`):** `OK`, ports `6` (`[53, 80, 443, 2082, 2083, 8080]`), vulns `0`
-- **GreyNoise Community:** `ERROR`, classification `None`, noise `None`, riot `None` (None)
-- **RIPE Atlas Probes (`ID`):** `OK`, connected probes **`127`**
-- **CelesTrak GP/TLE (Stations):** `OK`, active objects **`17`**
-- **NOAA SWPC Space Weather:** `ERROR`, Kp Index **`None`** (`None`)
-- **NASA EONET v3 Global Events:** `OK`, open events **`8`**
-  - [Severe Storms] Tropical Cyclone 08P
-  - [Wildfires] Prescribed Fire Rx Newton 0510, Newton, Texas
-  - [Wildfires] Prescribed Fire TPR Texas Point RX, Jefferson, Texas
-  - [Wildfires] Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas
+## umbra-blindspot (3 temuan)
+- **[HIGH] coverage_gap:** Hanya 50.0% endpoint aktif (8 degraded, 4 error, 2 no-key).
+- **[CRITICAL] high_risk_with_blind_sensors:** Master score 91/100 saat sensor G_threatfox, M_nasa_firms belum memiliki API key.
+- **[MEDIUM] geo_runner_asymmetry:** Endpoint infrastruktur/portal RI gagal dari runner AS (kemungkinan latency atau geo-filtering).
+
+## umbra-satori (Rolling Time-Series)
+- Samples: `1` | Avg Score: `91.0` | Delta: `0.0` | P(eskalasi 24j): **`0.72`**
+
+## umbra-maps (1 titik terlacak)
+- `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
 
 ## Status Kesehatan 28 Endpoint
 | Layer | Group | Health | Catatan |

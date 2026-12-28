@@ -1,0 +1,18 @@
+{
+  "schema": "umbra.maps.spatial.v1.0",
+  "generated_at": "2026-12-28T15:43:35.378966+00:00",
+  "anchor_count": 4,
+  "tracked_points": 1,
+  "digest_bytes_scanned": 1725,
+  "proximities": [
+    {
+      "source": "target_coord",
+      "label": "Primary Target",
+      "lat": -6.9175,
+      "lon": 107.6191,
+      "nearest_anchor": "Bandung_HQ",
+      "nearest_km": 0.0,
+      "tier": "NEAR"
+    }
+  ]
+}
