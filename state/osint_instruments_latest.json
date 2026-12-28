@@ -1,0 +1,195 @@
+{
+  "schema": "umbra.osint.instruments.v1.0",
+  "mode": "live",
+  "generated_at": "2026-12-28T15:29:54.542738+00:00",
+  "status": "SUCCESS",
+  "target_ip": "1.1.1.1",
+  "country_code": "ID",
+  "fusion": {
+    "instrument_score": 56,
+    "active_layers": [
+      "V_shodan_internetdb",
+      "X_ripe_atlas",
+      "Y_celestrak_tle",
+      "AA_nasa_eonet"
+    ],
+    "layer_count": 4,
+    "health_summary": {
+      "total_layers": 6,
+      "counts": {
+        "OK": 4,
+        "DEGRADED": 0,
+        "NO_KEY": 0,
+        "FALLBACK": 0,
+        "ERROR": 2
+      },
+      "coverage_pct": 66.7
+    },
+    "layers": [
+      {
+        "layer": "V_shodan_internetdb",
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "ip": "1.1.1.1",
+        "port_count": 6,
+        "ports_sample": [
+          53,
+          80,
+          443,
+          2082,
+          2083,
+          8080
+        ],
+        "vuln_count": 0,
+        "vulns_sample": [],
+        "tags": [
+          "http3",
+          "pqc"
+        ],
+        "hostnames": [
+          "kcknewchelsea.schoolloop.com",
+          "clearsettle.com",
+          "one.one.one.one"
+        ],
+        "latency_ms": 46.7
+      },
+      {
+        "layer": "W_greynoise_community",
+        "status": "error",
+        "health": "ERROR",
+        "reason": "HTTP Error 404: Not Found",
+        "latency_ms": 226.3
+      },
+      {
+        "layer": "X_ripe_atlas",
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "country_code": "ID",
+        "connected_probe_count": 127,
+        "sample_probes": [
+          {
+            "id": 6521,
+            "asn_v4": 133802,
+            "is_anchor": true
+          },
+          {
+            "id": 7271,
+            "asn_v4": 142360,
+            "is_anchor": true
+          },
+          {
+            "id": 7275,
+            "asn_v4": 45725,
+            "is_anchor": true
+          },
+          {
+            "id": 7284,
+            "asn_v4": 45701,
+            "is_anchor": true
+          },
+          {
+            "id": 7290,
+            "asn_v4": 45701,
+            "is_anchor": true
+          }
+        ],
+        "latency_ms": 515.4
+      },
+      {
+        "layer": "Y_celestrak_tle",
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "object_count": 17,
+        "sample": [
+          {
+            "name": "ISS (ZARYA)",
+            "norad_id": 25544,
+            "epoch": "2026-12-27T15:16:57.428256",
+            "inclination": 51.6323
+          },
+          {
+            "name": "POISK",
+            "norad_id": 36086,
+            "epoch": "2026-12-27T15:16:57.428256",
+            "inclination": 51.6323
+          },
+          {
+            "name": "CSS (TIANHE)",
+            "norad_id": 48274,
+            "epoch": "2026-12-27T18:42:35.070912",
+            "inclination": 41.4677
+          },
+          {
+            "name": "ISS (NAUKA)",
+            "norad_id": 49044,
+            "epoch": "2026-12-27T15:16:57.428256",
+            "inclination": 51.6323
+          },
+          {
+            "name": "CSS (WENTIAN)",
+            "norad_id": 53239,
+            "epoch": "2026-12-27T18:42:35.070912",
+            "inclination": 41.4677
+          }
+        ],
+        "latency_ms": 245.0
+      },
+      {
+        "layer": "Z_noaa_swpc",
+        "status": "error",
+        "health": "ERROR",
+        "reason": "0",
+        "latency_ms": 102.4
+      },
+      {
+        "layer": "AA_nasa_eonet",
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "open_event_count": 8,
+        "sample_events": [
+          {
+            "id": "EONET_27376",
+            "title": "Tropical Cyclone 08P",
+            "category": "Severe Storms",
+            "date": "2026-12-25T06:00:00Z"
+          },
+          {
+            "id": "EONET_27375",
+            "title": "Prescribed Fire Rx Newton 0510, Newton, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-19T11:11:00Z"
+          },
+          {
+            "id": "EONET_27297",
+            "title": "Prescribed Fire TPR Texas Point RX, Jefferson, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T16:30:00Z"
+          },
+          {
+            "id": "EONET_27298",
+            "title": "Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T13:49:00Z"
+          },
+          {
+            "id": "EONET_27299",
+            "title": "Prescribed Fire BRR Brood Pond RX, Matagorda, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T13:49:00Z"
+          },
+          {
+            "id": "EONET_27300",
+            "title": "Prescribed Fire BRR Middle Bayou RX, Brazoria, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T13:48:00Z"
+          }
+        ],
+        "latency_ms": 584.4
+      }
+    ]
+  }
+}

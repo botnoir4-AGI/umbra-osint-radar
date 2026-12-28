@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-28T15:22:35.052400+00:00",
+  "generated_at": "2026-12-28T15:29:52.749200+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,7 +60,7 @@
             "cloud_cover": 98.800325
           }
         ],
-        "latency_ms": 469.5
+        "latency_ms": 180.1
       },
       {
         "layer": "O_air_quality",
@@ -71,7 +71,7 @@
         "pm10": 102.0,
         "us_aqi": 144,
         "time": "2026-12-28T15:00",
-        "latency_ms": 508.7
+        "latency_ms": 615.8
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 123.5
+        "latency_ms": 177.5
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,7 +113,7 @@
             "mode": "html_get",
             "http_status": 200,
             "bytes_read": 125391,
-            "content_sha256_16": "e8d44c935789f62e",
+            "content_sha256_16": "9ccceb958d30ccfa",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -153,14 +153,14 @@
             ]
           }
         ],
-        "latency_ms": 5134.1
+        "latency_ms": 3651.9
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 31448.2
+        "latency_ms": 31495.2
       },
       {
         "layer": "S_lpse_tender",
@@ -181,7 +181,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1341.9
+        "latency_ms": 1031.9
       },
       {
         "layer": "T_fx_macro",
@@ -195,7 +195,7 @@
           "IDR": 18448,
           "SGD": 1.3011
         },
-        "latency_ms": 348.1
+        "latency_ms": 277.6
       },
       {
         "layer": "U_id_news_rss",
@@ -241,7 +241,7 @@
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
           }
         ],
-        "latency_ms": 566.1
+        "latency_ms": 490.9
       }
     ]
   }
