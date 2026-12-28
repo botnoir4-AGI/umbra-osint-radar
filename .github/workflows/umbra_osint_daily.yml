@@ -1,4 +1,4 @@
-name: UMBRA OSINT v2.9 Autonomous 6-Hour Sweep (Global Instruments)
+name: UMBRA OSINT v3.0 Autonomous Fusion Stack
 
 on:
   schedule:
@@ -68,7 +68,7 @@ jobs:
       - name: Ensure state directory exists
         run: mkdir -p state
 
-      - name: Syntax check all OSINT modules
+      - name: Syntax check all OSINT & Fusion modules
         run: |
           python3 -m py_compile \
             umbra_osint_collector_v1.py \
@@ -77,6 +77,7 @@ jobs:
             umbra_osint_expansion_adapter.py \
             umbra_osint_instruments_adapter.py \
             umbra_osint_alert_dispatcher.py \
+            umbra_fusion_agents.py \
             umbra_osint_orchestrator.py
 
       - name: Run Orchestrator --live (13 Cyber-Physical endpoints)
@@ -108,45 +109,51 @@ jobs:
             --state-dir state \
             --threshold "$ALERT_THRESHOLD"
 
-      - name: Generate Human-Readable Brief (Instruments + Health Table)
+      - name: Run Autonomous Fusion Agents (blindspot + satori + maps)
+        run: |
+          python3 umbra_fusion_agents.py \
+            --run \
+            --state-dir state \
+            --lat "$TARGET_LAT" \
+            --lon "$TARGET_LON"
+
+      - name: Generate Unified Brief v3.0 (OSINT + Fusion + Health)
         run: |
           python3 - << 'EOF'
           import json, pathlib
 
           state = pathlib.Path("state")
           digest = json.loads((state / "osint_master_digest.json").read_text(encoding="utf-8"))
-          exp = json.loads((state / "osint_expansion_latest.json").read_text(encoding="utf-8"))
           inst = json.loads((state / "osint_instruments_latest.json").read_text(encoding="utf-8"))
           health = json.loads((state / "osint_layer_health.json").read_text(encoding="utf-8"))
+          blind = json.loads((state / "umbra_blindspot_report.json").read_text(encoding="utf-8"))
+          satori = json.loads((state / "umbra_satori_forecast.json").read_text(encoding="utf-8"))
+          maps = json.loads((state / "umbra_maps_spatial.json").read_text(encoding="utf-8"))
 
           fusion = digest.get("fusion", {})
-          inst_fusion = inst.get("fusion", {})
-          inst_map = {x.get("layer"): x for x in inst_fusion.get("layers", [])}
           counts = health.get("counts", {})
 
           lines = [
-              f"# UMBRA OSINT Brief v2.9 — {digest.get('generated_at', '')[:16]}Z",
+              f"# UMBRA OSINT v3.0 Autonomous Fusion Brief — {digest.get('generated_at', '')[:16]}Z",
               "",
               f"- **Coverage:** **{health.get('usable_endpoints', 0)}/{health.get('total_endpoints', 28)} ({health.get('coverage_pct', 0)}%)**",
-              f"- **Master Score:** **{fusion.get('master_score', 0)}/100 ({fusion.get('severity', 'UNKNOWN')})** | **Instruments (V-AA):** **{inst_fusion.get('instrument_score', 0)}/100**",
+              f"- **Master Score:** **{fusion.get('master_score', 0)}/100 ({fusion.get('severity', 'UNKNOWN')})** | **Satori Regime:** **{satori.get('regime')} (P24h={satori.get('escalation_prob_24h')})**",
               f"- **Health Breakdown:** `OK={counts.get('OK',0)} | DEGRADED={counts.get('DEGRADED',0)} | NO_KEY={counts.get('NO_KEY',0)} | FALLBACK={counts.get('FALLBACK',0)} | ERROR={counts.get('ERROR',0)}`",
               "",
-              "## Tier-1 Global Instruments Telemetry (Layers V-AA)",
+              f"## umbra-blindspot ({blind.get('finding_count', 0)} temuan)",
           ]
-          v = inst_map.get("V_shodan_internetdb", {})
-          lines.append(f"- **Shodan InternetDB (`{v.get('ip', 'N/A')}`):** `{v.get('health')}`, ports `{v.get('port_count', 0)}` (`{v.get('ports_sample', [])}`), vulns `{v.get('vuln_count', 0)}`")
-          w = inst_map.get("W_greynoise_community", {})
-          lines.append(f"- **GreyNoise Community:** `{w.get('health')}`, classification `{w.get('classification')}`, noise `{w.get('noise')}`, riot `{w.get('riot')}` ({w.get('name')})")
-          x = inst_map.get("X_ripe_atlas", {})
-          lines.append(f"- **RIPE Atlas Probes (`{x.get('country_code', 'ID')}`):** `{x.get('health')}`, connected probes **`{x.get('connected_probe_count', 0)}`**")
-          y = inst_map.get("Y_celestrak_tle", {})
-          lines.append(f"- **CelesTrak GP/TLE (Stations):** `{y.get('health')}`, active objects **`{y.get('object_count', 0)}`**")
-          z = inst_map.get("Z_noaa_swpc", {})
-          lines.append(f"- **NOAA SWPC Space Weather:** `{z.get('health')}`, Kp Index **`{z.get('kp_index')}`** (`{z.get('storm_level')}`)")
-          aa = inst_map.get("AA_nasa_eonet", {})
-          lines.append(f"- **NASA EONET v3 Global Events:** `{aa.get('health')}`, open events **`{aa.get('open_event_count', 0)}`**")
-          for ev in (aa.get("sample_events") or [])[:4]:
-              lines.append(f"  - [{ev.get('category')}] {ev.get('title')}")
+          for f in blind.get("findings", []):
+              lines.append(f"- **[{f.get('severity')}] {f.get('type')}:** {f.get('detail')}")
+
+          lines += [
+              "",
+              "## umbra-satori (Rolling Time-Series)",
+              f"- Samples: `{satori.get('samples')}` | Avg Score: `{satori.get('avg_master_score')}` | Delta: `{satori.get('delta_last_cycle')}` | P(eskalasi 24j): **`{satori.get('escalation_prob_24h')}`**",
+              "",
+              f"## umbra-maps ({maps.get('tracked_points', 0)} titik terlacak)",
+          ]
+          for p in (maps.get("proximities") or [])[:5]:
+              lines.append(f"- `{p.get('label')}` → nearest `{p.get('nearest_anchor')}` (`{p.get('nearest_km')} km`, **{p.get('tier')}**)")
 
           lines += [
               "",
@@ -179,6 +186,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(osint): sweep v2.9 $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+            git commit -m "chore(osint): fusion v3.0 $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
             git push
           fi
