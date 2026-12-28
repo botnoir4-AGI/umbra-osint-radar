@@ -1,9 +1,9 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2026-12-28T16:25:49.883629+00:00",
-  "coverage_pct": 46.4,
+  "generated_at": "2026-12-28T16:34:07.857463+00:00",
+  "coverage_pct": 50.0,
   "master_score": 91,
-  "finding_count": 3,
+  "finding_count": 4,
   "semantic_check": {
     "primary_vs_media_cosine": 0.0,
     "primary_risk_hits": 5,
@@ -14,9 +14,21 @@
     ]
   },
   "delta_summary": {
-    "chronic_count": 0,
-    "transient_count": 13,
-    "chronic_layers": []
+    "chronic_count": 11,
+    "transient_count": 1,
+    "chronic_layers": [
+      "A_crt_sh",
+      "B_wayback_cdx",
+      "E_osv_dev",
+      "F_openalex",
+      "J_open_meteo",
+      "K_osm_overpass",
+      "L_opensky",
+      "Q_jdih_regulation",
+      "S_lpse_tender",
+      "W_greynoise_community",
+      "Z_noaa_swpc"
+    ]
   },
   "no_key_layers": [
     "G_threatfox",
@@ -29,9 +41,14 @@
       "detail": "Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0)."
     },
     {
+      "type": "chronic_endpoint_outage",
+      "severity": "HIGH",
+      "detail": "Gangguan kronis (>=3 siklus berturut-turut): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender, W_greynoise_community, Z_noaa_swpc."
+    },
+    {
       "type": "transient_degradation",
       "severity": "LOW",
-      "detail": "Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation."
+      "detail": "Gangguan sesaat (1-2 siklus): R_bgp_ripestat."
     },
     {
       "type": "high_risk_with_blind_sensors",

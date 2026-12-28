@@ -1,15 +1,15 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2026-12-28T16:25:49.883644+00:00",
-  "samples": 3,
+  "generated_at": "2026-12-28T16:34:07.857482+00:00",
+  "samples": 4,
   "sample_maturity": "COLD_START",
-  "effective_window_days": 0.75,
-  "calibration_warning": "Sampel masih 3 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
+  "effective_window_days": 1.0,
+  "calibration_warning": "Sampel masih 4 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
   "current": {
-    "ts": "2026-12-28T16:25:49.883644+00:00",
+    "ts": "2026-12-28T16:34:07.857482+00:00",
     "master_score": 91,
-    "coverage_pct": 46.4,
-    "error_count": 5,
+    "coverage_pct": 50.0,
+    "error_count": 4,
     "total_layers": 28,
     "kp_index": null,
     "eonet_open": 8
@@ -22,10 +22,10 @@
     "ols_slope_per_cycle": 0.0
   },
   "model": "logistic_calibrated_ewma_v2",
-  "escalation_prob_24h": 0.71,
+  "escalation_prob_24h": 0.7,
   "confidence_interval_95": {
-    "p_low": 0.287,
-    "p_mid": 0.707,
+    "p_low": 0.28,
+    "p_mid": 0.7,
     "p_high": 0.99,
     "half_width": 0.42
   },
@@ -35,21 +35,21 @@
       "label": "Reda / normalisasi sensor"
     },
     "baseline": {
-      "prob": 0.19,
+      "prob": 0.2,
       "label": "Fluktuasi terkelola"
     },
     "adversarial": {
-      "prob": 0.71,
+      "prob": 0.7,
       "label": "Eskalasi multi-domain <=24 jam"
     }
   },
   "seasonality": {
-    "hour_utc": 16.42,
-    "hour_wib": 23.42,
+    "hour_utc": 16.57,
+    "hour_wib": 23.57,
     "day_of_week": 0,
     "is_weekend": false,
-    "diurnal_sin": -0.152,
-    "diurnal_cos": 0.988,
+    "diurnal_sin": -0.113,
+    "diurnal_cos": 0.994,
     "weekly_sin": 0.0,
     "weekly_cos": 1.0
   },
@@ -99,12 +99,12 @@
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 2,
+          "pairs": 3,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_2_c (12h)": {
-          "pairs": 1,
+          "pairs": 2,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },

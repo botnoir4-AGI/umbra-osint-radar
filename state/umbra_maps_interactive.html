@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMBRA Maps v2.0 — Spatial Proximity & Critical Infra</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>body{margin:0;background:#0b1016;color:#e6edf3;font-family:system-ui,sans-serif}#map{height:100vh;width:100%}.hdr{position:fixed;top:12px;left:56px;z-index:999;background:rgba(11,16,22,.88);padding:8px 14px;border:1px solid #30363d;border-radius:8px;font-size:13px}</style>
+</head>
+<body>
+  <div class="hdr"><strong>UMBRA Maps v2.0</strong> — 4 Anchors · 8 IXP/CLS · 1 Events</div>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([-4.5, 112.0], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'© OSM'}).addTo(map);
+    const nodes = [{"name": "Bandung_HQ", "kind": "ANCHOR", "lat": -6.9175, "lon": 107.6191}, {"name": "Jakarta_PDN_Core", "kind": "ANCHOR", "lat": -6.2088, "lon": 106.8456}, {"name": "Surabaya_Node", "kind": "ANCHOR", "lat": -7.2575, "lon": 112.7521}, {"name": "Prabumulih_ATCS", "kind": "ANCHOR", "lat": -3.4328, "lon": 104.2356}, {"name": "IDC_Cyber1_Jakarta", "kind": "IXP_DC", "lat": -6.2383, "lon": 106.8295}, {"name": "Cikarang_DC_Cluster", "kind": "IXP_DC", "lat": -6.3086, "lon": 107.1706}, {"name": "Batam_Nongsa_DC", "kind": "IXP_DC", "lat": 1.1869, "lon": 104.0983}, {"name": "Makassar_Edge_IX", "kind": "IXP_DC", "lat": -5.1477, "lon": 119.4327}, {"name": "Anyer_CLS", "kind": "SUBSEA_CLS", "lat": -6.068, "lon": 105.915}, {"name": "Bali_Singaraja_CLS", "kind": "SUBSEA_CLS", "lat": -8.112, "lon": 115.0882}, {"name": "Manado_CLS", "kind": "SUBSEA_CLS", "lat": 1.4748, "lon": 124.8421}, {"name": "Jayapura_CLS", "kind": "SUBSEA_CLS", "lat": -2.5337, "lon": 140.7181}];
+    nodes.forEach(n => {
+      const color = n.kind === 'ANCHOR' ? '#00e5a0' : (n.kind === 'IXP_DC' ? '#58a6ff' : '#d2a8ff');
+      L.circleMarker([n.lat, n.lon], {radius:6, color, fillOpacity:0.85}).addTo(map).bindPopup(`<b>${n.name}</b><br>${n.kind}`);
+    });
+    const events = [{"source": "target_coord", "coord_type": "operator_anchor", "label": "Primary Target", "lat": -6.9175, "lon": 107.6191, "nearest_anchor": "Bandung_HQ", "nearest_km": 0.0, "nearest_infra": "Cikarang_DC_Cluster (IXP_DC)", "nearest_infra_km": 83.9, "infra_within_250km": 3, "infra_within_500km": 3, "infra_density_index": 1.0, "geofence_radius_km": 150.0, "geofence_breach": false, "breached_nodes": [], "tier": "NEAR"}];
+    events.forEach(e => {
+      const color = e.geofence_breach ? '#ff4d4f' : '#f5a623';
+      L.circle([e.lat, e.lon], {radius:e.geofence_radius_km*1000, color, weight:1, fillOpacity:0.08}).addTo(map);
+      L.circleMarker([e.lat, e.lon], {radius:7, color, fillOpacity:0.9}).addTo(map)
+        .bindPopup(`<b>${e.label}</b><br>Src: ${e.source} (${e.coord_type})<br>Nearest: ${e.nearest_anchor} (${e.nearest_km} km)<br>Infra 500km: ${e.infra_within_500km} | Breach: ${e.geofence_breach}`);
+    });
+  </script>
+</body>
+</html>

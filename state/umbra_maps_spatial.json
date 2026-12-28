@@ -1,16 +1,29 @@
 {
-  "schema": "umbra.maps.spatial.v1.0",
-  "generated_at": "2026-12-28T16:25:49.883866+00:00",
+  "schema": "umbra.maps.spatial.v2.0",
+  "generated_at": "2026-12-28T16:34:07.858289+00:00",
   "anchor_count": 4,
+  "critical_infra_count": 8,
   "tracked_points": 1,
+  "geofence_breach_count": 0,
+  "geofence_breaches": [],
+  "interactive_map_file": "state/umbra_maps_interactive.html",
   "proximities": [
     {
       "source": "target_coord",
+      "coord_type": "operator_anchor",
       "label": "Primary Target",
       "lat": -6.9175,
       "lon": 107.6191,
       "nearest_anchor": "Bandung_HQ",
       "nearest_km": 0.0,
+      "nearest_infra": "Cikarang_DC_Cluster (IXP_DC)",
+      "nearest_infra_km": 83.9,
+      "infra_within_250km": 3,
+      "infra_within_500km": 3,
+      "infra_density_index": 1.0,
+      "geofence_radius_km": 150.0,
+      "geofence_breach": false,
+      "breached_nodes": [],
       "tier": "NEAR"
     }
   ]

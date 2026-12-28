@@ -1,16 +1,17 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-28T16:24Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-28T16:33Z
 
-- **Coverage:** **13/28 (46.4%)**
-- **Master Score:** **91/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.71)**
-- **Health Breakdown:** `OK=13 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=5`
+- **Coverage:** **14/28 (50.0%)**
+- **Master Score:** **91/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.7)**
+- **Health Breakdown:** `OK=14 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=4`
 
-## umbra-blindspot (3 temuan)
+## umbra-blindspot (4 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation.
+- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender, W_greynoise_community, Z_noaa_swpc.
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): R_bgp_ripestat.
 - **[CRITICAL] high_risk_with_blind_sensors:** Master score 91/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `3` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.71`**
+- Samples: `4` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.7`**
 
 ## umbra-maps (1 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -43,6 +44,6 @@
 | `V_shodan_internetdb` | instrument | **OK** | - |
 | `W_greynoise_community` | instrument | **ERROR** | HTTP Error 404: Not Found |
 | `X_ripe_atlas` | instrument | **OK** | - |
-| `Y_celestrak_tle` | instrument | **ERROR** | <urlopen error timed out> |
+| `Y_celestrak_tle` | instrument | **OK** | - |
 | `Z_noaa_swpc` | instrument | **ERROR** | 0 |
 | `AA_nasa_eonet` | instrument | **OK** | - |
