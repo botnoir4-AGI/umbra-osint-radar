@@ -1,0 +1,37 @@
+{
+  "schema": "umbra.osint.targets.v1",
+  "authority": "Adiguna.Sopyan.RootKey",
+  "updated_at": "2026-12-28T14:28:00Z",
+  "repos": [
+    "juanfont/headscale",
+    "tailscale/tailscale"
+  ],
+  "domains": [
+    "headscale.net",
+    "tailscale.com",
+    "desktop-lpjv09s.tailc0f622.ts.net"
+  ],
+  "files": [],
+  "precursor_watch": {
+    "ct_domains": [
+      "headscale.net",
+      "tailscale.com"
+    ],
+    "wayback_prefixes": [
+      "headscale.net/stable/"
+    ],
+    "stack_keywords": [
+      "headscale",
+      "tailscale",
+      "openssl",
+      "docker",
+      "python",
+      "windows"
+    ],
+    "arxiv_queries": [
+      "post-quantum ML-DSA",
+      "sovereign AI mesh"
+    ]
+  },
+  "notes": "Removed two HTTP 404/private repos (UMBRA-gemini, AgriCarbon-Insight-DaaS-MVP); added public tailscale/tailscale."
+}
