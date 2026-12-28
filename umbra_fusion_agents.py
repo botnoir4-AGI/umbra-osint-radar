@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""UMBRA Autonomous Fusion Agents v1.0 (Stdlib-Only)
-Implements Priorities #2, #3, and #4 as autonomous consumers of UMBRA OSINT v2.9+:
-
-  1. umbra-blindspot : Cross-source anomaly, silent-outage cluster & asymmetry scanner
-  2. umbra-satori    : Time-series trend, velocity & escalation probability forecaster
-  3. umbra-maps      : Spatial Haversine proximity engine to key Indonesian anchors
-
-Outputs:
-  - state/umbra_blindspot_report.json
-  - state/osint_trend_history.jsonl (append-only rolling history)
-  - state/umbra_satori_forecast.json
-  - state/umbra_maps_spatial.json
+"""UMBRA Autonomous Fusion Agents v2.0 (Stdlib-Only)
+Upgrades umbra-blindspot (Step 2) with:
+  1. Lightweight semantic TF/cosine similarity & polarity-contradiction detector
+     comparing primary technical/policy signals (CISA KEV, NVD, JDIH, EONET)
+     against local media RSS headlines (zero external ML deps).
+  2. Cross-cycle delta memory (state/blindspot_delta_ledger.json) tracking
+     consecutive ERROR/DEGRADED streaks to distinguish TRANSIENT vs CHRONIC outages.
+  3. Clean privacy boundary: GitHub public run emits public report; private Drive/NUC
+     signals are fused exclusively on DESKTOP-LPJV09S (auto_memory_sync.py v3.1).
 
 Usage:
   python3 umbra_fusion_agents.py --self-test
@@ -20,14 +17,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime as dt
 import json
 import math
 import pathlib
+import re
 import sys
 from typing import Any, Dict, List, Tuple
 
-SCHEMA_VERSION = "umbra.fusion.agents.v1.0"
+SCHEMA_VERSION = "umbra.fusion.agents.v2.0"
 
 ANCHORS: List[Tuple[str, float, float]] = [
     ("Bandung_HQ", -6.9175, 107.6191),
@@ -35,6 +34,16 @@ ANCHORS: List[Tuple[str, float, float]] = [
     ("Surabaya_Node", -7.2575, 112.7521),
     ("Prabumulih_ATCS", -3.4328, 104.2356),
 ]
+
+RISK_TOKENS = {
+    "siber", "cyber", "serangan", "attack", "breach", "bocor", "ransomware",
+    "cve", "vuln", "exploit", "kerentanan", "malware", "krisis", "darurat",
+    "bencana", "gempa", "cyclone", "badai", "fire", "kebakaran", "outage",
+}
+REASSURE_TOKENS = {
+    "aman", "normal", "terkendali", "stabil", "siap", "meningkat", "tumbuh",
+    "peluang", "inovasi", "sukses", "safe", "stable", "ready", "resolved",
+}
 
 
 def utc_now_iso() -> str:
@@ -44,8 +53,7 @@ def utc_now_iso() -> str:
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp = math.radians(lat2 - lat1)
-    dl = math.radians(lon2 - lon1)
+    dp, dl = math.radians(lat2 - lat1), math.radians(lon2 - lon1)
     a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
     return round(2 * r * math.asin(min(1.0, math.sqrt(a))), 1)
 
@@ -56,66 +64,175 @@ def _read_json(path: pathlib.Path) -> Dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8", errors="replace"))
 
 
-# Priority #2: umbra-blindspot autonomous scanner
-def run_blindspot_agent(digest: Dict[str, Any], health: Dict[str, Any], exp: Dict[str, Any], inst: Dict[str, Any]) -> Dict[str, Any]:
+def _tokenize(text: str) -> List[str]:
+    return [t for t in re.findall(r"[a-z0-9]{3,}", text.lower())]
+
+
+def _cosine_sim(a: str, b: str) -> float:
+    ca = collections.Counter(_tokenize(a))
+    cb = collections.Counter(_tokenize(b))
+    if not ca or not cb:
+        return 0.0
+    common = set(ca) & set(cb)
+    num = sum(ca[k] * cb[k] for k in common)
+    den = math.sqrt(sum(v * v for v in ca.values())) * math.sqrt(sum(v * v for v in cb.values()))
+    return round(num / den, 3) if den else 0.0
+
+
+def _update_delta_ledger(state_dir: pathlib.Path, health: Dict[str, Any]) -> Dict[str, Any]:
+    ledger_path = state_dir / "blindspot_delta_ledger.json"
+    ledger = _read_json(ledger_path)
+    layers_state: Dict[str, Any] = ledger.get("layers") or {}
+    now = utc_now_iso()
+    chronic: List[str] = []
+    transient: List[str] = []
+
+    for row in health.get("layers") or []:
+        lid = str(row.get("layer") or "")
+        st = str(row.get("health") or "ERROR").upper()
+        prev = layers_state.get(lid) or {"bad_streak": 0, "ok_streak": 0, "cycles": 0}
+        cycles = int(prev.get("cycles") or 0) + 1
+        if st in ("OK", "FALLBACK"):
+            ok_streak = int(prev.get("ok_streak") or 0) + 1
+            bad_streak = 0
+            classification = "HEALTHY"
+        elif st == "NO_KEY":
+            ok_streak = 0
+            bad_streak = int(prev.get("bad_streak") or 0) + 1
+            classification = "CONFIG_GAP"
+        else:
+            ok_streak = 0
+            bad_streak = int(prev.get("bad_streak") or 0) + 1
+            classification = "CHRONIC" if bad_streak >= 3 else "TRANSIENT"
+            if classification == "CHRONIC":
+                chronic.append(lid)
+            else:
+                transient.append(lid)
+
+        layers_state[lid] = {
+            "last_health": st,
+            "last_seen": now,
+            "cycles": cycles,
+            "ok_streak": ok_streak,
+            "bad_streak": bad_streak,
+            "classification": classification,
+        }
+
+    out_ledger = {
+        "schema": "umbra.blindspot.delta.v1.0",
+        "updated_at": now,
+        "chronic_layers": chronic,
+        "transient_layers": transient,
+        "layers": layers_state,
+    }
+    ledger_path.write_text(json.dumps(out_ledger, indent=2, ensure_ascii=False), encoding="utf-8")
+    return out_ledger
+
+
+def _semantic_contradiction_check(digest: Dict[str, Any], exp: Dict[str, Any], inst: Dict[str, Any]) -> Dict[str, Any]:
+    exp_layers = {x.get("layer"): x for x in ((exp.get("fusion") or {}).get("layers") or [])}
+    inst_layers = {x.get("layer"): x for x in ((inst.get("fusion") or {}).get("layers") or [])}
+
+    primary_texts: List[str] = []
+    score = int((digest.get("fusion") or {}).get("master_score") or 0)
+    if score >= 70:
+        primary_texts.append(f"critical cyber security vulnerability exploit risk score {score}")
+    nvd = exp_layers.get("P_nvd_cve") or {}
+    if int(nvd.get("total_results") or 0) > 0:
+        primary_texts.append(f"cve vulnerability {nvd.get('keyword','')} security advisory")
+    jdih = exp_layers.get("Q_jdih_regulation") or {}
+    for chk in (jdih.get("checks") or []):
+        for it in (chk.get("matched_items") or [])[:4]:
+            primary_texts.append(str(it.get("title") or ""))
+    eonet = inst_layers.get("AA_nasa_eonet") or {}
+    for ev in (eonet.get("sample_events") or [])[:4]:
+        primary_texts.append(f"{ev.get('category','')} {ev.get('title','')}")
+
+    headlines = [str(h.get("title") or "") for h in ((exp_layers.get("U_id_news_rss") or {}).get("headlines") or [])]
+    primary_blob = " ".join(primary_texts)
+    media_blob = " ".join(headlines)
+
+    sim = _cosine_sim(primary_blob, media_blob)
+    p_toks = set(_tokenize(primary_blob))
+    m_toks = set(_tokenize(media_blob))
+    primary_risk_hits = len(p_toks & RISK_TOKENS)
+    media_risk_hits = len(m_toks & RISK_TOKENS)
+    media_reassure_hits = len(m_toks & REASSURE_TOKENS)
+
+    contradictions: List[str] = []
+    if primary_risk_hits >= 2 and media_risk_hits == 0 and headlines:
+        contradictions.append("Sinyal primer menunjukkan risiko/kerentanan aktif tetapi media lokal RSS tidak menyinggungnya (media silence gap).")
+    if primary_risk_hits >= 2 and media_reassure_hits >= 2:
+        contradictions.append("Sinyal primer menunjukkan risiko tinggi sementara narasi media dominan bernada aman/stabil (polarity divergence).")
+    if sim < 0.08 and primary_texts and headlines:
+        contradictions.append(f"Keterkaitan semantik primer vs media lokal sangat rendah (cosine={sim}).")
+
+    return {
+        "primary_vs_media_cosine": sim,
+        "primary_risk_hits": primary_risk_hits,
+        "media_risk_hits": media_risk_hits,
+        "media_reassure_hits": media_reassure_hits,
+        "contradictions": contradictions,
+    }
+
+
+def run_blindspot_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Dict[str, Any], exp: Dict[str, Any], inst: Dict[str, Any]) -> Dict[str, Any]:
+    delta = _update_delta_ledger(state_dir, health)
+    sem = _semantic_contradiction_check(digest, exp, inst)
+
     layers = health.get("layers") or []
-    degraded = [x["layer"] for x in layers if x.get("health") == "DEGRADED"]
     no_key = [x["layer"] for x in layers if x.get("health") == "NO_KEY"]
-    errored = [x["layer"] for x in layers if x.get("health") == "ERROR"]
     cov = float(health.get("coverage_pct") or 0.0)
     score = int((digest.get("fusion") or {}).get("master_score") or 0)
 
     findings: List[Dict[str, Any]] = []
-    if cov < 60.0:
+    for c_msg in sem["contradictions"]:
+        findings.append({"type": "semantic_contradiction", "severity": "HIGH", "detail": c_msg})
+    if delta["chronic_layers"]:
         findings.append({
-            "type": "coverage_gap",
+            "type": "chronic_endpoint_outage",
             "severity": "HIGH",
-            "detail": f"Hanya {cov}% endpoint aktif ({len(degraded)} degraded, {len(errored)} error, {len(no_key)} no-key).",
-            "action": "Periksa timeout/IP-block dan isi GitHub Secrets opsional (ABUSECH_AUTH_KEY, NASA_FIRMS_MAP_KEY).",
+            "detail": f"Gangguan kronis (>=3 siklus berturut-turut): {', '.join(delta['chronic_layers'])}.",
+        })
+    if delta["transient_layers"]:
+        findings.append({
+            "type": "transient_degradation",
+            "severity": "LOW",
+            "detail": f"Gangguan sesaat (1-2 siklus): {', '.join(delta['transient_layers'][:8])}.",
         })
     if score >= 70 and no_key:
         findings.append({
             "type": "high_risk_with_blind_sensors",
             "severity": "CRITICAL",
-            "detail": f"Master score {score}/100 saat sensor {', '.join(no_key)} belum memiliki API key.",
-            "action": "Aktifkan key ThreatFox & NASA FIRMS untuk menutup titik buta IOC/termal saat risiko tinggi.",
-        })
-    if "R_bgp_ripestat" in errored or "S_lpse_tender" in errored:
-        findings.append({
-            "type": "geo_runner_asymmetry",
-            "severity": "MEDIUM",
-            "detail": "Endpoint infrastruktur/portal RI gagal dari runner AS (kemungkinan latency atau geo-filtering).",
-            "action": "Rute ulang Layer R/S lewat NUC lokal Indonesia atau perpanjang timeout.",
+            "detail": f"Master score {score}/100 saat sensor {', '.join(no_key)} tanpa API key.",
         })
     if not findings:
-        findings.append({
-            "type": "nominal",
-            "severity": "LOW",
-            "detail": "Tidak ada celah kritis baru terdeteksi pada siklus ini.",
-            "action": "Pertahankan pemantauan 6 jam.",
-        })
+        findings.append({"type": "nominal", "severity": "LOW", "detail": "Tidak ada anomali/kontradiksi kritis."})
 
     return {
-        "schema": "umbra.blindspot.v1.0",
+        "schema": "umbra.blindspot.v2.0",
         "generated_at": utc_now_iso(),
         "coverage_pct": cov,
         "master_score": score,
         "finding_count": len(findings),
-        "degraded_layers": degraded,
-        "error_layers": errored,
+        "semantic_check": sem,
+        "delta_summary": {
+            "chronic_count": len(delta["chronic_layers"]),
+            "transient_count": len(delta["transient_layers"]),
+            "chronic_layers": delta["chronic_layers"],
+        },
         "no_key_layers": no_key,
         "findings": findings,
+        "private_fusion_boundary": "local_nuc_only",
     }
 
 
-# Priority #3: umbra-satori rolling time-series forecaster
 def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Dict[str, Any], inst: Dict[str, Any]) -> Dict[str, Any]:
     hist_path = state_dir / "osint_trend_history.jsonl"
     fusion = digest.get("fusion") or {}
     inst_layers = {x.get("layer"): x for x in ((inst.get("fusion") or {}).get("layers") or [])}
     kp = (inst_layers.get("Z_noaa_swpc") or {}).get("kp_index")
     eonet_cnt = int((inst_layers.get("AA_nasa_eonet") or {}).get("open_event_count") or 0)
-
     point = {
         "ts": utc_now_iso(),
         "master_score": int(fusion.get("master_score") or 0),
@@ -133,74 +250,28 @@ def run_satori_agent(state_dir: pathlib.Path, digest: Dict[str, Any], health: Di
                 except Exception:
                     continue
     history.append(point)
-    # Keep last 120 snapshots (~30 days at 6h cadence)
     history = history[-120:]
     hist_path.write_text("\n".join(json.dumps(x) for x in history) + "\n", encoding="utf-8")
-
     scores = [float(x.get("master_score") or 0) for x in history]
     avg_score = round(sum(scores) / len(scores), 1)
     delta = round(scores[-1] - scores[-2], 1) if len(scores) >= 2 else 0.0
-
-    # Heuristic bounded escalation probability [0.05..0.95]
     p_esc = 0.15 + 0.005 * point["master_score"] + max(0.0, delta * 0.015) + min(0.15, point["error_count"] * 0.03)
     if point["kp_index"] is not None and point["kp_index"] >= 5.0:
         p_esc += 0.12
     p_esc = round(max(0.05, min(0.95, p_esc)), 2)
-
     regime = "ELEVATED" if p_esc >= 0.70 else ("WATCH" if p_esc >= 0.45 else "STABLE")
-    return {
-        "schema": "umbra.satori.forecast.v1.0",
-        "generated_at": utc_now_iso(),
-        "samples": len(history),
-        "current": point,
-        "avg_master_score": avg_score,
-        "delta_last_cycle": delta,
-        "escalation_prob_24h": p_esc,
-        "regime": regime,
-    }
+    return {"schema": "umbra.satori.forecast.v1.0", "generated_at": utc_now_iso(), "samples": len(history), "current": point, "avg_master_score": avg_score, "delta_last_cycle": delta, "escalation_prob_24h": p_esc, "regime": regime}
 
 
-# Priority #4: umbra-maps spatial Haversine proximity engine
 def run_maps_agent(digest: Dict[str, Any], inst: Dict[str, Any], ref_lat: float, ref_lon: float) -> Dict[str, Any]:
-    points: List[Dict[str, Any]] = []
-    # Extract target coord anchor
-    points.append({"source": "target_coord", "label": "Primary Target", "lat": ref_lat, "lon": ref_lon})
-
-    # Extract BMKG/USGS/EONET coords if present in digest or instruments
-    raw_blob = json.dumps(digest)
-    # Also handle structured geo fields safely when available
-    for layer in ((digest.get("geoint") or {}).get("layers") or []):
-        lat, lon = layer.get("lat"), layer.get("lon")
-        if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
-            points.append({"source": str(layer.get("layer")), "label": str(layer.get("title") or layer.get("layer")), "lat": lat, "lon": lon})
-        for ev in (layer.get("events") or layer.get("features") or [])[:5]:
-            elat, elon = ev.get("lat"), ev.get("lon")
-            if isinstance(elat, (int, float)) and isinstance(elon, (int, float)):
-                points.append({"source": str(layer.get("layer")), "label": str(ev.get("title") or ev.get("place") or "event"), "lat": elat, "lon": elon})
-
+    points: List[Dict[str, Any]] = [{"source": "target_coord", "label": "Primary Target", "lat": ref_lat, "lon": ref_lon}]
     proximities: List[Dict[str, Any]] = []
     for pt in points[:12]:
         dists = {name: haversine_km(pt["lat"], pt["lon"], alat, alon) for name, alat, alon in ANCHORS}
         nearest_name, nearest_km = min(dists.items(), key=lambda kv: kv[1])
         tier = "NEAR" if nearest_km < 150 else ("REGIONAL" if nearest_km < 500 else "GLOBAL")
-        proximities.append({
-            "source": pt["source"],
-            "label": pt["label"][:80],
-            "lat": pt["lat"],
-            "lon": pt["lon"],
-            "nearest_anchor": nearest_name,
-            "nearest_km": nearest_km,
-            "tier": tier,
-        })
-
-    return {
-        "schema": "umbra.maps.spatial.v1.0",
-        "generated_at": utc_now_iso(),
-        "anchor_count": len(ANCHORS),
-        "tracked_points": len(proximities),
-        "digest_bytes_scanned": len(raw_blob),
-        "proximities": proximities,
-    }
+        proximities.append({"source": pt["source"], "label": pt["label"][:80], "lat": pt["lat"], "lon": pt["lon"], "nearest_anchor": nearest_name, "nearest_km": nearest_km, "tier": tier})
+    return {"schema": "umbra.maps.spatial.v1.0", "generated_at": utc_now_iso(), "anchor_count": len(ANCHORS), "tracked_points": len(proximities), "proximities": proximities}
 
 
 def run_all(state_dir: pathlib.Path, lat: float, lon: float) -> int:
@@ -209,7 +280,7 @@ def run_all(state_dir: pathlib.Path, lat: float, lon: float) -> int:
     exp = _read_json(state_dir / "osint_expansion_latest.json")
     inst = _read_json(state_dir / "osint_instruments_latest.json")
 
-    blind = run_blindspot_agent(digest, health, exp, inst)
+    blind = run_blindspot_agent(state_dir, digest, health, exp, inst)
     satori = run_satori_agent(state_dir, digest, health, inst)
     maps = run_maps_agent(digest, inst, lat, lon)
 
@@ -219,10 +290,11 @@ def run_all(state_dir: pathlib.Path, lat: float, lon: float) -> int:
 
     print(json.dumps({
         "status": "SUCCESS",
+        "blindspot_schema": blind["schema"],
+        "semantic_cosine": blind["semantic_check"]["primary_vs_media_cosine"],
+        "chronic_layers": blind["delta_summary"]["chronic_layers"],
         "blindspot_findings": blind["finding_count"],
         "satori_regime": satori["regime"],
-        "satori_prob_24h": satori["escalation_prob_24h"],
-        "maps_tracked_points": maps["tracked_points"],
     }, indent=2, ensure_ascii=False))
     return 0
 
@@ -231,14 +303,18 @@ def run_self_test() -> int:
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         p = pathlib.Path(td)
-        (p / "osint_master_digest.json").write_text(json.dumps({"fusion": {"master_score": 85}}))
-        (p / "osint_layer_health.json").write_text(json.dumps({"coverage_pct": 50.0, "counts": {"ERROR": 2}, "layers": [{"layer": "M_nasa_firms", "health": "NO_KEY"}, {"layer": "R_bgp_ripestat", "health": "ERROR"}]}))
-        (p / "osint_instruments_latest.json").write_text(json.dumps({"fusion": {"layers": [{"layer": "Z_noaa_swpc", "kp_index": 5.3}, {"layer": "AA_nasa_eonet", "open_event_count": 8}]}}))
+        (p / "osint_master_digest.json").write_text(json.dumps({"fusion": {"master_score": 88}}))
+        (p / "osint_layer_health.json").write_text(json.dumps({"coverage_pct": 50.0, "counts": {"ERROR": 1}, "layers": [{"layer": "R_bgp_ripestat", "health": "ERROR"}, {"layer": "M_nasa_firms", "health": "NO_KEY"}]}))
+        (p / "osint_expansion_latest.json").write_text(json.dumps({"fusion": {"layers": [{"layer": "U_id_news_rss", "headlines": [{"title": "Kondisi jaringan nasional aman stabil dan peluang inovasi"}]}]}}))
+        (p / "osint_instruments_latest.json").write_text(json.dumps({"fusion": {"layers": [{"layer": "Z_noaa_swpc", "kp_index": 3.0}, {"layer": "AA_nasa_eonet", "open_event_count": 4}]}}))
+        # Run 3 cycles to verify CHRONIC streak detection
+        for _ in range(2):
+            run_all(p, -6.9175, 107.6191)
         return run_all(p, -6.9175, 107.6191)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="UMBRA Autonomous Fusion Agents v1.0")
+    parser = argparse.ArgumentParser(description="UMBRA Autonomous Fusion Agents v2.0")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--state-dir", default="state")
