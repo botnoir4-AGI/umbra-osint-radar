@@ -1,12 +1,12 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2026-12-29T00:36:12.191520+00:00",
-  "samples": 6,
+  "generated_at": "2026-12-29T00:53:45.985421+00:00",
+  "samples": 7,
   "sample_maturity": "COLD_START",
-  "effective_window_days": 1.5,
-  "calibration_warning": "Sampel masih 6 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
+  "effective_window_days": 1.75,
+  "calibration_warning": "Sampel masih 7 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
   "current": {
-    "ts": "2026-12-29T00:36:12.191520+00:00",
+    "ts": "2026-12-29T00:53:45.985421+00:00",
     "master_score": 91,
     "coverage_pct": 50.0,
     "error_count": 4,
@@ -24,10 +24,10 @@
   "model": "logistic_calibrated_ewma_v2",
   "escalation_prob_24h": 0.72,
   "confidence_interval_95": {
-    "p_low": 0.357,
+    "p_low": 0.383,
     "p_mid": 0.717,
     "p_high": 0.99,
-    "half_width": 0.36
+    "half_width": 0.334
   },
   "qls_branches": {
     "optimistic": {
@@ -44,12 +44,12 @@
     }
   },
   "seasonality": {
-    "hour_utc": 0.6,
-    "hour_wib": 7.6,
+    "hour_utc": 0.88,
+    "hour_wib": 7.88,
     "day_of_week": 1,
     "is_weekend": false,
-    "diurnal_sin": 0.914,
-    "diurnal_cos": -0.407,
+    "diurnal_sin": 0.881,
+    "diurnal_cos": -0.473,
     "weekly_sin": 0.782,
     "weekly_cos": 0.623
   },
@@ -99,17 +99,17 @@
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 5,
+          "pairs": 6,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_2_c (12h)": {
-          "pairs": 4,
+          "pairs": 5,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_4_c (24h)": {
-          "pairs": 2,
+          "pairs": 3,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         }
@@ -120,7 +120,7 @@
   },
   "backtest": {
     "status": "INSUFFICIENT_HISTORY",
-    "evaluated_pairs": 2,
+    "evaluated_pairs": 3,
     "min_required_pairs": 8,
     "brier_score": null,
     "calibration_bias": null,
