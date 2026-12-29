@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-29T01:02:04.262735+00:00",
+  "generated_at": "2026-12-29T06:27:55.828692+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -198,6 +198,30 @@
     "usgs_raw_count": 12,
     "usgs_features": [
       {
+        "title": "M5 southern Mid-Atlantic Ridge",
+        "mag": 5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -13.7961,
+            -14.2084,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.7 Southwest Indian Ridge",
+        "mag": 4.7,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            58.3322,
+            -31.2929,
+            10
+          ]
+        }
+      },
+      {
         "title": "M5.3 86 km SSW of Acajutla, El Salvador",
         "mag": 5.3,
         "geometry": {
@@ -314,30 +338,6 @@
             -177.8961,
             -17.9939,
             618.708
-          ]
-        }
-      },
-      {
-        "title": "M4.6 24 km WSW of Apongo, Peru",
-        "mag": 4.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -74.1448,
-            -14.0998,
-            84.579
-          ]
-        }
-      },
-      {
-        "title": "M4.6 Chagos Archipelago region",
-        "mag": 4.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            68.7262,
-            -5.3502,
-            10
           ]
         }
       }

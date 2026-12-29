@@ -1,55 +1,55 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2026-12-29T01:02:04.810432+00:00",
-  "samples": 8,
+  "generated_at": "2026-12-29T06:27:56.643978+00:00",
+  "samples": 9,
   "sample_maturity": "COLD_START",
-  "effective_window_days": 2.0,
-  "calibration_warning": "Sampel masih 8 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
+  "effective_window_days": 2.25,
+  "calibration_warning": "Sampel masih 9 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
   "current": {
-    "ts": "2026-12-29T01:02:04.810432+00:00",
-    "master_score": 91,
-    "coverage_pct": 46.4,
-    "error_count": 5,
+    "ts": "2026-12-29T06:27:56.643978+00:00",
+    "master_score": 100,
+    "coverage_pct": 64.3,
+    "error_count": 1,
     "total_layers": 28,
-    "kp_index": null,
+    "kp_index": 3.67,
     "eonet_open": 8
   },
   "stats": {
-    "avg_master_score": 91.0,
-    "ewma_master_score": 91.0,
-    "rolling_std": 0.0,
-    "delta_last_cycle": 0.0,
-    "ols_slope_per_cycle": 0.0
+    "avg_master_score": 92.0,
+    "ewma_master_score": 94.15,
+    "rolling_std": 3.0,
+    "delta_last_cycle": 9.0,
+    "ols_slope_per_cycle": 0.6
   },
   "model": "logistic_calibrated_ewma_v2",
-  "escalation_prob_24h": 0.72,
+  "escalation_prob_24h": 0.74,
   "confidence_interval_95": {
-    "p_low": 0.413,
-    "p_mid": 0.723,
+    "p_low": 0.425,
+    "p_mid": 0.737,
     "p_high": 0.99,
-    "half_width": 0.31
+    "half_width": 0.312
   },
   "qls_branches": {
     "optimistic": {
-      "prob": 0.1,
+      "prob": 0.09,
       "label": "Reda / normalisasi sensor"
     },
     "baseline": {
-      "prob": 0.18,
+      "prob": 0.17,
       "label": "Fluktuasi terkelola"
     },
     "adversarial": {
-      "prob": 0.72,
+      "prob": 0.74,
       "label": "Eskalasi multi-domain <=24 jam"
     }
   },
   "seasonality": {
-    "hour_utc": 1.03,
-    "hour_wib": 8.03,
+    "hour_utc": 6.45,
+    "hour_wib": 13.45,
     "day_of_week": 1,
     "is_weekend": false,
-    "diurnal_sin": 0.862,
-    "diurnal_cos": -0.508,
+    "diurnal_sin": -0.371,
+    "diurnal_cos": -0.929,
     "weekly_sin": 0.782,
     "weekly_cos": 0.623
   },
@@ -99,17 +99,17 @@
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 7,
+          "pairs": 8,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_2_c (12h)": {
-          "pairs": 6,
+          "pairs": 7,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_4_c (24h)": {
-          "pairs": 4,
+          "pairs": 5,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         }
@@ -120,7 +120,7 @@
   },
   "backtest": {
     "status": "INSUFFICIENT_HISTORY",
-    "evaluated_pairs": 4,
+    "evaluated_pairs": 5,
     "min_required_pairs": 8,
     "brier_score": null,
     "calibration_bias": null,
