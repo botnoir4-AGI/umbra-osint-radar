@@ -72,8 +72,9 @@ def build_health_ledger(digest: Dict[str, Any], expansion: Dict[str, Any], instr
     gh_err = any("github" in str(e.get("stage", "")).lower() or "collector" in str(e.get("stage", "")).lower() for e in errors)
     entries.append({"layer": "GH_collector", "group": "cyber", "health": "ERROR" if gh_err else "OK", "reason": "collector error" if gh_err else ""})
 
+    cyber_prefixes = {str(x).split("_")[0] for x in cyber_active}
     for lid in ALL_CYBER_LAYERS:
-        if lid in cyber_active:
+        if lid in cyber_active or lid.split("_")[0] in cyber_prefixes:
             entries.append({"layer": lid, "group": "cyber", "health": "OK", "reason": ""})
         elif lid == "G_threatfox" and not os.environ.get("ABUSECH_AUTH_KEY", "").strip():
             entries.append({"layer": lid, "group": "cyber", "health": "NO_KEY", "reason": "ABUSECH_AUTH_KEY belum diisi"})
@@ -82,8 +83,9 @@ def build_health_ledger(digest: Dict[str, Any], expansion: Dict[str, Any], instr
         else:
             entries.append({"layer": lid, "group": "cyber", "health": "DEGRADED", "reason": "tidak aktif di output"})
 
+    geoint_prefixes = {str(x).split("_")[0] for x in geoint_active}
     for lid in ALL_GEOINT_LAYERS:
-        if lid in geoint_active:
+        if lid in geoint_active or lid.split("_")[0] in geoint_prefixes:
             entries.append({"layer": lid, "group": "geoint", "health": "OK", "reason": ""})
         elif any(tok in err_blob for tok in (lid.lower(), lid.split("_")[1].lower())):
             entries.append({"layer": lid, "group": "geoint", "health": "DEGRADED", "reason": "HTTP/timeout di siklus ini"})
