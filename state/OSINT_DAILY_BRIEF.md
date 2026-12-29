@@ -1,20 +1,23 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-28T16:33Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-29T00:05Z
 
 - **Coverage:** **14/28 (50.0%)**
-- **Master Score:** **91/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.7)**
+- **Master Score:** **91/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.72)**
 - **Health Breakdown:** `OK=14 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=4`
 
-## umbra-blindspot (4 temuan)
+## umbra-blindspot (3 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
-- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender, W_greynoise_community, Z_noaa_swpc.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): R_bgp_ripestat.
+- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender, W_greynoise_community, Z_noaa_swpc.
 - **[CRITICAL] high_risk_with_blind_sensors:** Master score 91/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `4` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.7`**
+- Samples: `5` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.72`**
 
-## umbra-maps (1 titik terlacak)
+## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
+- `Tropical Cyclone 08P` → nearest `Surabaya_Node` (`10681.5 km`, **GLOBAL**)
+- `Prescribed Fire Rx Newton 0510, Newton, Texas` → nearest `Surabaya_Node` (`16188.5 km`, **GLOBAL**)
+- `Prescribed Fire TPR Texas Point RX, Jefferson, Texas` → nearest `Surabaya_Node` (`16273.9 km`, **GLOBAL**)
+- `Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas` → nearest `Surabaya_Node` (`16194.3 km`, **GLOBAL**)
 
 ## Status Kesehatan 28 Endpoint
 | Layer | Group | Health | Catatan |
@@ -29,7 +32,7 @@
 | `G_threatfox` | cyber | **NO_KEY** | ABUSECH_AUTH_KEY belum diisi |
 | `H_bmkg_seismic` | geoint | **OK** | - |
 | `I_usgs_seismic` | geoint | **OK** | - |
-| `J_open_meteo` | geoint | **DEGRADED** | tidak aktif di output |
+| `J_open_meteo` | geoint | **DEGRADED** | HTTP/timeout di siklus ini |
 | `K_osm_overpass` | geoint | **DEGRADED** | tidak aktif di output |
 | `L_opensky` | geoint | **DEGRADED** | tidak aktif di output |
 | `M_nasa_firms` | expansion | **NO_KEY** | NASA_FIRMS_MAP_KEY belum diisi di environment / GitHub Secrets. |

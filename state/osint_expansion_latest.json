@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-28T16:34:04.215754+00:00",
+  "generated_at": "2026-12-29T00:05:47.947798+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 98.800325
           }
         ],
-        "latency_ms": 666.9
+        "latency_ms": 315.9
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 102.4,
-        "pm10": 102.9,
-        "us_aqi": 145,
-        "time": "2026-12-28T16:00",
-        "latency_ms": 375.2
+        "pm2_5": 93.4,
+        "pm10": 94.3,
+        "us_aqi": 131,
+        "time": "2026-12-29T00:00",
+        "latency_ms": 618.3
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 1775.9
+        "latency_ms": 4666.5
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,12 +112,11 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125781,
-            "content_sha256_16": "72bc8002fbfc1b38",
+            "bytes_read": 125370,
+            "content_sha256_16": "41c70b7352cf4d3c",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
-              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -153,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 3783.3
+        "latency_ms": 2590.5
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 31233.1
+        "latency_ms": 31514.0
       },
       {
         "layer": "S_lpse_tender",
@@ -181,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1110.9
+        "latency_ms": 1094.8
       },
       {
         "layer": "T_fx_macro",
@@ -195,7 +194,7 @@
           "IDR": 18448,
           "SGD": 1.3011
         },
-        "latency_ms": 214.4
+        "latency_ms": 291.7
       },
       {
         "layer": "U_id_news_rss",
@@ -223,6 +222,12 @@
             "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           },
           {
+            "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
+            "source": "Kementerian Komunikasi dan Digital",
+            "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
+          },
+          {
             "title": "Komdigi Kaji Aturan Pusat Data dan Jaringan Kabel Laut - Peradaban.id",
             "source": "Peradaban.id",
             "pub_date": "Tue, 22 Dec 2026 10:26:05 GMT",
@@ -233,15 +238,9 @@
             "source": "TVRI News",
             "pub_date": "Tue, 22 Dec 2026 11:08:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbG1hNEhaLU1uUFdWNVYwM2Z5a1IxSmxUbTZUYmZGWTc5SExJNm1WWWdUSHNHaU5NU3lJSVlZc1F1Z3FwTFhURG5iUnRka2dKdjZFY25jX1JROUptMF9xeE5rNl96T2tlX3Q2MnNFOHdwSEp3VEtUcjZRcW5zM3dhTC1uczkxT3E1Y21aUFpKMDFNRGNxWXJCQ1p2bU1WdkFR?oc=5"
-          },
-          {
-            "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
-            "source": "Kementerian Komunikasi dan Digital",
-            "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
           }
         ],
-        "latency_ms": 408.1
+        "latency_ms": 460.9
       }
     ]
   }

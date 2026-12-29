@@ -1,0 +1,432 @@
+{
+  "schema": "umbra.demiurgic.v1.0",
+  "generated_at": "2026-12-29T00:05:57.814441+00:00",
+  "macro_divergence": {
+    "status": "OK",
+    "world_bank": {
+      "inflation_cpi_yoy": {
+        "IDN": {
+          "year": "2025",
+          "value": 1.91
+        },
+        "USA": {
+          "year": "2024",
+          "value": 2.95
+        }
+      },
+      "gdp_growth_yoy": {
+        "IDN": {
+          "year": "2025",
+          "value": 5.11
+        },
+        "USA": {
+          "year": "2025",
+          "value": 2.16
+        }
+      }
+    },
+    "fx": {
+      "latest": {
+        "CNY": 6.6831,
+        "EUR": 0.93659,
+        "IDR": 18448,
+        "JPY": 162.57,
+        "SGD": 1.3011
+      },
+      "delta_7d_pct": {
+        "USD/IDR": 0.1,
+        "USD/SGD": 0.0,
+        "USD/CNY": -0.35
+      },
+      "date": "2026-12-28"
+    },
+    "inflation_spread_id_minus_us": -1.04,
+    "macro_posture_30_90d": "EASING_WINDOW",
+    "errors": []
+  },
+  "humanitarian_hydromet": {
+    "status": "OK",
+    "reliefweb_count": 0,
+    "reliefweb_reports": [],
+    "eonet_raw_count": 12,
+    "eonet_events": [
+      {
+        "id": "EONET_27376",
+        "title": "Tropical Cyclone 08P",
+        "category": "Severe Storms",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -148.9,
+            -15.3
+          ]
+        }
+      },
+      {
+        "id": "EONET_27375",
+        "title": "Prescribed Fire Rx Newton 0510, Newton, Texas",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -93.79166667,
+            31.12416667
+          ]
+        }
+      },
+      {
+        "id": "EONET_27297",
+        "title": "Prescribed Fire TPR Texas Point RX, Jefferson, Texas",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -93.939825,
+            29.692123
+          ]
+        }
+      },
+      {
+        "id": "EONET_27298",
+        "title": "Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -95.566083,
+            28.91415
+          ]
+        }
+      },
+      {
+        "id": "EONET_27299",
+        "title": "Prescribed Fire BRR Brood Pond RX, Matagorda, Texas",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -95.822778,
+            28.761167
+          ]
+        }
+      },
+      {
+        "id": "EONET_27300",
+        "title": "Prescribed Fire BRR Middle Bayou RX, Brazoria, Texas",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -95.271117,
+            29.098483
+          ]
+        }
+      },
+      {
+        "id": "EONET_27421",
+        "title": "Prescribed Fire RX - Spruce 2, Saguache, Colorado",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -106.524031,
+            38.001956
+          ]
+        }
+      },
+      {
+        "id": "EONET_27422",
+        "title": "Prescribed Fire RX - Spruce Stewardship Sub 1, Saguache, Colorado",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -106.37187,
+            38.032249
+          ]
+        }
+      },
+      {
+        "id": "EONET_27140",
+        "title": "Wildfire Marsh 2, Yuma, Arizona",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -114.455283,
+            32.871133
+          ]
+        }
+      },
+      {
+        "id": "EONET_27141",
+        "title": "Prescribed Fire NP RX - KINGS LAKE TS, Pend Oreille, Washington",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -117.206955,
+            48.41652
+          ]
+        }
+      },
+      {
+        "id": "EONET_27005",
+        "title": "Prescribed Fire SL RX - CEDAR SMACKOUT, Pend Oreille, Washington",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -117.531232,
+            48.808126
+          ]
+        }
+      },
+      {
+        "id": "EONET_27142",
+        "title": "Prescribed Fire RX - Race Piles, Rio Grande, Colorado",
+        "category": "Wildfires",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -106.603477,
+            37.509806
+          ]
+        }
+      }
+    ],
+    "usgs_raw_count": 12,
+    "usgs_features": [
+      {
+        "title": "M5.3 86 km SSW of Acajutla, El Salvador",
+        "mag": 5.3,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -90.1782,
+            12.8949,
+            26.168
+          ]
+        }
+      },
+      {
+        "title": "M4.7 153 km NNW of Caluula, Somalia",
+        "mag": 4.7,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            50.3283,
+            13.291,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M5.1 61 km WSW of Ternate, Indonesia",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            126.9013,
+            0.5208,
+            64.499
+          ]
+        }
+      },
+      {
+        "title": "M4.5 18 km ESE of Jurm, Afghanistan",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            71.0275,
+            36.8105,
+            92.231
+          ]
+        }
+      },
+      {
+        "title": "M4.9 Fiji region",
+        "mag": 4.9,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -178.5066,
+            -21.0791,
+            535.469
+          ]
+        }
+      },
+      {
+        "title": "M5 29 km W of Fry, Greece",
+        "mag": 5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            26.6019,
+            35.4687,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.5 289 km ESE of Attu Station, Alaska",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            176.8934,
+            51.5955,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M5 37 km WNW of Fry, Greece",
+        "mag": 5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            26.5551,
+            35.572,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.5 27 km NNW of Coquimbo, Chile",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -71.4942,
+            -29.7404,
+            50.372
+          ]
+        }
+      },
+      {
+        "title": "M5.6 295 km E of Levuka, Fiji",
+        "mag": 5.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -177.8961,
+            -17.9939,
+            618.708
+          ]
+        }
+      },
+      {
+        "title": "M4.6 24 km WSW of Apongo, Peru",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.1448,
+            -14.0998,
+            84.579
+          ]
+        }
+      },
+      {
+        "title": "M4.6 Chagos Archipelago region",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            68.7262,
+            -5.3502,
+            10
+          ]
+        }
+      }
+    ],
+    "bmkg_raw_count": 8,
+    "bmkg_events": [
+      {
+        "title": "BMKG M5.2 17 km TimurLaut BURU-MALUKU",
+        "Tanggal": "27 Des 2026",
+        "Jam": "11:03:09 WIB",
+        "Coordinates": "-3.12,127.17",
+        "Wilayah": "17 km TimurLaut BURU-MALUKU"
+      },
+      {
+        "title": "BMKG M5.4 80 km BaratLaut PULAUKARATUNG-SULUT",
+        "Tanggal": "27 Des 2026",
+        "Jam": "09:30:33 WIB",
+        "Coordinates": "5.17,126.48",
+        "Wilayah": "80 km BaratLaut PULAUKARATUNG-SULUT"
+      },
+      {
+        "title": "BMKG M5.6 136 km TimurLaut LARANTUKA-NTT",
+        "Tanggal": "27 Des 2026",
+        "Jam": "04:08:33 WIB",
+        "Coordinates": "-7.19,123.47",
+        "Wilayah": "136 km TimurLaut LARANTUKA-NTT"
+      },
+      {
+        "title": "BMKG M5.9 104 km BaratLaut TOLI-TOLI-SULTENG",
+        "Tanggal": "26 Des 2026",
+        "Jam": "04:52:21 WIB",
+        "Coordinates": "0.97,119.82",
+        "Wilayah": "104 km BaratLaut TOLI-TOLI-SULTENG"
+      },
+      {
+        "title": "BMKG M5.6 114 km BaratLaut PULAUKARATUNG-SULUT",
+        "Tanggal": "24 Des 2026",
+        "Jam": "21:37:10 WIB",
+        "Coordinates": "5.62,126.52",
+        "Wilayah": "114 km BaratLaut PULAUKARATUNG-SULUT"
+      },
+      {
+        "title": "BMKG M5.4 99 km BaratDaya KEP-MENTAWAI-SUMBAR",
+        "Tanggal": "24 Des 2026",
+        "Jam": "21:22:38 WIB",
+        "Coordinates": "-2.28,98.71",
+        "Wilayah": "99 km BaratDaya KEP-MENTAWAI-SUMBAR"
+      },
+      {
+        "title": "BMKG M5.1 87 km BaratDaya TANGGAMUS-LAMPUNG",
+        "Tanggal": "22 Des 2026",
+        "Jam": "16:30:16 WIB",
+        "Coordinates": "-6.18,104.31",
+        "Wilayah": "87 km BaratDaya TANGGAMUS-LAMPUNG"
+      },
+      {
+        "title": "BMKG M5.9 201 km BaratDaya SERAMBAGIANTIMUR-MALUKU",
+        "Tanggal": "19 Des 2026",
+        "Jam": "13:03:03 WIB",
+        "Coordinates": "-4.92,130.44",
+        "Wilayah": "201 km BaratDaya SERAMBAGIANTIMUR-MALUKU"
+      }
+    ],
+    "errors": [
+      "reliefweb:HTTP_410"
+    ]
+  },
+  "maritime_chokepoints": {
+    "tracked_hubs": 5,
+    "alert_count": 3,
+    "alerts": [
+      {
+        "chokepoint": "Selat_Sunda",
+        "event": "BMKG M5.1 87 km BaratDaya TANGGAMUS-LAMPUNG",
+        "distance_km": 160.5,
+        "tier": "HIGH"
+      },
+      {
+        "chokepoint": "Tanjung_Priok_Port",
+        "event": "BMKG M5.1 87 km BaratDaya TANGGAMUS-LAMPUNG",
+        "distance_km": 284.3,
+        "tier": "WATCH"
+      },
+      {
+        "chokepoint": "Selat_Malaka",
+        "event": "BMKG M5.4 99 km BaratDaya KEP-MENTAWAI-SUMBAR",
+        "distance_km": 599.3,
+        "tier": "WATCH"
+      }
+    ]
+  }
+}

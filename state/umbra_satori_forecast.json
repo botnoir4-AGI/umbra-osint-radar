@@ -1,12 +1,12 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2026-12-28T16:34:07.857482+00:00",
-  "samples": 4,
+  "generated_at": "2026-12-29T00:05:57.875392+00:00",
+  "samples": 5,
   "sample_maturity": "COLD_START",
-  "effective_window_days": 1.0,
-  "calibration_warning": "Sampel masih 4 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
+  "effective_window_days": 1.25,
+  "calibration_warning": "Sampel masih 5 titik (COLD_START); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
   "current": {
-    "ts": "2026-12-28T16:34:07.857482+00:00",
+    "ts": "2026-12-29T00:05:57.875392+00:00",
     "master_score": 91,
     "coverage_pct": 50.0,
     "error_count": 4,
@@ -22,12 +22,12 @@
     "ols_slope_per_cycle": 0.0
   },
   "model": "logistic_calibrated_ewma_v2",
-  "escalation_prob_24h": 0.7,
+  "escalation_prob_24h": 0.72,
   "confidence_interval_95": {
-    "p_low": 0.28,
-    "p_mid": 0.7,
+    "p_low": 0.324,
+    "p_mid": 0.718,
     "p_high": 0.99,
-    "half_width": 0.42
+    "half_width": 0.394
   },
   "qls_branches": {
     "optimistic": {
@@ -35,23 +35,23 @@
       "label": "Reda / normalisasi sensor"
     },
     "baseline": {
-      "prob": 0.2,
+      "prob": 0.18,
       "label": "Fluktuasi terkelola"
     },
     "adversarial": {
-      "prob": 0.7,
+      "prob": 0.72,
       "label": "Eskalasi multi-domain <=24 jam"
     }
   },
   "seasonality": {
-    "hour_utc": 16.57,
-    "hour_wib": 23.57,
-    "day_of_week": 0,
+    "hour_utc": 0.08,
+    "hour_wib": 7.08,
+    "day_of_week": 1,
     "is_weekend": false,
-    "diurnal_sin": -0.113,
-    "diurnal_cos": 0.994,
-    "weekly_sin": 0.0,
-    "weekly_cos": 1.0
+    "diurnal_sin": 0.96,
+    "diurnal_cos": -0.28,
+    "weekly_sin": 0.782,
+    "weekly_cos": 0.623
   },
   "lagged_correlations": {
     "kp_to_errors": {
@@ -99,17 +99,17 @@
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 3,
+          "pairs": 4,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_2_c (12h)": {
-          "pairs": 2,
+          "pairs": 3,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_4_c (24h)": {
-          "pairs": 0,
+          "pairs": 1,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         }
@@ -120,7 +120,7 @@
   },
   "backtest": {
     "status": "INSUFFICIENT_HISTORY",
-    "evaluated_pairs": 0,
+    "evaluated_pairs": 1,
     "min_required_pairs": 8,
     "brier_score": null,
     "calibration_bias": null,

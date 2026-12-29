@@ -2,7 +2,7 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-28T16:33:24.540008+00:00",
+  "generated_at": "2026-12-29T00:05:06.299708+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -47,18 +47,18 @@
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "9e8f200d018e717c026e100433d16f43cdf253e023e4f4862e2d24e8dcd7df44"
+    "chain_tip": "9e77e8bb00f76b7efe1959ec8421e5cfed2dd09ad071a48334e87bee45c6999d"
   },
   "errors": [
     {
       "stage": "A_ct_logs",
       "target": "headscale.net",
-      "error": "HTTP Error 502: Bad Gateway"
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "stage": "A_ct_logs",
       "target": "tailscale.com",
-      "error": "HTTP Error 502: Bad Gateway"
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "stage": "B_wayback_drift",
