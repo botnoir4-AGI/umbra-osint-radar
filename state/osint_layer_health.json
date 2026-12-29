@@ -1,6 +1,6 @@
 {
   "schema": "umbra.osint.health_alert.v1.1",
-  "generated_at": "2026-12-29T00:05:51.759592+00:00",
+  "generated_at": "2026-12-29T00:36:09.582304+00:00",
   "total_endpoints": 28,
   "usable_endpoints": 14,
   "coverage_pct": 50.0,
@@ -76,7 +76,7 @@
       "layer": "J_open_meteo",
       "group": "geoint",
       "health": "DEGRADED",
-      "reason": "HTTP/timeout di siklus ini"
+      "reason": "tidak aktif di output"
     },
     {
       "layer": "K_osm_overpass",
@@ -102,98 +102,98 @@
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 315.9
+      "latency_ms": 246.2
     },
     {
       "layer": "O_air_quality",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 618.3
+      "latency_ms": 642.9
     },
     {
       "layer": "P_nvd_cve",
       "group": "expansion",
       "health": "OK",
       "reason": "tanpa NVD_API_KEY (rate-limited)",
-      "latency_ms": 4666.5
+      "latency_ms": 158.8
     },
     {
       "layer": "Q_jdih_regulation",
       "group": "expansion",
       "health": "DEGRADED",
       "reason": "",
-      "latency_ms": 2590.5
+      "latency_ms": 3543.0
     },
     {
       "layer": "R_bgp_ripestat",
       "group": "expansion",
       "health": "ERROR",
       "reason": "The read operation timed out",
-      "latency_ms": 31514.0
+      "latency_ms": 31631.5
     },
     {
       "layer": "S_lpse_tender",
       "group": "expansion",
       "health": "ERROR",
       "reason": "",
-      "latency_ms": 1094.8
+      "latency_ms": 988.2
     },
     {
       "layer": "T_fx_macro",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 291.7
+      "latency_ms": 125.8
     },
     {
       "layer": "U_id_news_rss",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 460.9
+      "latency_ms": 470.1
     },
     {
       "layer": "V_shodan_internetdb",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 47.4
+      "latency_ms": 101.8
     },
     {
       "layer": "W_greynoise_community",
       "group": "instrument",
       "health": "ERROR",
       "reason": "HTTP Error 404: Not Found",
-      "latency_ms": 266.5
+      "latency_ms": 234.8
     },
     {
       "layer": "X_ripe_atlas",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 555.2
+      "latency_ms": 525.2
     },
     {
       "layer": "Y_celestrak_tle",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 158.2
+      "latency_ms": 832.4
     },
     {
       "layer": "Z_noaa_swpc",
       "group": "instrument",
       "health": "ERROR",
       "reason": "0",
-      "latency_ms": 141.6
+      "latency_ms": 165.3
     },
     {
       "layer": "AA_nasa_eonet",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 2494.8
+      "latency_ms": 1743.3
     }
   ]
 }
