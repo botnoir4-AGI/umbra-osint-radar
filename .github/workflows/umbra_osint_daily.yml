@@ -77,6 +77,7 @@ jobs:
             umbra_osint_expansion_adapter.py \
             umbra_osint_instruments_adapter.py \
             umbra_osint_alert_dispatcher.py \
+            umbra_demiurgic_adapter.py \
             umbra_fusion_agents.py \
             umbra_osint_orchestrator.py
 
@@ -108,6 +109,12 @@ jobs:
             --dispatch \
             --state-dir state \
             --threshold "$ALERT_THRESHOLD"
+
+      - name: Run Demiurgic Adapter v1.0 --live (Macro + Humanitarian/HydroMet Raw GeoJSON + Chokepoints)
+        run: |
+          python3 umbra_demiurgic_adapter.py \
+            --live \
+            --out state/osint_demiurgic_latest.json
 
       - name: Run Autonomous Fusion Agents (blindspot + satori + maps)
         run: |
