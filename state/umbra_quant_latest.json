@@ -1,50 +1,50 @@
 {
   "schema": "umbra.quant.v1.0",
-  "generated_at": "2026-12-29T20:38:58.887697+00:00",
-  "samples": 8,
-  "window_days": 2.0,
+  "generated_at": "2026-12-29T22:39:10.529053+00:00",
+  "samples": 9,
+  "window_days": 2.25,
   "maturity": "COLD_START",
   "fx_alert": "FX_STABLE",
   "crypto_regime": "EXTREME_FEAR",
   "macro_posture_30_90d": "EASING_WINDOW",
   "current": {
-    "ts": "2026-12-29T20:38:58.887697+00:00",
+    "ts": "2026-12-29T22:39:10.529053+00:00",
     "usd_idr": 18471.0,
     "usd_idr_7d_pct": 0.22,
-    "btc_usd": 47855,
-    "btc_24h_pct": -1.56,
+    "btc_usd": 48003,
+    "btc_24h_pct": -1.06,
     "fng": 12,
     "macro_posture": "EASING_WINDOW",
     "chokepoint_alerts": 3
   },
   "rolling_stats": {
-    "usd_idr_ewma": 18454.9,
-    "usd_idr_std": 8.13,
-    "btc_usd_ewma": 48323.52,
-    "btc_usd_std": 442.56
+    "usd_idr_ewma": 18459.73,
+    "usd_idr_std": 10.14,
+    "btc_usd_ewma": 48227.37,
+    "btc_usd_std": 457.23
   },
   "crypto": {
     "status": "OK",
     "coins": {
       "BTC": {
-        "usd": 47855,
-        "idr": 883496333,
-        "chg_24h_pct": -1.56
+        "usd": 48003,
+        "idr": 887203856,
+        "chg_24h_pct": -1.06
       },
       "ETH": {
-        "usd": 1531.67,
-        "idr": 28277816,
-        "chg_24h_pct": -1.3
+        "usd": 1535.52,
+        "idr": 28379691,
+        "chg_24h_pct": -1.2
       },
       "SOL": {
-        "usd": 58.87,
-        "idr": 1086798,
-        "chg_24h_pct": -0.81
+        "usd": 59.38,
+        "idr": 1097386,
+        "chg_24h_pct": 0.08
       },
       "USDT": {
-        "usd": 0.99919,
-        "idr": 18447.1,
-        "chg_24h_pct": -0.0
+        "usd": 0.9993,
+        "idr": 18469.16,
+        "chg_24h_pct": 0.0
       }
     },
     "fear_and_greed": {
@@ -58,7 +58,7 @@
     {
       "domain": "CRYPTO",
       "severity": "WATCH",
-      "detail": "Regime=EXTREME_FEAR (BTC 24h=-1.56%, F&G=12)."
+      "detail": "Regime=EXTREME_FEAR (BTC 24h=-1.06%, F&G=12)."
     },
     {
       "domain": "LOGISTICS",

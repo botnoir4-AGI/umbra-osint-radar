@@ -1,6 +1,6 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2026-12-29T20:38:58.946674+00:00",
+  "generated_at": "2026-12-29T22:39:10.605420+00:00",
   "coverage_pct": 57.1,
   "master_score": 83,
   "finding_count": 3,
