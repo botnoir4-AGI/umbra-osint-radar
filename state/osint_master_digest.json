@@ -2,7 +2,7 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-29T00:53:00.278498+00:00",
+  "generated_at": "2026-12-29T01:00:40.440961+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -47,9 +47,14 @@
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "19da36a654a53a9b9c71c00a5ef0437a6330ec21965f5278e5895f6607bee89e"
+    "chain_tip": "22f1c360b6de698a1c48487915bbbc83cd8f5ff79942e3dd7ada9209baf643db"
   },
   "errors": [
+    {
+      "stage": "A_ct_logs",
+      "target": "headscale.net",
+      "error": "The read operation timed out"
+    },
     {
       "stage": "A_ct_logs",
       "target": "tailscale.com",
