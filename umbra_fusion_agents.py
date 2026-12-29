@@ -608,13 +608,15 @@ def _build_interactive_map_html(out_path: pathlib.Path, proximities: List[Dict[s
     out_path.write_text(doc, encoding="utf-8")
 
 
-def run_maps_agent(state_dir: pathlib.Path, digest: Dict[str, Any], inst: Dict[str, Any], exp: Dict[str, Any], ref_lat: float, ref_lon: float) -> Dict[str, Any]:
+def run_maps_agent(state_dir: pathlib.Path, digest: Dict[str, Any], inst: Dict[str, Any], exp: Dict[str, Any], ref_lat: float, ref_lon: float, demiurgic: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     raw_points: List[Dict[str, Any]] = [
         {"source": "target_coord", "label": "Primary Target", "lat": ref_lat, "lon": ref_lon, "coord_type": "operator_anchor"}
     ]
     _extract_geo_points(inst, "instruments_geoint", raw_points)
     _extract_geo_points(exp, "expansion_geoint", raw_points)
     _extract_geo_points(digest, "master_digest", raw_points)
+    if demiurgic:
+        _extract_geo_points((demiurgic.get("humanitarian_hydromet") or {}), "demiurgic_geoint", raw_points)
 
     # Deduplicate points within ~0.05 deg (~5.5 km)
     deduped: List[Dict[str, Any]] = []
@@ -683,10 +685,11 @@ def run_all(state_dir: pathlib.Path, lat: float, lon: float) -> int:
     health = _read_json(state_dir / "osint_layer_health.json")
     exp = _read_json(state_dir / "osint_expansion_latest.json")
     inst = _read_json(state_dir / "osint_instruments_latest.json")
+    demiurgic = _read_json(state_dir / "osint_demiurgic_latest.json")
 
     blind = run_blindspot_agent(state_dir, digest, health, exp, inst)
     satori = run_satori_agent(state_dir, digest, health, inst)
-    maps = run_maps_agent(state_dir, digest, inst, exp, lat, lon)
+    maps = run_maps_agent(state_dir, digest, inst, exp, lat, lon, demiurgic)
 
     (state_dir / "umbra_blindspot_report.json").write_text(json.dumps(blind, indent=2, ensure_ascii=False), encoding="utf-8")
     (state_dir / "umbra_satori_forecast.json").write_text(json.dumps(satori, indent=2, ensure_ascii=False), encoding="utf-8")
