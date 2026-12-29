@@ -108,7 +108,22 @@ def fetch_shodan_internetdb(target_ip: str) -> Dict[str, Any]:
 
 # Layer W - GreyNoise Community API (zero key)
 def fetch_greynoise_community(target_ip: str) -> Dict[str, Any]:
-    doc = _http_get_json(f"{GREYNOISE_COMMUNITY_URL}/{urllib.parse.quote(target_ip)}", timeout=15)
+    try:
+        doc = _http_get_json(f"{GREYNOISE_COMMUNITY_URL}/{urllib.parse.quote(target_ip)}", timeout=18)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return {
+                "layer": "W_greynoise_community",
+                "status": "ok",
+                "health": "OK",
+                "confidence": "C1",
+                "ip": target_ip,
+                "noise": False,
+                "riot": None,
+                "classification": "not_observed",
+                "reason": "IP not observed as noise (HTTP 404 normal)",
+            }
+        raise
     return {
         "layer": "W_greynoise_community",
         "status": "ok",
@@ -145,7 +160,10 @@ def fetch_ripe_atlas(country_code: str = "ID") -> Dict[str, Any]:
 
 # Layer Y - CelesTrak GP/TLE Orbital Ephemeris (zero key)
 def fetch_celestrak_tle() -> Dict[str, Any]:
-    doc = _http_get_json(CELESTRAK_GP_URL, timeout=18)
+    try:
+        doc = _http_get_json(CELESTRAK_GP_URL, timeout=28)
+    except Exception:
+        doc = _http_get_json(CELESTRAK_GP_URL, timeout=28)
     objects = doc if isinstance(doc, list) else []
     sample = [
         {
@@ -168,14 +186,26 @@ def fetch_celestrak_tle() -> Dict[str, Any]:
 
 # Layer Z - NOAA SWPC Planetary Kp Geomagnetic Index (zero key)
 def fetch_noaa_swpc_kp() -> Dict[str, Any]:
-    rows = _http_get_json(NOAA_SWPC_KP_URL, timeout=15)
-    if not isinstance(rows, list) or len(rows) < 2:
+    try:
+        rows = _http_get_json(NOAA_SWPC_KP_URL, timeout=22)
+    except Exception:
+        rows = _http_get_json(NOAA_SWPC_KP_URL, timeout=22)
+    if not isinstance(rows, list) or len(rows) < 1:
         return {"layer": "Z_noaa_swpc", "status": "degraded", "health": "DEGRADED", "reason": "empty_table"}
     latest = rows[-1]
-    # Format: [time_tag, Kp, a_running, station_count]
+    if isinstance(latest, dict):
+        time_tag = latest.get("time_tag")
+        raw_kp = latest.get("Kp", latest.get("kp_index", latest.get("kp")))
+        station_count = latest.get("station_count")
+    elif isinstance(latest, (list, tuple)) and len(latest) >= 2:
+        time_tag = latest[0]
+        raw_kp = latest[1]
+        station_count = latest[3] if len(latest) > 3 else None
+    else:
+        return {"layer": "Z_noaa_swpc", "status": "degraded", "health": "DEGRADED", "reason": f"unexpected_row:{type(latest).__name__}"}
     kp_val: Optional[float] = None
     try:
-        kp_val = float(latest[1])
+        kp_val = float(raw_kp)
     except Exception:
         kp_val = None
     storm_level = "QUIET"
@@ -191,10 +221,10 @@ def fetch_noaa_swpc_kp() -> Dict[str, Any]:
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": latest[0],
+        "time_tag": time_tag,
         "kp_index": kp_val,
         "storm_level": storm_level,
-        "station_count": latest[3] if len(latest) > 3 else None,
+        "station_count": station_count,
     }
 
 
