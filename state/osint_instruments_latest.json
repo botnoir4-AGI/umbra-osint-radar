@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2026-12-29T11:38:46.434271+00:00",
+  "generated_at": "2026-12-29T13:24:20.466250+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -54,7 +54,7 @@
           "clearsettle.com",
           "one.one.one.one"
         ],
-        "latency_ms": 97.9
+        "latency_ms": 46.6
       },
       {
         "layer": "W_greynoise_community",
@@ -66,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 160.8
+        "latency_ms": 92.0
       },
       {
         "layer": "X_ripe_atlas",
@@ -102,7 +102,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 501.8
+        "latency_ms": 362.0
       },
       {
         "layer": "Y_celestrak_tle",
@@ -114,46 +114,46 @@
           {
             "name": "ISS (ZARYA)",
             "norad_id": 25544,
-            "epoch": "2026-12-28T16:02:23.882208",
-            "inclination": 51.6325
+            "epoch": "2026-12-29T04:25:06.885408",
+            "inclination": 51.6326
           },
           {
             "name": "POISK",
             "norad_id": 36086,
-            "epoch": "2026-12-28T16:02:23.882208",
-            "inclination": 51.6325
+            "epoch": "2026-12-29T04:25:06.885408",
+            "inclination": 51.6326
           },
           {
             "name": "CSS (TIANHE)",
             "norad_id": 48274,
-            "epoch": "2026-12-29T01:26:55.415904",
+            "epoch": "2026-12-29T01:26:55.416768",
             "inclination": 41.4677
           },
           {
             "name": "ISS (NAUKA)",
             "norad_id": 49044,
-            "epoch": "2026-12-28T16:02:23.882208",
-            "inclination": 51.6325
+            "epoch": "2026-12-29T04:25:06.885408",
+            "inclination": 51.6326
           },
           {
             "name": "CSS (WENTIAN)",
             "norad_id": 53239,
-            "epoch": "2026-12-29T01:26:55.415904",
+            "epoch": "2026-12-29T01:26:55.416768",
             "inclination": 41.4677
           }
         ],
-        "latency_ms": 351.3
+        "latency_ms": 1630.5
       },
       {
         "layer": "Z_noaa_swpc",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": "2026-12-29T06:00:00",
-        "kp_index": 4.0,
+        "time_tag": "2026-12-29T09:00:00",
+        "kp_index": 1.67,
         "storm_level": "QUIET",
         "station_count": 8,
-        "latency_ms": 143.8
+        "latency_ms": 182.2
       },
       {
         "layer": "AA_nasa_eonet",
@@ -199,7 +199,7 @@
             "date": "2026-12-15T13:48:00Z"
           }
         ],
-        "latency_ms": 719.4
+        "latency_ms": 1226.2
       }
     ]
   }
