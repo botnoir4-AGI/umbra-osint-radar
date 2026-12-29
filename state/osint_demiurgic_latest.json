@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-29T13:24:23.918731+00:00",
+  "generated_at": "2026-12-29T20:38:58.456660+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -27,18 +27,18 @@
     },
     "fx": {
       "latest": {
-        "CNY": 6.6831,
-        "EUR": 0.93659,
-        "IDR": 18448,
-        "JPY": 162.57,
-        "SGD": 1.3011
+        "CNY": 6.6726,
+        "EUR": 0.93791,
+        "IDR": 18471,
+        "JPY": 162.79,
+        "SGD": 1.3003
       },
       "delta_7d_pct": {
-        "USD/IDR": 0.1,
-        "USD/SGD": 0.0,
-        "USD/CNY": -0.35
+        "USD/IDR": 0.22,
+        "USD/SGD": -0.06,
+        "USD/CNY": -0.51
       },
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     "inflation_spread_id_minus_us": -1.04,
     "macro_posture_30_90d": "EASING_WINDOW",
@@ -195,8 +195,44 @@
         }
       }
     ],
-    "usgs_raw_count": 9,
+    "usgs_raw_count": 7,
     "usgs_features": [
+      {
+        "title": "M5 103 km W of Lata, Solomon Islands",
+        "mag": 5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            164.8563,
+            -10.6589,
+            77.242
+          ]
+        }
+      },
+      {
+        "title": "M4.5 Bonin Islands, Japan region",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            142.87,
+            27.4162,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M5.3 48 km E of ‘Ohonua, Tonga",
+        "mag": 5.3,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -174.4942,
+            -21.3759,
+            10
+          ]
+        }
+      },
       {
         "title": "M4.6 167 km SSW of Severo-Kuril’sk, Russia",
         "mag": 4.6,
@@ -242,66 +278,6 @@
             58.3322,
             -31.2929,
             10
-          ]
-        }
-      },
-      {
-        "title": "M5.3 86 km SSW of Acajutla, El Salvador",
-        "mag": 5.3,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -90.1782,
-            12.8949,
-            26.168
-          ]
-        }
-      },
-      {
-        "title": "M4.7 153 km NNW of Caluula, Somalia",
-        "mag": 4.7,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            50.3283,
-            13.291,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M5.1 61 km WSW of Ternate, Indonesia",
-        "mag": 5.1,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            126.9013,
-            0.5208,
-            64.499
-          ]
-        }
-      },
-      {
-        "title": "M4.5 18 km ESE of Jurm, Afghanistan",
-        "mag": 4.5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            71.0275,
-            36.8105,
-            92.231
-          ]
-        }
-      },
-      {
-        "title": "M4.9 Fiji region",
-        "mag": 4.9,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -178.5066,
-            -21.0791,
-            535.469
           ]
         }
       }
