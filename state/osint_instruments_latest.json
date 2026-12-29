@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2026-12-29T10:38:59.535908+00:00",
+  "generated_at": "2026-12-29T11:38:46.434271+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -54,7 +54,7 @@
           "clearsettle.com",
           "one.one.one.one"
         ],
-        "latency_ms": 146.8
+        "latency_ms": 97.9
       },
       {
         "layer": "W_greynoise_community",
@@ -66,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 226.0
+        "latency_ms": 160.8
       },
       {
         "layer": "X_ripe_atlas",
@@ -102,7 +102,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 573.7
+        "latency_ms": 501.8
       },
       {
         "layer": "Y_celestrak_tle",
@@ -142,7 +142,7 @@
             "inclination": 41.4677
           }
         ],
-        "latency_ms": 341.7
+        "latency_ms": 351.3
       },
       {
         "layer": "Z_noaa_swpc",
@@ -153,7 +153,7 @@
         "kp_index": 4.0,
         "storm_level": "QUIET",
         "station_count": 8,
-        "latency_ms": 105.6
+        "latency_ms": 143.8
       },
       {
         "layer": "AA_nasa_eonet",
@@ -199,7 +199,7 @@
             "date": "2026-12-15T13:48:00Z"
           }
         ],
-        "latency_ms": 376.3
+        "latency_ms": 719.4
       }
     ]
   }

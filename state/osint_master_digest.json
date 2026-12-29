@@ -2,7 +2,7 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-29T10:37:16.064401+00:00",
+  "generated_at": "2026-12-29T11:36:54.618002+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -43,23 +43,23 @@
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "d44c4d03103282bd75b6570b9f8a873e0fbea30bc8dedd060b19e2c6ba7e24c3"
+    "chain_tip": "a1bc5c93ee5a76644c7c0b7346f0230487e2fab3f3200c2422fb3f5df1b9a86d"
   },
   "errors": [
     {
       "stage": "A_ct_logs",
       "target": "headscale.net",
-      "error": "<urlopen error [Errno 101] Network is unreachable>"
+      "error": "HTTP Error 502: Bad Gateway"
     },
     {
       "stage": "A_ct_logs",
       "target": "tailscale.com",
-      "error": "<urlopen error [Errno 101] Network is unreachable>"
+      "error": "HTTP Error 502: Bad Gateway"
     },
     {
       "stage": "B_wayback_drift",
       "target": "headscale.net/stable/",
-      "error": "HTTP Error 503: Service Unavailable"
+      "error": "The read operation timed out"
     }
   ]
 }

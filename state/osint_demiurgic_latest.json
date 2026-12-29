@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-29T10:39:01.645708+00:00",
+  "generated_at": "2026-12-29T11:38:49.366379+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 11,
+    "usgs_raw_count": 9,
     "usgs_features": [
       {
         "title": "M4.6 167 km SSW of Severo-Kuril’sk, Russia",
@@ -302,30 +302,6 @@
             -178.5066,
             -21.0791,
             535.469
-          ]
-        }
-      },
-      {
-        "title": "M5 29 km W of Fry, Greece",
-        "mag": 5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            26.6019,
-            35.4687,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M4.5 289 km ESE of Attu Station, Alaska",
-        "mag": 4.5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            176.8934,
-            51.5955,
-            10
           ]
         }
       }

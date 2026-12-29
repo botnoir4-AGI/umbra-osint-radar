@@ -1,7 +1,7 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-29T10:37Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-29T11:36Z
 
 - **Coverage:** **16/28 (57.1%)**
-- **Master Score:** **83/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.62)**
+- **Master Score:** **83/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.61)**
 - **Health Breakdown:** `OK=16 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=2`
 
 ## umbra-blindspot (4 temuan)
@@ -11,7 +11,7 @@
 - **[CRITICAL] high_risk_with_blind_sensors:** Master score 83/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `10` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.62`**
+- Samples: `11` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.61`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -33,7 +33,7 @@
 | `G_threatfox` | cyber | **NO_KEY** | ABUSECH_AUTH_KEY belum diisi |
 | `H_bmkg_seismic` | geoint | **OK** | - |
 | `I_usgs_seismic` | geoint | **OK** | - |
-| `J_open_meteo` | geoint | **DEGRADED** | HTTP/timeout di siklus ini |
+| `J_open_meteo` | geoint | **DEGRADED** | tidak aktif di output |
 | `K_osm_overpass` | geoint | **DEGRADED** | tidak aktif di output |
 | `L_opensky` | geoint | **DEGRADED** | tidak aktif di output |
 | `M_nasa_firms` | expansion | **NO_KEY** | NASA_FIRMS_MAP_KEY belum diisi di environment / GitHub Secrets. |
