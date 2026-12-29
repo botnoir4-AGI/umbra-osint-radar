@@ -1,33 +1,32 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-29T06:27:46.894284+00:00",
+  "generated_at": "2026-12-29T10:38:57.693500+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 80,
+    "expansion_score": 72,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
-      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 6,
+    "layer_count": 5,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 6,
+        "OK": 5,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 2
       },
-      "coverage_pct": 66.7
+      "coverage_pct": 55.6
     },
     "layers": [
       {
@@ -46,33 +45,33 @@
         "scene_count": 3,
         "latest_scenes": [
           {
+            "id": "S2B_48MYT_20261229_0_L2A",
+            "datetime": "2026-12-29T03:19:56.568000Z",
+            "cloud_cover": 44.06001
+          },
+          {
+            "id": "S2B_48MZT_20261229_0_L2A",
+            "datetime": "2026-12-29T03:19:51.622000Z",
+            "cloud_cover": 60.219562
+          },
+          {
             "id": "S2A_48MYT_20261226_1_L2A",
             "datetime": "2026-12-26T03:19:52.736000Z",
             "cloud_cover": 99.026287
-          },
-          {
-            "id": "S2A_48MZT_20261226_1_L2A",
-            "datetime": "2026-12-26T03:19:47.875000Z",
-            "cloud_cover": 99.741167
-          },
-          {
-            "id": "S2B_48MYT_20261226_0_L2A",
-            "datetime": "2026-12-26T03:10:02.718000Z",
-            "cloud_cover": 98.800325
           }
         ],
-        "latency_ms": 156.5
+        "latency_ms": 263.8
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 36.1,
-        "pm10": 37.0,
-        "us_aqi": 144,
-        "time": "2026-12-29T06:00",
-        "latency_ms": 617.7
+        "pm2_5": 38.0,
+        "pm10": 38.8,
+        "us_aqi": 150,
+        "time": "2026-12-29T10:00",
+        "latency_ms": 600.9
       },
       {
         "layer": "P_nvd_cve",
@@ -92,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 157.9
+        "latency_ms": 178.5
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,11 +112,12 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125367,
-            "content_sha256_16": "941088342a3f2202",
+            "bytes_read": 125693,
+            "content_sha256_16": "17648bbd850ab7a4",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
+              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -153,24 +153,14 @@
             ]
           }
         ],
-        "latency_ms": 4251.9
+        "latency_ms": 2867.9
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "asns": [
-          {
-            "asn": "AS7713",
-            "v4_prefixes": 3502,
-            "v6_prefixes": 437,
-            "v4_ris_peers_seeing": 317,
-            "v4_total_ris_peers": 317,
-            "last_seen_time": "2026-12-29T00:00:00"
-          }
-        ],
-        "latency_ms": 456.8
+        "status": "error",
+        "health": "ERROR",
+        "reason": "The read operation timed out",
+        "latency_ms": 96155.7
       },
       {
         "layer": "S_lpse_tender",
@@ -191,7 +181,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 902.6
+        "latency_ms": 932.4
       },
       {
         "layer": "T_fx_macro",
@@ -205,7 +195,7 @@
           "IDR": 18448,
           "SGD": 1.3011
         },
-        "latency_ms": 67.9
+        "latency_ms": 93.0
       },
       {
         "layer": "U_id_news_rss",
@@ -227,10 +217,10 @@
             "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VKNE04ZkR6dVUxMExhOTFadlZSOXRBY08yZkdVRzFqS09QQXRVNFNacWJYb1dnd0NZaS1tZ2VZSmFUMWhxaDR2M0ViM3ZyamJCcWNxc0dPWVNtNHVBaHNKRDJsWnNtR21UbjVIZjVVZGNad0JvaWtjQzQyRGVhNkZzVmZENU5Wc3g3R0FCX1JNMm14WXZVVExmeVl0TW1fOFBpYjU0QUgzQVVadDZielRtRjd4UEYzR3EwU3E1aURZcUhOcnZVdjdR?oc=5"
           },
           {
-            "title": "Jalur Cepat Lapor ke BSSN Jika Bank Hingga Badan Publik Kena Serang Siber Saat Libur - The Econopost",
+            "title": "Waspada Agen AI & Modus Menyamar Jadi Staf TI: 7 Tips Jaga Keamanan Siber Jelang 2027 - The Econopost",
             "source": "The Econopost",
-            "pub_date": "Fri, 25 Dec 2026 12:05:26 GMT",
-            "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjU1V2k2YmVieFN3T2szN0lTSGRSdUtCazl2UkNwTE9OVEFJZHVVbGpmckFVbHEwaXd3dEpyNDFjYW90dl92Sy05Tk9OS2lIWElRN3VjQ0ktQVpCVTBCc0RBZHhTa21ReTkwelJaWWVtdm1HYm1RSTNUcERXLXFNQXIyNDljXzZhb2lzd1VuaUVJQzlubHNQcEY5QlNQMDBJenJtVnRaa01lX1k5Vy1BSUdGNkc?oc=5"
+            "pub_date": "Sat, 26 Dec 2026 13:29:36 GMT",
+            "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           },
           {
             "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
@@ -251,7 +241,7 @@
             "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbG1hNEhaLU1uUFdWNVYwM2Z5a1IxSmxUbTZUYmZGWTc5SExJNm1WWWdUSHNHaU5NU3lJSVlZc1F1Z3FwTFhURG5iUnRka2dKdjZFY25jX1JROUptMF9xeE5rNl96T2tlX3Q2MnNFOHdwSEp3VEtUcjZRcW5zM3dhTC1uczkxT3E1Y21aUFpKMDFNRGNxWXJCQ1p2bU1WdkFR?oc=5"
           }
         ],
-        "latency_ms": 537.0
+        "latency_ms": 433.5
       }
     ]
   }

@@ -2,28 +2,24 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-29T06:27:39.611639+00:00",
+  "generated_at": "2026-12-29T10:37:16.064401+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
     "changed": 5
   },
   "fusion": {
-    "master_score": 100,
+    "master_score": 83,
     "severity": "CRITICAL",
     "components": {
-      "precursor_score": 94,
+      "precursor_score": 73,
       "geoint_score": 30,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 15
+      "adiguna_relevance_boost": 0
     },
-    "matched_profile_terms": [
-      "headscale",
-      "post-quantum"
-    ],
+    "matched_profile_terms": [],
     "cyber_layers": [
-      "B_wayback_drift",
       "C_cisa_kev",
       "D_arxiv_precedence"
     ],
@@ -39,29 +35,31 @@
         "Baseline historical frequency over >=30 days from sovereign vault"
       ],
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
-      "focus_terms": [
-        "headscale",
-        "post-quantum"
-      ],
+      "focus_terms": [],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "ee7b79c7b8c6e7f4ca157ab844508285fce16c940834b1e184ef6113989dc887"
+    "orchestrator_sha256": "74964e94b0ea1ca1bf0df4e92a4fae95cf5860ebd9fea41b67c57a0d38084a2c"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "6f454c4afd666da13101d106716f618ad76739a42085cbfd5b6420f15eeb129c"
+    "chain_tip": "d44c4d03103282bd75b6570b9f8a873e0fbea30bc8dedd060b19e2c6ba7e24c3"
   },
   "errors": [
     {
       "stage": "A_ct_logs",
       "target": "headscale.net",
-      "error": "The read operation timed out"
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "stage": "A_ct_logs",
       "target": "tailscale.com",
-      "error": "HTTP Error 502: Bad Gateway"
+      "error": "<urlopen error [Errno 101] Network is unreachable>"
+    },
+    {
+      "stage": "B_wayback_drift",
+      "target": "headscale.net/stable/",
+      "error": "HTTP Error 503: Service Unavailable"
     }
   ]
 }

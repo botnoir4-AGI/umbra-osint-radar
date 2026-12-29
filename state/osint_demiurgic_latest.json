@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-29T06:27:55.828692+00:00",
+  "generated_at": "2026-12-29T10:39:01.645708+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 12,
+    "usgs_raw_count": 11,
     "usgs_features": [
+      {
+        "title": "M4.6 167 km SSW of Severo-Kuril’sk, Russia",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            155.5883,
+            49.2113,
+            35
+          ]
+        }
+      },
+      {
+        "title": "M4.6 6 km NNW of Cepitá, Colombia",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -72.9947,
+            6.8046,
+            142.952
+          ]
+        }
+      },
       {
         "title": "M5 southern Mid-Atlantic Ridge",
         "mag": 5,
@@ -302,42 +326,6 @@
             176.8934,
             51.5955,
             10
-          ]
-        }
-      },
-      {
-        "title": "M5 37 km WNW of Fry, Greece",
-        "mag": 5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            26.5551,
-            35.572,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M4.5 27 km NNW of Coquimbo, Chile",
-        "mag": 4.5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -71.4942,
-            -29.7404,
-            50.372
-          ]
-        }
-      },
-      {
-        "title": "M5.6 295 km E of Levuka, Fiji",
-        "mag": 5.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -177.8961,
-            -17.9939,
-            618.708
           ]
         }
       }
