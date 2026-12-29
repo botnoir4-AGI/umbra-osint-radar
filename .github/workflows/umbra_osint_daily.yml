@@ -78,6 +78,7 @@ jobs:
             umbra_osint_instruments_adapter.py \
             umbra_osint_alert_dispatcher.py \
             umbra_demiurgic_adapter.py \
+            umbra_quant_agent.py \
             umbra_fusion_agents.py \
             umbra_osint_orchestrator.py
 
@@ -115,6 +116,12 @@ jobs:
           python3 umbra_demiurgic_adapter.py \
             --live \
             --out state/osint_demiurgic_latest.json
+
+      - name: Run Umbra Quant Agent v1.0 --live (Macro + FX Alerts + Crypto Pulse + 90d Ledger)
+        run: |
+          python3 umbra_quant_agent.py \
+            --live \
+            --state-dir state
 
       - name: Run Autonomous Fusion Agents (blindspot + satori + maps)
         run: |
