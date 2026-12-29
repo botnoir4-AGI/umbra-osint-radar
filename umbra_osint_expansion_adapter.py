@@ -389,7 +389,10 @@ def fetch_bgp_ripestat() -> Dict[str, Any]:
     ok_count = 0
     for asn in asns:
         url = f"{RIPESTAT_ROUTING_URL}?{urllib.parse.urlencode({'resource': asn})}"
-        doc = _http_get_json(url, timeout=15)
+        try:
+            doc = _http_get_json(url, timeout=25)
+        except Exception:
+            doc = _http_get_json(url, timeout=25)
         data = doc.get("data") or {}
         vis = data.get("visibility") or {}
         v4 = vis.get("v4") or {}
