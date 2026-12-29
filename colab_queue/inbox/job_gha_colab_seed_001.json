@@ -1,0 +1,9 @@
+{
+  "job_id": "gha_colab_seed_001",
+  "task": "verify_zero_oauth_pull",
+  "script_url": "https://raw.githubusercontent.com/botnoir4-AGI/umbra-osint-radar/main/colab_queue/scripts/umbra_colab_selftest.py",
+  "sha256": "e49e094efaf1519bf960123349a7519566683cc9b8d51ce1dac8bd62a3cb82b0",
+  "timeout_s": 60,
+  "visibility": "public_non_sensitive_only",
+  "created_at": "2026-12-29T00:59:28.661427+00:00"
+}
