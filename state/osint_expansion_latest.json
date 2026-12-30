@@ -1,33 +1,32 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-30T06:38:42.160190+00:00",
+  "generated_at": "2026-12-30T08:39:25.243755+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 80,
+    "expansion_score": 72,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
-      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 6,
+    "layer_count": 5,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 6,
+        "OK": 5,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 2
       },
-      "coverage_pct": 66.7
+      "coverage_pct": 55.6
     },
     "layers": [
       {
@@ -61,18 +60,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 495.5
+        "latency_ms": 124.6
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 44.6,
-        "pm10": 45.9,
-        "us_aqi": 176,
-        "time": "2026-12-30T06:00",
-        "latency_ms": 488.8
+        "pm2_5": 51.7,
+        "pm10": 52.6,
+        "us_aqi": 177,
+        "time": "2026-12-30T08:00",
+        "latency_ms": 758.6
       },
       {
         "layer": "P_nvd_cve",
@@ -92,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 448.0
+        "latency_ms": 135.8
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,11 +112,12 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125791,
-            "content_sha256_16": "3a3f449888c18470",
+            "bytes_read": 125577,
+            "content_sha256_16": "d3feb2d548411d53",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
+              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -153,24 +153,14 @@
             ]
           }
         ],
-        "latency_ms": 3426.1
+        "latency_ms": 2425.8
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "asns": [
-          {
-            "asn": "AS7713",
-            "v4_prefixes": 3503,
-            "v6_prefixes": 437,
-            "v4_ris_peers_seeing": 316,
-            "v4_total_ris_peers": 316,
-            "last_seen_time": "2026-12-30T00:00:00"
-          }
-        ],
-        "latency_ms": 77743.7
+        "status": "error",
+        "health": "ERROR",
+        "reason": "The read operation timed out",
+        "latency_ms": 103036.8
       },
       {
         "layer": "S_lpse_tender",
@@ -191,7 +181,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1218.9
+        "latency_ms": 929.5
       },
       {
         "layer": "T_fx_macro",
@@ -205,7 +195,7 @@
           "IDR": 18471,
           "SGD": 1.3003
         },
-        "latency_ms": 163.6
+        "latency_ms": 251.6
       },
       {
         "layer": "U_id_news_rss",
@@ -214,12 +204,6 @@
         "confidence": "C2",
         "headline_count": 6,
         "headlines": [
-          {
-            "title": "Komdigi perkuat pengamanan Pusat Data Nasional dan Government Cloud jelang libur Nataru - Portal ERP",
-            "source": "Portal ERP",
-            "pub_date": "Wed, 30 Dec 2026 01:02:24 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcG1Kekt2VVRYOXVYT0NFMUZqZFhYWXpjVzNZR2IzWGpGa3prVWRieFdXcFVsNFdqTW8ydE9vQi14a0tTRWE0N3RlN2M2YUZTendZeE4yN2NvZ21HYlB1ZS0zMnJPZkdMamtiZ0hIZjRVeXRhTGFlcmliZG5aMmN4WG5oN0hyU2tVbTZZZmZBU3pZZW1Gd0t0RF85RE1Sc2xObkM0MnI2SENiTHVOcDNMbXBJRWdBZEpHTzZZ?oc=5"
-          },
           {
             "title": "Prediksi AI 2027: Sasaran Serangan Siber dan Profesi yang Digantikan - CNBC Indonesia",
             "source": "CNBC Indonesia",
@@ -249,9 +233,15 @@
             "source": "Kementerian Komunikasi dan Digital",
             "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
+          },
+          {
+            "title": "Komdigi Kaji Aturan Pusat Data dan Jaringan Kabel Laut - Peradaban.id",
+            "source": "Peradaban.id",
+            "pub_date": "Tue, 22 Dec 2026 10:26:05 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51VkRKRmFudlI3Sl93bC1BclIySFNqWm43OXpwOUNjNmhHLTlRVXJBZ3pucGJfQUtQVDNYUFI2cGNMMkNvQmpMR0I0SzZoZTZzVldEZXFGS1VScHhscmd6dw?oc=5"
           }
         ],
-        "latency_ms": 571.7
+        "latency_ms": 424.0
       }
     ]
   }

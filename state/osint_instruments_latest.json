@@ -1,31 +1,30 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2026-12-30T06:38:43.481701+00:00",
+  "generated_at": "2026-12-30T08:41:23.359784+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
   "fusion": {
-    "instrument_score": 80,
+    "instrument_score": 68,
     "active_layers": [
       "V_shodan_internetdb",
       "W_greynoise_community",
       "X_ripe_atlas",
-      "Y_celestrak_tle",
       "Z_noaa_swpc",
       "AA_nasa_eonet"
     ],
-    "layer_count": 6,
+    "layer_count": 5,
     "health_summary": {
       "total_layers": 6,
       "counts": {
-        "OK": 6,
+        "OK": 5,
         "DEGRADED": 0,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 0
+        "ERROR": 1
       },
-      "coverage_pct": 100.0
+      "coverage_pct": 83.3
     },
     "layers": [
       {
@@ -55,7 +54,7 @@
           "wifi-guest.frieslandcampina.com",
           "sinaihealthsystem.ca"
         ],
-        "latency_ms": 81.9
+        "latency_ms": 41.8
       },
       {
         "layer": "W_greynoise_community",
@@ -67,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 139.3
+        "latency_ms": 209.1
       },
       {
         "layer": "X_ripe_atlas",
@@ -75,7 +74,7 @@
         "health": "OK",
         "confidence": "C1",
         "country_code": "ID",
-        "connected_probe_count": 127,
+        "connected_probe_count": 126,
         "sample_probes": [
           {
             "id": 6521,
@@ -103,47 +102,14 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 383.8
+        "latency_ms": 775.7
       },
       {
         "layer": "Y_celestrak_tle",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "object_count": 17,
-        "sample": [
-          {
-            "name": "ISS (ZARYA)",
-            "norad_id": 25544,
-            "epoch": "2026-12-29T15:14:59.331552",
-            "inclination": 51.6327
-          },
-          {
-            "name": "POISK",
-            "norad_id": 36086,
-            "epoch": "2026-12-29T15:14:59.331552",
-            "inclination": 51.6327
-          },
-          {
-            "name": "CSS (TIANHE)",
-            "norad_id": 48274,
-            "epoch": "2026-12-29T13:44:39.234048",
-            "inclination": 41.4679
-          },
-          {
-            "name": "ISS (NAUKA)",
-            "norad_id": 49044,
-            "epoch": "2026-12-29T15:14:59.331552",
-            "inclination": 51.6327
-          },
-          {
-            "name": "CSS (WENTIAN)",
-            "norad_id": 53239,
-            "epoch": "2026-12-29T13:44:39.234048",
-            "inclination": 41.4679
-          }
-        ],
-        "latency_ms": 317.9
+        "status": "error",
+        "health": "ERROR",
+        "reason": "<urlopen error timed out>",
+        "latency_ms": 113747.5
       },
       {
         "layer": "Z_noaa_swpc",
@@ -154,7 +120,7 @@
         "kp_index": 3.33,
         "storm_level": "QUIET",
         "station_count": 8,
-        "latency_ms": 128.2
+        "latency_ms": 47.4
       },
       {
         "layer": "AA_nasa_eonet",
@@ -200,7 +166,7 @@
             "date": "2026-12-15T13:48:00Z"
           }
         ],
-        "latency_ms": 214.4
+        "latency_ms": 3228.3
       }
     ]
   }
