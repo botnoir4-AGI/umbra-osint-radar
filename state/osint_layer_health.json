@@ -1,6 +1,6 @@
 {
   "schema": "umbra.osint.health_alert.v1.1",
-  "generated_at": "2026-12-30T09:38:53.860370+00:00",
+  "generated_at": "2026-12-30T10:39:18.463126+00:00",
   "total_endpoints": 28,
   "usable_endpoints": 16,
   "coverage_pct": 57.1,
@@ -102,98 +102,98 @@
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 319.1
+      "latency_ms": 556.1
     },
     {
       "layer": "O_air_quality",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 505.6
+      "latency_ms": 424.5
     },
     {
       "layer": "P_nvd_cve",
       "group": "expansion",
       "health": "OK",
       "reason": "tanpa NVD_API_KEY (rate-limited)",
-      "latency_ms": 379.6
+      "latency_ms": 103.6
     },
     {
       "layer": "Q_jdih_regulation",
       "group": "expansion",
       "health": "DEGRADED",
       "reason": "",
-      "latency_ms": 6249.9
+      "latency_ms": 6103.2
     },
     {
       "layer": "R_bgp_ripestat",
       "group": "expansion",
       "health": "ERROR",
       "reason": "The read operation timed out",
-      "latency_ms": 102576.4
+      "latency_ms": 102639.7
     },
     {
       "layer": "S_lpse_tender",
       "group": "expansion",
       "health": "ERROR",
       "reason": "",
-      "latency_ms": 1260.0
+      "latency_ms": 1059.1
     },
     {
       "layer": "T_fx_macro",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 179.7
+      "latency_ms": 230.4
     },
     {
       "layer": "U_id_news_rss",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 545.4
+      "latency_ms": 494.0
     },
     {
       "layer": "V_shodan_internetdb",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 136.5
+      "latency_ms": 114.9
     },
     {
       "layer": "W_greynoise_community",
       "group": "instrument",
       "health": "OK",
       "reason": "IP not observed as noise (HTTP 404 normal)",
-      "latency_ms": 177.8
+      "latency_ms": 154.5
     },
     {
       "layer": "X_ripe_atlas",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 409.5
+      "latency_ms": 460.3
     },
     {
       "layer": "Y_celestrak_tle",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 374.1
+      "latency_ms": 339.8
     },
     {
       "layer": "Z_noaa_swpc",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 179.5
+      "latency_ms": 201.7
     },
     {
       "layer": "AA_nasa_eonet",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 230.3
+      "latency_ms": 155.7
     }
   ]
 }

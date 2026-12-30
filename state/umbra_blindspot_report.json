@@ -1,6 +1,6 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2026-12-30T09:38:56.291922+00:00",
+  "generated_at": "2026-12-30T10:39:23.354613+00:00",
   "coverage_pct": 57.1,
   "master_score": 83,
   "finding_count": 4,
@@ -14,8 +14,8 @@
     ]
   },
   "delta_summary": {
-    "chronic_count": 8,
-    "transient_count": 2,
+    "chronic_count": 9,
+    "transient_count": 1,
     "chronic_layers": [
       "B_wayback_cdx",
       "E_osv_dev",
@@ -24,6 +24,7 @@
       "K_osm_overpass",
       "L_opensky",
       "Q_jdih_regulation",
+      "R_bgp_ripestat",
       "S_lpse_tender"
     ]
   },
@@ -40,12 +41,12 @@
     {
       "type": "chronic_endpoint_outage",
       "severity": "HIGH",
-      "detail": "Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender."
+      "detail": "Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender."
     },
     {
       "type": "transient_degradation",
       "severity": "LOW",
-      "detail": "Gangguan sesaat (1-2 siklus): A_crt_sh, R_bgp_ripestat."
+      "detail": "Gangguan sesaat (1-2 siklus): A_crt_sh."
     },
     {
       "type": "high_risk_with_blind_sensors",
