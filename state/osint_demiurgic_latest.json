@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T14:40:45.045268+00:00",
+  "generated_at": "2026-12-30T16:38:58.980983+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -27,18 +27,18 @@
     },
     "fx": {
       "latest": {
-        "CNY": 6.6726,
-        "EUR": 0.93791,
-        "IDR": 18471,
-        "JPY": 162.79,
-        "SGD": 1.3003
+        "CNY": 6.6621,
+        "EUR": 0.94366,
+        "IDR": 18501,
+        "JPY": 162.53,
+        "SGD": 1.3023
       },
       "delta_7d_pct": {
-        "USD/IDR": 0.24,
-        "USD/SGD": -0.07,
-        "USD/CNY": -0.45
+        "USD/IDR": 0.41,
+        "USD/SGD": 0.08,
+        "USD/CNY": -0.61
       },
-      "date": "2026-12-29"
+      "date": "2026-12-30"
     },
     "inflation_spread_id_minus_us": -1.04,
     "macro_posture_30_90d": "EASING_WINDOW",
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 7,
+    "usgs_raw_count": 9,
     "usgs_features": [
+      {
+        "title": "M4.6 28 km S of Palaióchora, Greece",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            23.6644,
+            34.9781,
+            52.553
+          ]
+        }
+      },
+      {
+        "title": "M4.6 11 km N of Cortes, Philippines",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            126.1867,
+            9.3879,
+            78.414
+          ]
+        }
+      },
       {
         "title": "M6 50 km WNW of San Antonio de los Cobres, Argentina",
         "mag": 6,
@@ -275,9 +299,9 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            142.87,
-            27.4162,
-            10
+            142.8073,
+            27.3816,
+            20.068
           ]
         }
       }

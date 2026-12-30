@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2026-12-30T14:40:40.211330+00:00",
+  "generated_at": "2026-12-30T16:38:53.894679+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -55,7 +55,7 @@
           "wifi-guest.frieslandcampina.com",
           "sinaihealthsystem.ca"
         ],
-        "latency_ms": 79.5
+        "latency_ms": 99.6
       },
       {
         "layer": "W_greynoise_community",
@@ -67,7 +67,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 199.1
+        "latency_ms": 154.3
       },
       {
         "layer": "X_ripe_atlas",
@@ -75,7 +75,7 @@
         "health": "OK",
         "confidence": "C1",
         "country_code": "ID",
-        "connected_probe_count": 127,
+        "connected_probe_count": 126,
         "sample_probes": [
           {
             "id": 6521,
@@ -103,7 +103,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 527.7
+        "latency_ms": 418.9
       },
       {
         "layer": "Y_celestrak_tle",
@@ -143,18 +143,18 @@
             "inclination": 41.4677
           }
         ],
-        "latency_ms": 407.0
+        "latency_ms": 301.9
       },
       {
         "layer": "Z_noaa_swpc",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": "2026-12-30T09:00:00",
-        "kp_index": 4.0,
+        "time_tag": "2026-12-30T12:00:00",
+        "kp_index": 3.0,
         "storm_level": "QUIET",
         "station_count": 8,
-        "latency_ms": 112.4
+        "latency_ms": 192.0
       },
       {
         "layer": "AA_nasa_eonet",
@@ -163,12 +163,6 @@
         "confidence": "C1",
         "open_event_count": 8,
         "sample_events": [
-          {
-            "id": "EONET_27376",
-            "title": "Tropical Cyclone 08P",
-            "category": "Severe Storms",
-            "date": "2026-12-25T06:00:00Z"
-          },
           {
             "id": "EONET_27375",
             "title": "Prescribed Fire Rx Newton 0510, Newton, Texas",
@@ -198,9 +192,15 @@
             "title": "Prescribed Fire BRR Middle Bayou RX, Brazoria, Texas",
             "category": "Wildfires",
             "date": "2026-12-15T13:48:00Z"
+          },
+          {
+            "id": "EONET_27421",
+            "title": "Prescribed Fire RX - Spruce 2, Saguache, Colorado",
+            "category": "Wildfires",
+            "date": "2026-12-15T10:30:00Z"
           }
         ],
-        "latency_ms": 342.5
+        "latency_ms": 694.3
       }
     ]
   }
