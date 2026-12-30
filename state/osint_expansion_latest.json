@@ -1,32 +1,33 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-30T03:19:48.550902+00:00",
+  "generated_at": "2026-12-30T06:38:42.160190+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 72,
+    "expansion_score": 80,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
+      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 5,
+    "layer_count": 6,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 5,
+        "OK": 6,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 2
+        "ERROR": 1
       },
-      "coverage_pct": 55.6
+      "coverage_pct": 66.7
     },
     "layers": [
       {
@@ -60,18 +61,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 362.2
+        "latency_ms": 495.5
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 42.8,
-        "pm10": 44.1,
-        "us_aqi": 175,
-        "time": "2026-12-30T03:00",
-        "latency_ms": 387.9
+        "pm2_5": 44.6,
+        "pm10": 45.9,
+        "us_aqi": 176,
+        "time": "2026-12-30T06:00",
+        "latency_ms": 488.8
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +92,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 3046.0
+        "latency_ms": 448.0
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +113,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125470,
-            "content_sha256_16": "46a161998f3bb25c",
+            "bytes_read": 125791,
+            "content_sha256_16": "3a3f449888c18470",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +153,24 @@
             ]
           }
         ],
-        "latency_ms": 4543.4
+        "latency_ms": 3426.1
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "The read operation timed out",
-        "latency_ms": 102646.2
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "asns": [
+          {
+            "asn": "AS7713",
+            "v4_prefixes": 3503,
+            "v6_prefixes": 437,
+            "v4_ris_peers_seeing": 316,
+            "v4_total_ris_peers": 316,
+            "last_seen_time": "2026-12-30T00:00:00"
+          }
+        ],
+        "latency_ms": 77743.7
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +191,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1132.3
+        "latency_ms": 1218.9
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +205,7 @@
           "IDR": 18471,
           "SGD": 1.3003
         },
-        "latency_ms": 112.7
+        "latency_ms": 163.6
       },
       {
         "layer": "U_id_news_rss",
@@ -216,6 +227,12 @@
             "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQWNXRElJX3ZYVHlGdDkzSTJ2b2h6cENRb0lzZGUxV2ZDMms3OXBDSlZIUC1RUms0S1RpTUYwbzcyQmlNbWcwOGlNTlgzVTQtS0dJcHpYZy1MbUpfUFRFZm15TmpXbkR3Nm1Ta0x5T3h5Vk9EVjkzOTlKcEs0VlI3WGhwdnpXYXlERGpDb0gzTTlIUVJMeWVSdkZPY29UaXZkLVJIQi1OUGpxd0t5NW9qZ1RUSThFc0xVZEFVOWlla2J6b3dkbGc?oc=5"
           },
           {
+            "title": "5 Tren Teknologi Informasi 2027, AI Melaju dan Keamanan Siber Jadi Taruhan - VOI.ID",
+            "source": "VOI.ID",
+            "pub_date": "Tue, 29 Dec 2026 15:45:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZ3lZN0xPTWVIaWp2LTlOVWpkUTlWRkt2MUxuZUxqZ3N2R1dLZ3o3azZSa3R1U0RhdnBIUEh4TVp2VEFHUUNVdTNPcUh4bjRwZnFxbmZUWUQ4ek5UM3BXajVkRjZ6QWdMblBTcGpCWW5BOWQ2WmxZSlA2YnB0cVM0VmxYVGVWOXphWk1WU2d0aEtZQzVnYzZwWC1naGM1Y2tRTzJDSUx4QkY?oc=5"
+          },
+          {
             "title": "Mengapa Indonesia Butuh Pusat Data Sendiri? Apakah Data Center Jamin Kedaulatan Digital? - TIMES Indonesia",
             "source": "TIMES Indonesia",
             "pub_date": "Fri, 25 Dec 2026 13:26:00 GMT",
@@ -232,15 +249,9 @@
             "source": "Kementerian Komunikasi dan Digital",
             "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
-          },
-          {
-            "title": "Komdigi Kaji Aturan Pusat Data dan Jaringan Kabel Laut - Peradaban.id",
-            "source": "Peradaban.id",
-            "pub_date": "Tue, 22 Dec 2026 10:26:05 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51VkRKRmFudlI3Sl93bC1BclIySFNqWm43OXpwOUNjNmhHLTlRVXJBZ3pucGJfQUtQVDNYUFI2cGNMMkNvQmpMR0I0SzZoZTZzVldEZXFGS1VScHhscmd6dw?oc=5"
           }
         ],
-        "latency_ms": 529.6
+        "latency_ms": 571.7
       }
     ]
   }

@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T03:19:51.531515+00:00",
+  "generated_at": "2026-12-30T06:38:46.358303+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 8,
+    "usgs_raw_count": 9,
     "usgs_features": [
+      {
+        "title": "M5.1 88 km S of Lata, Solomon Islands",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            165.6935,
+            -11.523,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M5 West Chile Rise",
+        "mag": 5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -86.1878,
+            -40.9735,
+            10
+          ]
+        }
+      },
       {
         "title": "M5.1 13 km SSE of Aomori, Japan",
         "mag": 5.1,
@@ -278,18 +302,6 @@
             -72.9947,
             6.8046,
             142.952
-          ]
-        }
-      },
-      {
-        "title": "M5 southern Mid-Atlantic Ridge",
-        "mag": 5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -13.7961,
-            -14.2084,
-            10
           ]
         }
       }
