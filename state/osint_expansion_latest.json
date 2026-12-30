@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-29T22:39:06.723763+00:00",
+  "generated_at": "2026-12-30T03:19:48.550902+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 371.5
+        "latency_ms": 362.2
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 115.5,
-        "pm10": 116.9,
-        "us_aqi": 170,
-        "time": "2026-12-29T22:00",
-        "latency_ms": 381.3
+        "pm2_5": 42.8,
+        "pm10": 44.1,
+        "us_aqi": 175,
+        "time": "2026-12-30T03:00",
+        "latency_ms": 387.9
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 2031.3
+        "latency_ms": 3046.0
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +112,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125865,
-            "content_sha256_16": "42286b6178d6a3b6",
+            "bytes_read": 125470,
+            "content_sha256_16": "46a161998f3bb25c",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 5439.9
+        "latency_ms": 4543.4
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 102409.7
+        "latency_ms": 102646.2
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1013.7
+        "latency_ms": 1132.3
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +194,7 @@
           "IDR": 18471,
           "SGD": 1.3003
         },
-        "latency_ms": 269.7
+        "latency_ms": 112.7
       },
       {
         "layer": "U_id_news_rss",
@@ -203,6 +203,12 @@
         "confidence": "C2",
         "headline_count": 6,
         "headlines": [
+          {
+            "title": "Komdigi perkuat pengamanan Pusat Data Nasional dan Government Cloud jelang libur Nataru - Portal ERP",
+            "source": "Portal ERP",
+            "pub_date": "Wed, 30 Dec 2026 01:02:24 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcG1Kekt2VVRYOXVYT0NFMUZqZFhYWXpjVzNZR2IzWGpGa3prVWRieFdXcFVsNFdqTW8ydE9vQi14a0tTRWE0N3RlN2M2YUZTendZeE4yN2NvZ21HYlB1ZS0zMnJPZkdMamtiZ0hIZjRVeXRhTGFlcmliZG5aMmN4WG5oN0hyU2tVbTZZZmZBU3pZZW1Gd0t0RF85RE1Sc2xObkM0MnI2SENiTHVOcDNMbXBJRWdBZEpHTzZZ?oc=5"
+          },
           {
             "title": "Prediksi AI 2027: Sasaran Serangan Siber dan Profesi yang Digantikan - CNBC Indonesia",
             "source": "CNBC Indonesia",
@@ -232,15 +238,9 @@
             "source": "Peradaban.id",
             "pub_date": "Tue, 22 Dec 2026 10:26:05 GMT",
             "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51VkRKRmFudlI3Sl93bC1BclIySFNqWm43OXpwOUNjNmhHLTlRVXJBZ3pucGJfQUtQVDNYUFI2cGNMMkNvQmpMR0I0SzZoZTZzVldEZXFGS1VScHhscmd6dw?oc=5"
-          },
-          {
-            "title": "Komdigi Kaji Pembatasan Lokasi Pembangunan Data Center - TVRI News",
-            "source": "TVRI News",
-            "pub_date": "Tue, 22 Dec 2026 11:08:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbG1hNEhaLU1uUFdWNVYwM2Z5a1IxSmxUbTZUYmZGWTc5SExJNm1WWWdUSHNHaU5NU3lJSVlZc1F1Z3FwTFhURG5iUnRka2dKdjZFY25jX1JROUptMF9xeE5rNl96T2tlX3Q2MnNFOHdwSEp3VEtUcjZRcW5zM3dhTC1uczkxT3E1Y21aUFpKMDFNRGNxWXJCQ1p2bU1WdkFR?oc=5"
           }
         ],
-        "latency_ms": 584.2
+        "latency_ms": 529.6
       }
     ]
   }

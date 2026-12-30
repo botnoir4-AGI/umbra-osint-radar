@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-29T22:39:10.206048+00:00",
+  "generated_at": "2026-12-30T03:19:51.531515+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -34,9 +34,9 @@
         "SGD": 1.3003
       },
       "delta_7d_pct": {
-        "USD/IDR": 0.22,
-        "USD/SGD": -0.06,
-        "USD/CNY": -0.51
+        "USD/IDR": 0.24,
+        "USD/SGD": -0.07,
+        "USD/CNY": -0.45
       },
       "date": "2026-12-29"
     },
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 7,
+    "usgs_raw_count": 8,
     "usgs_features": [
+      {
+        "title": "M5.1 13 km SSE of Aomori, Japan",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.8193,
+            40.7188,
+            10.321
+          ]
+        }
+      },
+      {
+        "title": "M4.9 South Sandwich Islands region",
+        "mag": 4.9,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -25.9346,
+            -60.7182,
+            10
+          ]
+        }
+      },
       {
         "title": "M5 103 km W of Lata, Solomon Islands",
         "mag": 5,
@@ -265,18 +289,6 @@
           "coordinates": [
             -13.7961,
             -14.2084,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M4.7 Southwest Indian Ridge",
-        "mag": 4.7,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            58.3322,
-            -31.2929,
             10
           ]
         }
