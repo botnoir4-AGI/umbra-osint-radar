@@ -1,11 +1,19 @@
 {
   "schema": "umbra.maps.spatial.v2.0",
-  "generated_at": "2026-12-30T10:39:23.357101+00:00",
+  "generated_at": "2026-12-30T12:38:54.019713+00:00",
   "anchor_count": 4,
   "critical_infra_count": 8,
   "tracked_points": 25,
-  "geofence_breach_count": 0,
-  "geofence_breaches": [],
+  "geofence_breach_count": 1,
+  "geofence_breaches": [
+    {
+      "label": "Karangtang Volcano, Indonesia",
+      "radius_km": 400.0,
+      "nodes": [
+        "Manado_CLS"
+      ]
+    }
+  ],
   "interactive_map_file": "state/umbra_maps_interactive.html",
   "proximities": [
     {
@@ -25,24 +33,6 @@
       "geofence_breach": false,
       "breached_nodes": [],
       "tier": "NEAR"
-    },
-    {
-      "source": "demiurgic_geoint",
-      "coord_type": "geojson_Point",
-      "label": "Tropical Cyclone 08P",
-      "lat": -15.3,
-      "lon": -148.9,
-      "nearest_anchor": "Surabaya_Node",
-      "nearest_km": 10681.5,
-      "nearest_infra": "Jayapura_CLS (SUBSEA_CLS)",
-      "nearest_infra_km": 7829.8,
-      "infra_within_250km": 0,
-      "infra_within_500km": 0,
-      "infra_density_index": 0.0,
-      "geofence_radius_km": 800.0,
-      "geofence_breach": false,
-      "breached_nodes": [],
-      "tier": "GLOBAL"
     },
     {
       "source": "demiurgic_geoint",
@@ -240,6 +230,26 @@
       "geofence_radius_km": 150.0,
       "geofence_breach": false,
       "breached_nodes": [],
+      "tier": "GLOBAL"
+    },
+    {
+      "source": "demiurgic_geoint",
+      "coord_type": "geojson_Point",
+      "label": "Karangtang Volcano, Indonesia",
+      "lat": 2.781,
+      "lon": 125.407,
+      "nearest_anchor": "Surabaya_Node",
+      "nearest_km": 1793.9,
+      "nearest_infra": "Manado_CLS (SUBSEA_CLS)",
+      "nearest_infra_km": 158.2,
+      "infra_within_250km": 1,
+      "infra_within_500km": 1,
+      "infra_density_index": 0.35,
+      "geofence_radius_km": 400.0,
+      "geofence_breach": true,
+      "breached_nodes": [
+        "Manado_CLS"
+      ],
       "tier": "GLOBAL"
     },
     {

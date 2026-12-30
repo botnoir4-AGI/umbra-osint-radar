@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T10:39:22.939497+00:00",
+  "generated_at": "2026-12-30T12:38:53.403729+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -50,18 +50,6 @@
     "reliefweb_reports": [],
     "eonet_raw_count": 12,
     "eonet_events": [
-      {
-        "id": "EONET_27376",
-        "title": "Tropical Cyclone 08P",
-        "category": "Severe Storms",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -148.9,
-            -15.3
-          ]
-        }
-      },
       {
         "id": "EONET_27375",
         "title": "Prescribed Fire Rx Newton 0510, Newton, Texas",
@@ -191,6 +179,18 @@
           "coordinates": [
             -106.603477,
             37.509806
+          ]
+        }
+      },
+      {
+        "id": "EONET_27010",
+        "title": "Karangtang Volcano, Indonesia",
+        "category": "Volcanoes",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            125.407,
+            2.781
           ]
         }
       }

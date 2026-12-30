@@ -1,30 +1,29 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-30T10:37Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-30T12:36Z
 
-- **Coverage:** **16/28 (57.1%)**
-- **Master Score:** **83/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.58)**
-- **Health Breakdown:** `OK=16 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=2`
+- **Coverage:** **17/28 (60.7%)**
+- **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.71)**
+- **Health Breakdown:** `OK=17 | DEGRADED=7 | NO_KEY=2 | FALLBACK=0 | ERROR=2`
 
-## umbra-blindspot (4 temuan)
-- **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.009).
+## umbra-blindspot (3 temuan)
+- **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
 - **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh.
-- **[CRITICAL] high_risk_with_blind_sensors:** Master score 83/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
+- **[CRITICAL] high_risk_with_blind_sensors:** Master score 100/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `19` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.58`**
+- Samples: `20` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.71`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
-- `Tropical Cyclone 08P` → nearest `Surabaya_Node` (`10681.5 km`, **GLOBAL**)
 - `Prescribed Fire Rx Newton 0510, Newton, Texas` → nearest `Surabaya_Node` (`16188.5 km`, **GLOBAL**)
 - `Prescribed Fire TPR Texas Point RX, Jefferson, Texas` → nearest `Surabaya_Node` (`16273.9 km`, **GLOBAL**)
 - `Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas` → nearest `Surabaya_Node` (`16194.3 km`, **GLOBAL**)
+- `Prescribed Fire BRR Brood Pond RX, Matagorda, Texas` → nearest `Surabaya_Node` (`16182.7 km`, **GLOBAL**)
 
 ## Status Kesehatan 28 Endpoint
 | Layer | Group | Health | Catatan |
 | :--- | :--- | :--- | :--- |
 | `GH_collector` | cyber | **OK** | - |
-| `A_crt_sh` | cyber | **DEGRADED** | tidak aktif di output |
+| `A_crt_sh` | cyber | **OK** | - |
 | `B_wayback_cdx` | cyber | **DEGRADED** | HTTP/timeout di siklus ini |
 | `C_cisa_kev` | cyber | **OK** | - |
 | `D_arxiv_precedence` | cyber | **OK** | - |

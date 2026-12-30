@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-30T10:39:16.867741+00:00",
+  "generated_at": "2026-12-30T12:38:48.821412+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 556.1
+        "latency_ms": 373.2
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 57.2,
-        "pm10": 57.7,
-        "us_aqi": 182,
-        "time": "2026-12-30T10:00",
-        "latency_ms": 424.5
+        "pm2_5": 80.6,
+        "pm10": 81.0,
+        "us_aqi": 181,
+        "time": "2026-12-30T12:00",
+        "latency_ms": 507.1
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 103.6
+        "latency_ms": 135.6
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +112,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125280,
-            "content_sha256_16": "cd8594a3bb70ae3e",
+            "bytes_read": 125677,
+            "content_sha256_16": "6778388f837cb1e1",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 6103.2
+        "latency_ms": 5702.5
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 102639.7
+        "latency_ms": 102587.3
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1059.1
+        "latency_ms": 1209.6
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +194,7 @@
           "IDR": 18471,
           "SGD": 1.3003
         },
-        "latency_ms": 230.4
+        "latency_ms": 145.7
       },
       {
         "layer": "U_id_news_rss",
@@ -208,12 +208,6 @@
             "source": "CNBC Indonesia",
             "pub_date": "Sun, 27 Dec 2026 23:50:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQWNXRElJX3ZYVHlGdDkzSTJ2b2h6cENRb0lzZGUxV2ZDMms3OXBDSlZIUC1RUms0S1RpTUYwbzcyQmlNbWcwOGlNTlgzVTQtS0dJcHpYZy1MbUpfUFRFZm15TmpXbkR3Nm1Ta0x5T3h5Vk9EVjkzOTlKcEs0VlI3WGhwdnpXYXlERGpDb0gzTTlIUVJMeWVSdkZPY29UaXZkLVJIQi1OUGpxd0t5NW9qZ1RUSThFc0xVZEFVOWlla2J6b3dkbGc?oc=5"
-          },
-          {
-            "title": "5 Tren Teknologi Informasi 2027, AI Melaju dan Keamanan Siber Jadi Taruhan - VOI.ID",
-            "source": "VOI.ID",
-            "pub_date": "Tue, 29 Dec 2026 15:45:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZ3lZN0xPTWVIaWp2LTlOVWpkUTlWRkt2MUxuZUxqZ3N2R1dLZ3o3azZSa3R1U0RhdnBIUEh4TVp2VEFHUUNVdTNPcUh4bjRwZnFxbmZUWUQ4ek5UM3BXajVkRjZ6QWdMblBTcGpCWW5BOWQ2WmxZSlA2YnB0cVM0VmxYVGVWOXphWk1WU2d0aEtZQzVnYzZwWC1naGM1Y2tRTzJDSUx4QkY?oc=5"
           },
           {
             "title": "Mengapa Indonesia Butuh Pusat Data Sendiri? Apakah Data Center Jamin Kedaulatan Digital? - TIMES Indonesia",
@@ -238,9 +232,15 @@
             "source": "Peradaban.id",
             "pub_date": "Tue, 22 Dec 2026 10:26:05 GMT",
             "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51VkRKRmFudlI3Sl93bC1BclIySFNqWm43OXpwOUNjNmhHLTlRVXJBZ3pucGJfQUtQVDNYUFI2cGNMMkNvQmpMR0I0SzZoZTZzVldEZXFGS1VScHhscmd6dw?oc=5"
+          },
+          {
+            "title": "Komdigi Kaji Pembatasan Lokasi Pembangunan Data Center - TVRI News",
+            "source": "TVRI News",
+            "pub_date": "Tue, 22 Dec 2026 11:08:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbG1hNEhaLU1uUFdWNVYwM2Z5a1IxSmxUbTZUYmZGWTc5SExJNm1WWWdUSHNHaU5NU3lJSVlZc1F1Z3FwTFhURG5iUnRka2dKdjZFY25jX1JROUptMF9xeE5rNl96T2tlX3Q2MnNFOHdwSEp3VEtUcjZRcW5zM3dhTC1uczkxT3E1Y21aUFpKMDFNRGNxWXJCQ1p2bU1WdkFR?oc=5"
           }
         ],
-        "latency_ms": 494.0
+        "latency_ms": 575.0
       }
     ]
   }
