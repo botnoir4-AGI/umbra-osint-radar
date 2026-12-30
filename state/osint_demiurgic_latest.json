@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T16:38:58.980983+00:00",
+  "generated_at": "2026-12-30T17:38:57.755389+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 9,
+    "usgs_raw_count": 7,
     "usgs_features": [
       {
         "title": "M4.6 28 km S of Palaióchora, Greece",
@@ -278,30 +278,6 @@
             -25.9346,
             -60.7182,
             10
-          ]
-        }
-      },
-      {
-        "title": "M5 103 km W of Lata, Solomon Islands",
-        "mag": 5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            164.8563,
-            -10.6589,
-            77.242
-          ]
-        }
-      },
-      {
-        "title": "M4.5 Bonin Islands, Japan region",
-        "mag": 4.5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            142.8073,
-            27.3816,
-            20.068
           ]
         }
       }

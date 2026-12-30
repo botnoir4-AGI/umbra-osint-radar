@@ -1,32 +1,33 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-30T16:38:51.951378+00:00",
+  "generated_at": "2026-12-30T17:38:51.116985+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 72,
+    "expansion_score": 80,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
+      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 5,
+    "layer_count": 6,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 5,
+        "OK": 6,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 2
+        "ERROR": 1
       },
-      "coverage_pct": 55.6
+      "coverage_pct": 66.7
     },
     "layers": [
       {
@@ -60,18 +61,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 309.5
+        "latency_ms": 480.9
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 86.6,
+        "pm2_5": 85.9,
         "pm10": 87.8,
-        "us_aqi": 168,
-        "time": "2026-12-30T16:00",
-        "latency_ms": 494.0
+        "us_aqi": 165,
+        "time": "2026-12-30T17:00",
+        "latency_ms": 608.3
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +92,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 141.5
+        "latency_ms": 336.7
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,11 +113,12 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125250,
-            "content_sha256_16": "17af517c4764d204",
+            "bytes_read": 125460,
+            "content_sha256_16": "9769408675e812f9",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
+              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -152,14 +154,24 @@
             ]
           }
         ],
-        "latency_ms": 3864.7
+        "latency_ms": 4792.4
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "The read operation timed out",
-        "latency_ms": 102642.0
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "asns": [
+          {
+            "asn": "AS7713",
+            "v4_prefixes": 3503,
+            "v6_prefixes": 437,
+            "v4_ris_peers_seeing": 316,
+            "v4_total_ris_peers": 316,
+            "last_seen_time": "2026-12-30T16:00:00"
+          }
+        ],
+        "latency_ms": 78028.0
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +192,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1290.5
+        "latency_ms": 1303.8
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +206,7 @@
           "IDR": 18501,
           "SGD": 1.3023
         },
-        "latency_ms": 324.6
+        "latency_ms": 418.0
       },
       {
         "layer": "U_id_news_rss",
@@ -234,13 +246,13 @@
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
           },
           {
-            "title": "Komdigi Kaji Pembatasan Lokasi Pembangunan Data Center - TVRI News",
+            "title": "Portal Berita Terpercaya Indonesia - TVRI News",
             "source": "TVRI News",
             "pub_date": "Tue, 22 Dec 2026 11:08:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbG1hNEhaLU1uUFdWNVYwM2Z5a1IxSmxUbTZUYmZGWTc5SExJNm1WWWdUSHNHaU5NU3lJSVlZc1F1Z3FwTFhURG5iUnRka2dKdjZFY25jX1JROUptMF9xeE5rNl96T2tlX3Q2MnNFOHdwSEp3VEtUcjZRcW5zM3dhTC1uczkxT3E1Y21aUFpKMDFNRGNxWXJCQ1p2bU1WdkFR?oc=5"
           }
         ],
-        "latency_ms": 563.8
+        "latency_ms": 672.3
       }
     ]
   }

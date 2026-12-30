@@ -2,7 +2,7 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-30T16:37:02.213048+00:00",
+  "generated_at": "2026-12-30T17:37:24.359867+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -43,18 +43,13 @@
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "de511987266e493181e2b67676b2f5317d60273f4358461c2956724718f8fab2"
+    "chain_tip": "ccd823b30bd511e73fec4d39132f8df92f71422c45d96f1e8777dd425591773c"
   },
   "errors": [
     {
       "stage": "A_ct_logs",
-      "target": "headscale.net",
-      "error": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "stage": "A_ct_logs",
       "target": "tailscale.com",
-      "error": "HTTP Error 502: Bad Gateway"
+      "error": "The read operation timed out"
     },
     {
       "stage": "B_wayback_drift",

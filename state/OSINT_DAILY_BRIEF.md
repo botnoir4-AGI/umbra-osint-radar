@@ -1,17 +1,17 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-30T16:37Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-30T17:37Z
 
-- **Coverage:** **16/28 (57.1%)**
+- **Coverage:** **17/28 (60.7%)**
 - **Master Score:** **83/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.62)**
-- **Health Breakdown:** `OK=16 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=2`
+- **Health Breakdown:** `OK=17 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=1`
 
 ## umbra-blindspot (4 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
 - **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx, R_bgp_ripestat.
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx.
 - **[CRITICAL] high_risk_with_blind_sensors:** Master score 83/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `22` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.62`**
+- Samples: `23` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.62`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -41,7 +41,7 @@
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **OK** | - |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
