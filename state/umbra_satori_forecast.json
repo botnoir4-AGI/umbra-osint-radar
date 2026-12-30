@@ -1,55 +1,55 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2026-12-30T17:38:58.412194+00:00",
-  "samples": 23,
+  "generated_at": "2026-12-30T22:42:06.662331+00:00",
+  "samples": 24,
   "sample_maturity": "WARMING",
-  "effective_window_days": 5.75,
-  "calibration_warning": "Sampel masih 23 titik (WARMING); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
+  "effective_window_days": 6.0,
+  "calibration_warning": "Sampel masih 24 titik (WARMING); akurasi statistik matang setelah >=28 siklus 6 jam (~7 hari).",
   "current": {
-    "ts": "2026-12-30T17:38:58.412194+00:00",
-    "master_score": 83,
-    "coverage_pct": 60.7,
+    "ts": "2026-12-30T22:42:06.662331+00:00",
+    "master_score": 100,
+    "coverage_pct": 64.3,
     "error_count": 1,
     "total_layers": 28,
-    "kp_index": 3.0,
+    "kp_index": 3.33,
     "eonet_open": 8
   },
   "stats": {
-    "avg_master_score": 89.5,
-    "ewma_master_score": 87.81,
-    "rolling_std": 8.035,
-    "delta_last_cycle": 0.0,
-    "ols_slope_per_cycle": 0.357
+    "avg_master_score": 89.9,
+    "ewma_master_score": 92.09,
+    "rolling_std": 8.5,
+    "delta_last_cycle": 17.0,
+    "ols_slope_per_cycle": 0.535
   },
   "model": "logistic_calibrated_ewma_v2",
-  "escalation_prob_24h": 0.62,
+  "escalation_prob_24h": 0.73,
   "confidence_interval_95": {
-    "p_low": 0.358,
-    "p_mid": 0.621,
-    "p_high": 0.884,
-    "half_width": 0.263
+    "p_low": 0.483,
+    "p_mid": 0.729,
+    "p_high": 0.975,
+    "half_width": 0.246
   },
   "qls_branches": {
     "optimistic": {
-      "prob": 0.13,
+      "prob": 0.09,
       "label": "Reda / normalisasi sensor"
     },
     "baseline": {
-      "prob": 0.25,
+      "prob": 0.18,
       "label": "Fluktuasi terkelola"
     },
     "adversarial": {
-      "prob": 0.62,
+      "prob": 0.73,
       "label": "Eskalasi multi-domain <=24 jam"
     }
   },
   "seasonality": {
-    "hour_utc": 17.63,
-    "hour_wib": 0.63,
+    "hour_utc": 22.7,
+    "hour_wib": 5.7,
     "day_of_week": 2,
     "is_weekend": false,
-    "diurnal_sin": 0.165,
-    "diurnal_cos": 0.986,
+    "diurnal_sin": 0.997,
+    "diurnal_cos": 0.078,
     "weekly_sin": 0.975,
     "weekly_cos": -0.223
   },
@@ -57,59 +57,59 @@
     "kp_to_errors": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 14,
-          "pearson_r": -0.138,
+          "pairs": 15,
+          "pearson_r": -0.05,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 13,
-          "pearson_r": 0.0,
+          "pairs": 14,
+          "pearson_r": 0.08,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 11,
-          "pearson_r": 0.076,
+          "pairs": 12,
+          "pearson_r": -0.048,
           "status": "READY"
         }
       },
-      "strongest_lag_hours": 6,
-      "strongest_r": -0.138
+      "strongest_lag_hours": 12,
+      "strongest_r": 0.08
     },
     "kp_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 14,
-          "pearson_r": -0.013,
+          "pairs": 15,
+          "pearson_r": -0.075,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 13,
-          "pearson_r": 0.037,
+          "pairs": 14,
+          "pearson_r": -0.034,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 11,
-          "pearson_r": 0.059,
+          "pairs": 12,
+          "pearson_r": 0.147,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 24,
-      "strongest_r": 0.059
+      "strongest_r": 0.147
     },
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 22,
+          "pairs": 23,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_2_c (12h)": {
-          "pairs": 21,
+          "pairs": 22,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_4_c (24h)": {
-          "pairs": 19,
+          "pairs": 20,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         }
@@ -120,13 +120,13 @@
   },
   "backtest": {
     "status": "BACKTEST_ACTIVE",
-    "evaluated_pairs": 19,
+    "evaluated_pairs": 20,
     "min_required_pairs": 8,
-    "brier_score": 0.2604,
-    "mean_predicted": 0.677,
-    "observed_rate": 0.632,
-    "calibration_bias": 0.0457,
-    "bias_correction_applied": -0.082
+    "brier_score": 0.2741,
+    "mean_predicted": 0.68,
+    "observed_rate": 0.6,
+    "calibration_bias": 0.08,
+    "bias_correction_applied": -0.144
   },
-  "regime": "WATCH"
+  "regime": "ELEVATED"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T17:38:57.755389+00:00",
+  "generated_at": "2026-12-30T22:42:06.268350+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,68 @@
         }
       }
     ],
-    "usgs_raw_count": 7,
+    "usgs_raw_count": 12,
     "usgs_features": [
+      {
+        "title": "M4.6 central Mid-Atlantic Ridge",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -18.1903,
+            -0.1716,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.5 5 km N of Ahuehuepan, Mexico",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -99.496,
+            18.0594,
+            72.831
+          ]
+        }
+      },
+      {
+        "title": "M5.4 62 km NNE of Hihifo, Tonga",
+        "mag": 5.4,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -173.6792,
+            -15.3972,
+            105.919
+          ]
+        }
+      },
+      {
+        "title": "M5.1 South Indian Ocean",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            88.2862,
+            -12.6749,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.8 232 km ENE of Neiafu, Tonga",
+        "mag": 4.8,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -172.0961,
+            -17.577,
+            10
+          ]
+        }
+      },
       {
         "title": "M4.6 28 km S of Palaióchora, Greece",
         "mag": 4.6,

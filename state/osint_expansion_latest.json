@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-30T17:38:51.116985+00:00",
+  "generated_at": "2026-12-30T22:42:02.767098+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -61,18 +61,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 480.9
+        "latency_ms": 464.3
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 85.9,
-        "pm10": 87.8,
-        "us_aqi": 165,
-        "time": "2026-12-30T17:00",
-        "latency_ms": 608.3
+        "pm2_5": 48.1,
+        "pm10": 49.5,
+        "us_aqi": 153,
+        "time": "2026-12-30T22:00",
+        "latency_ms": 374.4
       },
       {
         "layer": "P_nvd_cve",
@@ -92,7 +92,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 336.7
+        "latency_ms": 144.5
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,8 +113,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125460,
-            "content_sha256_16": "9769408675e812f9",
+            "bytes_read": 125345,
+            "content_sha256_16": "2c23f315ae571f7c",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -154,7 +154,7 @@
             ]
           }
         ],
-        "latency_ms": 4792.4
+        "latency_ms": 4592.6
       },
       {
         "layer": "R_bgp_ripestat",
@@ -164,14 +164,14 @@
         "asns": [
           {
             "asn": "AS7713",
-            "v4_prefixes": 3503,
+            "v4_prefixes": 3504,
             "v6_prefixes": 437,
-            "v4_ris_peers_seeing": 316,
-            "v4_total_ris_peers": 316,
+            "v4_ris_peers_seeing": 314,
+            "v4_total_ris_peers": 314,
             "last_seen_time": "2026-12-30T16:00:00"
           }
         ],
-        "latency_ms": 78028.0
+        "latency_ms": 313.1
       },
       {
         "layer": "S_lpse_tender",
@@ -192,7 +192,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1303.8
+        "latency_ms": 987.5
       },
       {
         "layer": "T_fx_macro",
@@ -206,7 +206,7 @@
           "IDR": 18501,
           "SGD": 1.3023
         },
-        "latency_ms": 418.0
+        "latency_ms": 236.1
       },
       {
         "layer": "U_id_news_rss",
@@ -246,13 +246,13 @@
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
           },
           {
-            "title": "Portal Berita Terpercaya Indonesia - TVRI News",
-            "source": "TVRI News",
-            "pub_date": "Tue, 22 Dec 2026 11:08:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbG1hNEhaLU1uUFdWNVYwM2Z5a1IxSmxUbTZUYmZGWTc5SExJNm1WWWdUSHNHaU5NU3lJSVlZc1F1Z3FwTFhURG5iUnRka2dKdjZFY25jX1JROUptMF9xeE5rNl96T2tlX3Q2MnNFOHdwSEp3VEtUcjZRcW5zM3dhTC1uczkxT3E1Y21aUFpKMDFNRGNxWXJCQ1p2bU1WdkFR?oc=5"
+            "title": "Komdigi Kaji Aturan Pusat Data dan Jaringan Kabel Laut - Peradaban.id",
+            "source": "Peradaban.id",
+            "pub_date": "Tue, 22 Dec 2026 10:26:05 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51VkRKRmFudlI3Sl93bC1BclIySFNqWm43OXpwOUNjNmhHLTlRVXJBZ3pucGJfQUtQVDNYUFI2cGNMMkNvQmpMR0I0SzZoZTZzVldEZXFGS1VScHhscmd6dw?oc=5"
           }
         ],
-        "latency_ms": 672.3
+        "latency_ms": 451.8
       }
     ]
   }
