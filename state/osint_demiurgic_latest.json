@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T12:38:53.403729+00:00",
+  "generated_at": "2026-12-30T14:40:45.045268+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -198,6 +198,18 @@
     "usgs_raw_count": 7,
     "usgs_features": [
       {
+        "title": "M6 50 km WNW of San Antonio de los Cobres, Argentina",
+        "mag": 6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -66.7402,
+            -23.9806,
+            186.875
+          ]
+        }
+      },
+      {
         "title": "M5.1 88 km S of Lata, Solomon Islands",
         "mag": 5.1,
         "geometry": {
@@ -265,18 +277,6 @@
           "coordinates": [
             142.87,
             27.4162,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M5.3 48 km E of ‘Ohonua, Tonga",
-        "mag": 5.3,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -174.4942,
-            -21.3759,
             10
           ]
         }
