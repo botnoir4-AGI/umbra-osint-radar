@@ -1,28 +1,25 @@
 {
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
-  "node": "ip-10-0-136-6",
-  "generated_at": "2026-12-30T08:37:37.035830+00:00",
+  "node": "runnervmee2he",
+  "generated_at": "2026-12-30T09:37:00.114219+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
     "changed": 5
   },
   "fusion": {
-    "master_score": 100,
+    "master_score": 83,
     "severity": "CRITICAL",
     "components": {
-      "precursor_score": 100,
+      "precursor_score": 73,
       "geoint_score": 30,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 5
+      "adiguna_relevance_boost": 0
     },
-    "matched_profile_terms": [
-      "tailscale"
-    ],
+    "matched_profile_terms": [],
     "cyber_layers": [
-      "A_ct_logs",
       "C_cisa_kev",
       "D_arxiv_precedence"
     ],
@@ -38,19 +35,27 @@
         "Baseline historical frequency over >=30 days from sovereign vault"
       ],
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
-      "focus_terms": [
-        "tailscale"
-      ],
+      "focus_terms": [],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "abaeebe2b076811e59034deea07b55ac57f8cfd5f981b92e633bb02e1e231805"
+    "orchestrator_sha256": "74964e94b0ea1ca1bf0df4e92a4fae95cf5860ebd9fea41b67c57a0d38084a2c"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "7f573b0fb072b5d1e05693f196a682a7039687fe4134648a8cb06289df14e970"
+    "chain_tip": "d9d63c03d02e98a6006fa16442e74a440dfeab5e071e7753e9135eea414d93a9"
   },
   "errors": [
+    {
+      "stage": "A_ct_logs",
+      "target": "headscale.net",
+      "error": "HTTP Error 502: Bad Gateway"
+    },
+    {
+      "stage": "A_ct_logs",
+      "target": "tailscale.com",
+      "error": "HTTP Error 502: Bad Gateway"
+    },
     {
       "stage": "B_wayback_drift",
       "target": "headscale.net/stable/",

@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T08:41:26.622716+00:00",
+  "generated_at": "2026-12-30T09:38:55.871617+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 9,
+    "usgs_raw_count": 7,
     "usgs_features": [
       {
         "title": "M5.1 88 km S of Lata, Solomon Islands",
@@ -278,30 +278,6 @@
             -174.4942,
             -21.3759,
             10
-          ]
-        }
-      },
-      {
-        "title": "M4.6 167 km SSW of Severo-Kuril’sk, Russia",
-        "mag": 4.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            155.5883,
-            49.2113,
-            35
-          ]
-        }
-      },
-      {
-        "title": "M4.6 6 km NNW of Cepitá, Colombia",
-        "mag": 4.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -72.9947,
-            6.8046,
-            142.952
           ]
         }
       }
