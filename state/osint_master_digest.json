@@ -2,26 +2,30 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-31T15:36:46.870956+00:00",
-  "status": "PARTIAL",
+  "generated_at": "2026-12-31T17:37:40.548508+00:00",
+  "status": "SUCCESS",
   "collector_summary": {
     "collected": 5,
     "changed": 5
   },
   "fusion": {
-    "master_score": 95,
+    "master_score": 100,
     "severity": "CRITICAL",
     "components": {
-      "precursor_score": 73,
+      "precursor_score": 100,
       "geoint_score": 40,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 8
+      "adiguna_relevance_boost": 20
     },
     "matched_profile_terms": [
-      "post-quantum"
+      "headscale",
+      "post-quantum",
+      "tailscale"
     ],
     "cyber_layers": [
+      "A_ct_logs",
+      "B_wayback_drift",
       "C_cisa_kev",
       "D_arxiv_precedence"
     ],
@@ -38,32 +42,18 @@
       ],
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
       "focus_terms": [
-        "post-quantum"
+        "headscale",
+        "post-quantum",
+        "tailscale"
       ],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "f8712d167de5ab82297a315b642343786529a556d9e2a3fb5def440c741be10a"
+    "orchestrator_sha256": "46ab003730640a7d79020959c2d06b68bb935e6d9115bcd59e11a389e0a49604"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "b4253f782eea5d41e155b0da035a795ba0ec9ea6fb61d2a784af812f19d39aeb"
+    "chain_tip": "c107b89bcf9bbfc426dd245a6554cdcf7c2fc1324f55949107180e2a3238582b"
   },
-  "errors": [
-    {
-      "stage": "A_ct_logs",
-      "target": "headscale.net",
-      "error": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "stage": "A_ct_logs",
-      "target": "tailscale.com",
-      "error": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "stage": "B_wayback_drift",
-      "target": "headscale.net/stable/",
-      "error": "HTTP Error 503: Service Unavailable"
-    }
-  ]
+  "errors": []
 }
