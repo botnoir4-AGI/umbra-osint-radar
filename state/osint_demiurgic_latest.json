@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-31T10:39:22.738339+00:00",
+  "generated_at": "2026-12-31T12:37:31.879280+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,20 @@
         }
       }
     ],
-    "usgs_raw_count": 13,
+    "usgs_raw_count": 14,
     "usgs_features": [
+      {
+        "title": "M5.1 248 km ESE of Biak, Indonesia",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            138.0829,
+            -2.1748,
+            25.572
+          ]
+        }
+      },
       {
         "title": "M4.7 23 km ESE of Flor de Cacao, Mexico",
         "mag": 4.7,
@@ -357,6 +369,13 @@
     "bmkg_raw_count": 8,
     "bmkg_events": [
       {
+        "title": "BMKG M5.4 47 km TimurLaut KASONAWEJA-PAPUA",
+        "Tanggal": "31 Des 2026",
+        "Jam": "18:37:02 WIB",
+        "Coordinates": "-1.90,138.18",
+        "Wilayah": "47 km TimurLaut KASONAWEJA-PAPUA"
+      },
+      {
         "title": "BMKG M6.8 178 km Tenggara TRENGGALEK-JATIM",
         "Tanggal": "31 Des 2026",
         "Jam": "09:16:57 WIB",
@@ -404,13 +423,6 @@
         "Jam": "21:22:38 WIB",
         "Coordinates": "-2.28,98.71",
         "Wilayah": "99 km BaratDaya KEP-MENTAWAI-SUMBAR"
-      },
-      {
-        "title": "BMKG M5.1 87 km BaratDaya TANGGAMUS-LAMPUNG",
-        "Tanggal": "22 Des 2026",
-        "Jam": "16:30:16 WIB",
-        "Coordinates": "-6.18,104.31",
-        "Wilayah": "87 km BaratDaya TANGGAMUS-LAMPUNG"
       }
     ],
     "errors": [
@@ -419,20 +431,8 @@
   },
   "maritime_chokepoints": {
     "tracked_hubs": 5,
-    "alert_count": 5,
+    "alert_count": 3,
     "alerts": [
-      {
-        "chokepoint": "Selat_Sunda",
-        "event": "BMKG M5.1 87 km BaratDaya TANGGAMUS-LAMPUNG",
-        "distance_km": 160.5,
-        "tier": "HIGH"
-      },
-      {
-        "chokepoint": "Tanjung_Priok_Port",
-        "event": "BMKG M5.1 87 km BaratDaya TANGGAMUS-LAMPUNG",
-        "distance_km": 284.3,
-        "tier": "WATCH"
-      },
       {
         "chokepoint": "Lombok_Strait",
         "event": "M6 144 km S of Boyolangu, Indonesia",
