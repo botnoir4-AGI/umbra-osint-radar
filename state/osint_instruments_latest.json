@@ -1,30 +1,31 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2026-12-31T09:40:46.183329+00:00",
+  "generated_at": "2026-12-31T10:39:16.403908+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
   "fusion": {
-    "instrument_score": 68,
+    "instrument_score": 80,
     "active_layers": [
       "V_shodan_internetdb",
       "W_greynoise_community",
       "X_ripe_atlas",
+      "Y_celestrak_tle",
       "Z_noaa_swpc",
       "AA_nasa_eonet"
     ],
-    "layer_count": 5,
+    "layer_count": 6,
     "health_summary": {
       "total_layers": 6,
       "counts": {
-        "OK": 5,
+        "OK": 6,
         "DEGRADED": 0,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 0
       },
-      "coverage_pct": 83.3
+      "coverage_pct": 100.0
     },
     "layers": [
       {
@@ -53,7 +54,7 @@
           "wireless.mohawkcollege.ca",
           "one.one.one.one"
         ],
-        "latency_ms": 47.2
+        "latency_ms": 51.8
       },
       {
         "layer": "W_greynoise_community",
@@ -65,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 208.0
+        "latency_ms": 246.9
       },
       {
         "layer": "X_ripe_atlas",
@@ -101,14 +102,47 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 805.6
+        "latency_ms": 526.6
       },
       {
         "layer": "Y_celestrak_tle",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "<urlopen error timed out>",
-        "latency_ms": 113692.8
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "object_count": 17,
+        "sample": [
+          {
+            "name": "ISS (ZARYA)",
+            "norad_id": 25544,
+            "epoch": "2026-12-30T20:38:54.876768",
+            "inclination": 51.6327
+          },
+          {
+            "name": "POISK",
+            "norad_id": 36086,
+            "epoch": "2026-12-30T20:38:54.877632",
+            "inclination": 51.6327
+          },
+          {
+            "name": "CSS (TIANHE)",
+            "norad_id": 48274,
+            "epoch": "2026-12-30T14:20:05.652960",
+            "inclination": 41.4653
+          },
+          {
+            "name": "ISS (NAUKA)",
+            "norad_id": 49044,
+            "epoch": "2026-12-30T20:38:54.876768",
+            "inclination": 51.6327
+          },
+          {
+            "name": "CSS (WENTIAN)",
+            "norad_id": 53239,
+            "epoch": "2026-12-30T14:20:05.652960",
+            "inclination": 41.4653
+          }
+        ],
+        "latency_ms": 153.5
       },
       {
         "layer": "Z_noaa_swpc",
@@ -119,7 +153,7 @@
         "kp_index": 2.33,
         "storm_level": "QUIET",
         "station_count": 8,
-        "latency_ms": 97.0
+        "latency_ms": 141.3
       },
       {
         "layer": "AA_nasa_eonet",
@@ -165,7 +199,7 @@
             "date": "2026-12-15T10:30:00Z"
           }
         ],
-        "latency_ms": 1774.3
+        "latency_ms": 9757.4
       }
     ]
   }

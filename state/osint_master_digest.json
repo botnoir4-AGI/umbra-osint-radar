@@ -1,8 +1,8 @@
 {
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
-  "node": "ip-10-0-129-199",
-  "generated_at": "2026-12-31T09:37:00.403768+00:00",
+  "node": "runnervmee2he",
+  "generated_at": "2026-12-31T10:37:15.675020+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -12,16 +12,18 @@
     "master_score": 100,
     "severity": "CRITICAL",
     "components": {
-      "precursor_score": 73,
+      "precursor_score": 100,
       "geoint_score": 55,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 8
+      "adiguna_relevance_boost": 13
     },
     "matched_profile_terms": [
-      "post-quantum"
+      "post-quantum",
+      "tailscale"
     ],
     "cyber_layers": [
+      "A_ct_logs",
       "C_cisa_kev",
       "D_arxiv_precedence"
     ],
@@ -38,27 +40,23 @@
       ],
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
       "focus_terms": [
-        "post-quantum"
+        "post-quantum",
+        "tailscale"
       ],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "6a25bae048f31f63bf759f8a72f96e01ec081dccca849b60b2811c466885155d"
+    "orchestrator_sha256": "cd3dc18a16e9cf8e37be13930f83a8e877e95c8da69ce7115d26d5eda788eb07"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "0254cea97cb8edf96c4955da3b0493e3c5d825986ad6e011d09c94f23c1e2ee9"
+    "chain_tip": "043e1033da7418c062f34d87d6fb5017d86db73bb412ac91209515409cc54f66"
   },
   "errors": [
     {
       "stage": "A_ct_logs",
       "target": "headscale.net",
-      "error": "HTTP Error 502: Bad Gateway"
-    },
-    {
-      "stage": "A_ct_logs",
-      "target": "tailscale.com",
-      "error": "HTTP Error 502: Bad Gateway"
+      "error": "The read operation timed out"
     },
     {
       "stage": "B_wayback_drift",

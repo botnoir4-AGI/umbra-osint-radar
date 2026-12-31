@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-31T09:38:49.496458+00:00",
+  "generated_at": "2026-12-31T10:39:05.443458+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 124.9
+        "latency_ms": 321.6
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 56.0,
-        "pm10": 56.1,
-        "us_aqi": 161,
-        "time": "2026-12-31T09:00",
-        "latency_ms": 718.3
+        "pm2_5": 52.7,
+        "pm10": 52.7,
+        "us_aqi": 133,
+        "time": "2026-12-31T10:00",
+        "latency_ms": 652.8
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 732.2
+        "latency_ms": 386.3
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,7 +113,7 @@
             "mode": "html_get",
             "http_status": 200,
             "bytes_read": 125420,
-            "content_sha256_16": "ff4787f4ed99de67",
+            "content_sha256_16": "5cb6fb9d08f35d4b",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 2619.6
+        "latency_ms": 3305.5
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 103066.8
+        "latency_ms": 103029.5
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1251.6
+        "latency_ms": 1244.1
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +194,7 @@
           "IDR": 18501,
           "SGD": 1.3023
         },
-        "latency_ms": 102.5
+        "latency_ms": 303.8
       },
       {
         "layer": "U_id_news_rss",
@@ -210,16 +210,16 @@
             "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdWZqUXRfRVFEQmxzUVZZMmRUTnRsRDVwbDdteGhJa1hFQjB0ZGtPVWNRUnhCajI5ZHptanJlcklTZ29yR1JGdy02RGpxd013TGdJYVg3NDE3YlY0Ul8zbk9YX2FpQUtjWHhjRzhNNlE4aGFRZWdnS1pmN2FLaGo5d1MtVWZWaENJcm9PMmllTFJ0engyRFZzaG9B?oc=5"
           },
           {
-            "title": "Airlangga: RI Punya 182 Pusat Data, Kapasitas Tembus 800 MW - CNBC Indonesia",
-            "source": "CNBC Indonesia",
-            "pub_date": "Wed, 30 Dec 2026 11:40:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQV3NpVnFvTy1WNEw4bUJvenBDUnd5YlN3bktmV2FTVFgzcE9iUDhnam1vLTl2UkZmZmt6Rk1qcFdqQXNqb2pSMklVc1BKWVJSMTE5RzFMT2tkWUtpbzBxOWlod2NfelJXVHBMVTFZR3QyazRGcGU4SDZxNGdfSU0xV1JZblBORUNvSEJHMlVhNzBtSDZYckZmSG1aNlQ3XzYtX21DSVZfcXpxeWFzdElGOXhadkxaS3ox?oc=5"
-          },
-          {
             "title": "Komdigi perkuat pengamanan Pusat Data Nasional dan Government Cloud jelang libur Nataru - Portal ERP",
             "source": "Portal ERP",
             "pub_date": "Wed, 30 Dec 2026 01:02:24 GMT",
             "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcG1Kekt2VVRYOXVYT0NFMUZqZFhYWXpjVzNZR2IzWGpGa3prVWRieFdXcFVsNFdqTW8ydE9vQi14a0tTRWE0N3RlN2M2YUZTendZeE4yN2NvZ21HYlB1ZS0zMnJPZkdMamtiZ0hIZjRVeXRhTGFlcmliZG5aMmN4WG5oN0hyU2tVbTZZZmZBU3pZZW1Gd0t0RF85RE1Sc2xObkM0MnI2SENiTHVOcDNMbXBJRWdBZEpHTzZZ?oc=5"
+          },
+          {
+            "title": "Airlangga: RI Punya 182 Pusat Data, Kapasitas Tembus 800 MW - CNBC Indonesia",
+            "source": "CNBC Indonesia",
+            "pub_date": "Wed, 30 Dec 2026 11:40:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQV3NpVnFvTy1WNEw4bUJvenBDUnd5YlN3bktmV2FTVFgzcE9iUDhnam1vLTl2UkZmZmt6Rk1qcFdqQXNqb2pSMklVc1BKWVJSMTE5RzFMT2tkWUtpbzBxOWlod2NfelJXVHBMVTFZR3QyazRGcGU4SDZxNGdfSU0xV1JZblBORUNvSEJHMlVhNzBtSDZYckZmSG1aNlQ3XzYtX21DSVZfcXpxeWFzdElGOXhadkxaS3ox?oc=5"
           },
           {
             "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
@@ -240,7 +240,7 @@
             "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           }
         ],
-        "latency_ms": 394.1
+        "latency_ms": 415.9
       }
     ]
   }
