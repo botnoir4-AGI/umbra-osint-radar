@@ -1,33 +1,33 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2026-12-31T07:38:23.752528+00:00",
-  "samples": 31,
+  "generated_at": "2026-12-31T09:40:50.131522+00:00",
+  "samples": 32,
   "sample_maturity": "CALIBRATED",
-  "effective_window_days": 7.75,
+  "effective_window_days": 8.0,
   "calibration_warning": null,
   "current": {
-    "ts": "2026-12-31T07:38:23.752528+00:00",
+    "ts": "2026-12-31T09:40:50.131522+00:00",
     "master_score": 100,
-    "coverage_pct": 60.7,
-    "error_count": 1,
+    "coverage_pct": 53.6,
+    "error_count": 3,
     "total_layers": 28,
-    "kp_index": 3.33,
+    "kp_index": 2.33,
     "eonet_open": 8
   },
   "stats": {
-    "avg_master_score": 91.1,
-    "ewma_master_score": 98.47,
-    "rolling_std": 8.71,
+    "avg_master_score": 91.4,
+    "ewma_master_score": 99.02,
+    "rolling_std": 8.5,
     "delta_last_cycle": 0.0,
-    "ols_slope_per_cycle": 0.713
+    "ols_slope_per_cycle": 1.189
   },
   "model": "logistic_calibrated_ewma_v2",
   "escalation_prob_24h": 0.72,
   "confidence_interval_95": {
-    "p_low": 0.488,
-    "p_mid": 0.716,
-    "p_high": 0.944,
-    "half_width": 0.228
+    "p_low": 0.501,
+    "p_mid": 0.724,
+    "p_high": 0.947,
+    "half_width": 0.223
   },
   "qls_branches": {
     "optimistic": {
@@ -44,12 +44,12 @@
     }
   },
   "seasonality": {
-    "hour_utc": 7.63,
-    "hour_wib": 14.63,
+    "hour_utc": 9.67,
+    "hour_wib": 16.67,
     "day_of_week": 3,
     "is_weekend": false,
-    "diurnal_sin": -0.636,
-    "diurnal_cos": -0.772,
+    "diurnal_sin": -0.94,
+    "diurnal_cos": -0.342,
     "weekly_sin": 0.434,
     "weekly_cos": -0.901
   },
@@ -57,59 +57,59 @@
     "kp_to_errors": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 22,
-          "pearson_r": -0.193,
+          "pairs": 23,
+          "pearson_r": -0.18,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 21,
-          "pearson_r": 0.038,
+          "pairs": 22,
+          "pearson_r": 0.041,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 19,
-          "pearson_r": 0.0,
+          "pairs": 20,
+          "pearson_r": 0.005,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 6,
-      "strongest_r": -0.193
+      "strongest_r": -0.18
     },
     "kp_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 22,
-          "pearson_r": -0.139,
+          "pairs": 23,
+          "pearson_r": -0.132,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 21,
-          "pearson_r": -0.192,
+          "pairs": 22,
+          "pearson_r": -0.184,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 19,
-          "pearson_r": -0.136,
+          "pairs": 20,
+          "pearson_r": -0.13,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 12,
-      "strongest_r": -0.192
+      "strongest_r": -0.184
     },
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 30,
+          "pairs": 31,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_2_c (12h)": {
-          "pairs": 29,
+          "pairs": 30,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         },
         "lag_4_c (24h)": {
-          "pairs": 27,
+          "pairs": 28,
           "pearson_r": null,
           "status": "INSUFFICIENT_LAG_SAMPLES"
         }
@@ -120,13 +120,13 @@
   },
   "backtest": {
     "status": "BACKTEST_ACTIVE",
-    "evaluated_pairs": 27,
+    "evaluated_pairs": 28,
     "min_required_pairs": 8,
-    "brier_score": 0.2651,
-    "mean_predicted": 0.683,
-    "observed_rate": 0.63,
-    "calibration_bias": 0.0536,
-    "bias_correction_applied": -0.096
+    "brier_score": 0.276,
+    "mean_predicted": 0.686,
+    "observed_rate": 0.607,
+    "calibration_bias": 0.0787,
+    "bias_correction_applied": -0.142
   },
   "regime": "ELEVATED"
 }
