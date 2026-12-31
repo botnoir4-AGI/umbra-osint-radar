@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-31T12:57:37.413408+00:00",
+  "generated_at": "2026-12-31T14:38:32.471565+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 263.8
+        "latency_ms": 342.3
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 44.7,
-        "pm10": 44.7,
-        "us_aqi": 129,
-        "time": "2026-12-31T12:00",
-        "latency_ms": 603.7
+        "pm2_5": 49.8,
+        "pm10": 50.6,
+        "us_aqi": 119,
+        "time": "2026-12-31T14:00",
+        "latency_ms": 659.5
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 251.4
+        "latency_ms": 534.4
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +112,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125548,
-            "content_sha256_16": "6d1f2c491f702a4f",
+            "bytes_read": 125367,
+            "content_sha256_16": "a18e1936f490878f",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 4367.7
+        "latency_ms": 4987.7
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 102857.2
+        "latency_ms": 102940.2
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1225.1
+        "latency_ms": 1012.6
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +194,7 @@
           "IDR": 18501,
           "SGD": 1.3023
         },
-        "latency_ms": 184.9
+        "latency_ms": 156.2
       },
       {
         "layer": "U_id_news_rss",
@@ -240,7 +240,7 @@
             "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           }
         ],
-        "latency_ms": 464.6
+        "latency_ms": 423.2
       }
     ]
   }

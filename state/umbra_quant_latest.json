@@ -1,49 +1,49 @@
 {
   "schema": "umbra.quant.v1.0",
-  "generated_at": "2026-12-31T12:58:35.109586+00:00",
-  "samples": 30,
-  "window_days": 7.5,
+  "generated_at": "2026-12-31T14:38:36.819028+00:00",
+  "samples": 31,
+  "window_days": 7.75,
   "maturity": "WARMING_30D",
   "fx_alert": "FX_STABLE",
   "crypto_regime": "EXTREME_FEAR",
   "macro_posture_30_90d": "EASING_WINDOW",
   "current": {
-    "ts": "2026-12-31T12:58:35.109586+00:00",
+    "ts": "2026-12-31T14:38:36.819028+00:00",
     "usd_idr": 18501.0,
     "usd_idr_7d_pct": 0.39,
-    "btc_usd": 50924,
-    "btc_24h_pct": 4.67,
+    "btc_usd": 50921,
+    "btc_24h_pct": 4.21,
     "fng": 19,
     "macro_posture": "EASING_WINDOW",
     "chokepoint_alerts": 3
   },
   "rolling_stats": {
-    "usd_idr_ewma": 18500.79,
-    "usd_idr_std": 21.01,
-    "btc_usd_ewma": 50875.91,
-    "btc_usd_std": 1213.53
+    "usd_idr_ewma": 18500.85,
+    "usd_idr_std": 20.22,
+    "btc_usd_ewma": 50889.44,
+    "btc_usd_std": 1236.33
   },
   "crypto": {
     "status": "OK",
     "coins": {
       "BTC": {
-        "usd": 50924,
-        "idr": 943350370,
-        "chg_24h_pct": 4.67
+        "usd": 50921,
+        "idr": 942040769,
+        "chg_24h_pct": 4.21
       },
       "ETH": {
-        "usd": 1637.28,
-        "idr": 30330122,
-        "chg_24h_pct": 3.8
+        "usd": 1642.86,
+        "idr": 30393094,
+        "chg_24h_pct": 3.62
       },
       "SOL": {
-        "usd": 62.37,
-        "idr": 1155436,
-        "chg_24h_pct": 3.45
+        "usd": 62.51,
+        "idr": 1156373,
+        "chg_24h_pct": 3.39
       },
       "USDT": {
-        "usd": 0.999058,
-        "idr": 18507.24,
+        "usd": 0.99913,
+        "idr": 18483.98,
         "chg_24h_pct": -0.01
       }
     },
@@ -58,7 +58,7 @@
     {
       "domain": "CRYPTO",
       "severity": "WATCH",
-      "detail": "Regime=EXTREME_FEAR (BTC 24h=4.67%, F&G=19)."
+      "detail": "Regime=EXTREME_FEAR (BTC 24h=4.21%, F&G=19)."
     },
     {
       "domain": "LOGISTICS",

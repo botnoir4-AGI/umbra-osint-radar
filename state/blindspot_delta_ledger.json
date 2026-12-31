@@ -1,6 +1,6 @@
 {
   "schema": "umbra.blindspot.delta.v1.0",
-  "updated_at": "2026-12-31T12:58:35.168856+00:00",
+  "updated_at": "2026-12-31T14:38:36.881060+00:00",
   "chronic_layers": [
     "B_wayback_cdx",
     "E_osv_dev",
@@ -12,233 +12,233 @@
     "S_lpse_tender"
   ],
   "transient_layers": [
-    "R_bgp_ripestat",
-    "AA_nasa_eonet"
+    "A_crt_sh",
+    "R_bgp_ripestat"
   ],
   "layers": {
     "GH_collector": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 19,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 20,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "A_crt_sh": {
-      "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 1,
-      "bad_streak": 0,
-      "classification": "HEALTHY"
+      "last_health": "DEGRADED",
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 0,
+      "bad_streak": 1,
+      "classification": "TRANSIENT"
     },
     "B_wayback_cdx": {
       "last_health": "DEGRADED",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 11,
+      "bad_streak": 12,
       "classification": "CHRONIC"
     },
     "C_cisa_kev": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "D_arxiv_precedence": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "E_osv_dev": {
       "last_health": "DEGRADED",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CHRONIC"
     },
     "F_openalex": {
       "last_health": "DEGRADED",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CHRONIC"
     },
     "G_threatfox": {
       "last_health": "NO_KEY",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CONFIG_GAP"
     },
     "H_bmkg_seismic": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "I_usgs_seismic": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "J_open_meteo": {
       "last_health": "DEGRADED",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CHRONIC"
     },
     "K_osm_overpass": {
       "last_health": "DEGRADED",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CHRONIC"
     },
     "L_opensky": {
       "last_health": "DEGRADED",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CHRONIC"
     },
     "M_nasa_firms": {
       "last_health": "NO_KEY",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CONFIG_GAP"
     },
     "N_copernicus_stac": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "O_air_quality": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "P_nvd_cve": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "Q_jdih_regulation": {
       "last_health": "DEGRADED",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CHRONIC"
     },
     "R_bgp_ripestat": {
       "last_health": "ERROR",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 1,
+      "bad_streak": 2,
       "classification": "TRANSIENT"
     },
     "S_lpse_tender": {
       "last_health": "ERROR",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
       "ok_streak": 0,
-      "bad_streak": 34,
+      "bad_streak": 35,
       "classification": "CHRONIC"
     },
     "T_fx_macro": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "U_id_news_rss": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 7,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 8,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "V_shodan_internetdb": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "W_greynoise_community": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 27,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 28,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "X_ripe_atlas": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 34,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 35,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "Y_celestrak_tle": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 3,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 4,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "Z_noaa_swpc": {
       "last_health": "OK",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 27,
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 28,
       "bad_streak": 0,
       "classification": "HEALTHY"
     },
     "AA_nasa_eonet": {
-      "last_health": "ERROR",
-      "last_seen": "2026-12-31T12:58:35.168856+00:00",
-      "cycles": 34,
-      "ok_streak": 0,
-      "bad_streak": 1,
-      "classification": "TRANSIENT"
+      "last_health": "OK",
+      "last_seen": "2026-12-31T14:38:36.881060+00:00",
+      "cycles": 35,
+      "ok_streak": 1,
+      "bad_streak": 0,
+      "classification": "HEALTHY"
     }
   }
 }
