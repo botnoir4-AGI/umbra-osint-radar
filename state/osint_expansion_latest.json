@@ -1,32 +1,33 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-31T14:38:32.471565+00:00",
+  "generated_at": "2026-12-31T15:38:11.528972+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 72,
+    "expansion_score": 80,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
+      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 5,
+    "layer_count": 6,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 5,
+        "OK": 6,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 2
+        "ERROR": 1
       },
-      "coverage_pct": 55.6
+      "coverage_pct": 66.7
     },
     "layers": [
       {
@@ -60,18 +61,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 342.3
+        "latency_ms": 304.9
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 49.8,
-        "pm10": 50.6,
-        "us_aqi": 119,
-        "time": "2026-12-31T14:00",
-        "latency_ms": 659.5
+        "pm2_5": 57.9,
+        "pm10": 58.7,
+        "us_aqi": 114,
+        "time": "2026-12-31T15:00",
+        "latency_ms": 664.9
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +92,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 534.4
+        "latency_ms": 191.7
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +113,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125367,
-            "content_sha256_16": "a18e1936f490878f",
+            "bytes_read": 125510,
+            "content_sha256_16": "075a62ea7b36c024",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +153,24 @@
             ]
           }
         ],
-        "latency_ms": 4987.7
+        "latency_ms": 3311.9
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "The read operation timed out",
-        "latency_ms": 102940.2
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "asns": [
+          {
+            "asn": "AS7713",
+            "v4_prefixes": 3504,
+            "v6_prefixes": 437,
+            "v4_ris_peers_seeing": 316,
+            "v4_total_ris_peers": 316,
+            "last_seen_time": "2026-12-31T08:00:00"
+          }
+        ],
+        "latency_ms": 78164.5
       },
       {
         "layer": "S_lpse_tender",
@@ -180,21 +191,21 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1012.6
+        "latency_ms": 1159.6
       },
       {
         "layer": "T_fx_macro",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "base": "USD",
         "rates": {
-          "EUR": 0.94366,
-          "IDR": 18501,
-          "SGD": 1.3023
+          "EUR": 0.94473,
+          "IDR": 18522,
+          "SGD": 1.3032
         },
-        "latency_ms": 156.2
+        "latency_ms": 357.2
       },
       {
         "layer": "U_id_news_rss",
@@ -240,7 +251,7 @@
             "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           }
         ],
-        "latency_ms": 423.2
+        "latency_ms": 410.8
       }
     ]
   }

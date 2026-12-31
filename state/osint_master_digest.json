@@ -2,7 +2,7 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-31T14:36:41.312779+00:00",
+  "generated_at": "2026-12-31T15:36:46.870956+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -47,7 +47,7 @@
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "043900e5cc133c23f075adc4a527fe89ea321586bf695716867b9829db234beb"
+    "chain_tip": "b4253f782eea5d41e155b0da035a795ba0ec9ea6fb61d2a784af812f19d39aeb"
   },
   "errors": [
     {

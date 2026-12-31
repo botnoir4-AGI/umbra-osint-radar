@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-31T14:38:36.345478+00:00",
+  "generated_at": "2026-12-31T15:38:17.528875+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -27,18 +27,18 @@
     },
     "fx": {
       "latest": {
-        "CNY": 6.6621,
-        "EUR": 0.94366,
-        "IDR": 18501,
-        "JPY": 162.53,
-        "SGD": 1.3023
+        "CNY": 6.6665,
+        "EUR": 0.94473,
+        "IDR": 18522,
+        "JPY": 162.6,
+        "SGD": 1.3032
       },
       "delta_7d_pct": {
-        "USD/IDR": 0.39,
-        "USD/SGD": 0.25,
-        "USD/CNY": -0.25
+        "USD/IDR": 0.5,
+        "USD/SGD": 0.32,
+        "USD/CNY": -0.19
       },
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     },
     "inflation_spread_id_minus_us": -1.04,
     "macro_posture_30_90d": "EASING_WINDOW",
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 13,
+    "usgs_raw_count": 12,
     "usgs_features": [
       {
         "title": "M4.7 73 km SW of Lixoúri, Greece",
@@ -338,18 +338,6 @@
             -172.0961,
             -17.577,
             10
-          ]
-        }
-      },
-      {
-        "title": "M4.6 28 km S of Palaióchora, Greece",
-        "mag": 4.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            23.6644,
-            34.9781,
-            52.553
           ]
         }
       }
