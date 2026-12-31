@@ -1,12 +1,12 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2026-12-31T12:37:32.257282+00:00",
-  "coverage_pct": 60.7,
-  "master_score": 95,
+  "generated_at": "2026-12-31T12:58:35.169516+00:00",
+  "coverage_pct": 57.1,
+  "master_score": 100,
   "finding_count": 4,
   "semantic_check": {
     "primary_vs_media_cosine": 0.0,
-    "primary_risk_hits": 4,
+    "primary_risk_hits": 3,
     "media_risk_hits": 1,
     "media_reassure_hits": 0,
     "contradictions": [
@@ -15,7 +15,7 @@
   },
   "delta_summary": {
     "chronic_count": 8,
-    "transient_count": 1,
+    "transient_count": 2,
     "chronic_layers": [
       "B_wayback_cdx",
       "E_osv_dev",
@@ -45,12 +45,12 @@
     {
       "type": "transient_degradation",
       "severity": "LOW",
-      "detail": "Gangguan sesaat (1-2 siklus): A_crt_sh."
+      "detail": "Gangguan sesaat (1-2 siklus): R_bgp_ripestat, AA_nasa_eonet."
     },
     {
       "type": "high_risk_with_blind_sensors",
       "severity": "CRITICAL",
-      "detail": "Master score 95/100 saat sensor G_threatfox, M_nasa_firms tanpa API key."
+      "detail": "Master score 100/100 saat sensor G_threatfox, M_nasa_firms tanpa API key."
     }
   ],
   "private_fusion_boundary": "local_nuc_only"
