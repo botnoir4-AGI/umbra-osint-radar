@@ -1,7 +1,7 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2026-12-31T00:38:58.753169+00:00",
-  "coverage_pct": 57.1,
+  "generated_at": "2026-12-31T01:40:46.170093+00:00",
+  "coverage_pct": 53.6,
   "master_score": 83,
   "finding_count": 4,
   "semantic_check": {
@@ -15,7 +15,7 @@
   },
   "delta_summary": {
     "chronic_count": 8,
-    "transient_count": 2,
+    "transient_count": 3,
     "chronic_layers": [
       "A_crt_sh",
       "E_osv_dev",
@@ -45,7 +45,7 @@
     {
       "type": "transient_degradation",
       "severity": "LOW",
-      "detail": "Gangguan sesaat (1-2 siklus): B_wayback_cdx, R_bgp_ripestat."
+      "detail": "Gangguan sesaat (1-2 siklus): B_wayback_cdx, R_bgp_ripestat, Y_celestrak_tle."
     },
     {
       "type": "high_risk_with_blind_sensors",
