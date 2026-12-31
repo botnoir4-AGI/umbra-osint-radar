@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-31T02:39:04.261982+00:00",
+  "generated_at": "2026-12-31T03:31:24.043193+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -198,14 +198,14 @@
     "usgs_raw_count": 13,
     "usgs_features": [
       {
-        "title": "M6.1 145 km S of Boyolangu, Indonesia",
-        "mag": 6.1,
+        "title": "M6 144 km S of Boyolangu, Indonesia",
+        "mag": 6,
         "geometry": {
           "type": "Point",
           "coordinates": [
-            111.8742,
-            -9.4371,
-            72.102
+            111.8264,
+            -9.4194,
+            67
           ]
         }
       },
@@ -435,8 +435,8 @@
       },
       {
         "chokepoint": "Lombok_Strait",
-        "event": "M6.1 145 km S of Boyolangu, Indonesia",
-        "distance_km": 428.0,
+        "event": "M6 144 km S of Boyolangu, Indonesia",
+        "distance_km": 432.8,
         "tier": "WATCH"
       },
       {

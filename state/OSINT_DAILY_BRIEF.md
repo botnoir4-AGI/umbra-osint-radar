@@ -1,16 +1,16 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-31T02:37Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2026-12-31T03:29Z
 
-- **Coverage:** **16/28 (57.1%)**
+- **Coverage:** **15/28 (53.6%)**
 - **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **ELEVATED (P24h=0.73)**
-- **Health Breakdown:** `OK=16 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=2`
+- **Health Breakdown:** `OK=15 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=3`
 
 ## umbra-blindspot (3 temuan)
-- **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
 - **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender.
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): U_id_news_rss.
 - **[CRITICAL] high_risk_with_blind_sensors:** Master score 100/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `27` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.73`**
+- Samples: `28` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.73`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -40,10 +40,10 @@
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **ERROR** | HTTP Error 502: Bad Gateway |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
-| `U_id_news_rss` | expansion | **OK** | - |
+| `U_id_news_rss` | expansion | **ERROR** | HTTP Error 429: Too Many Requests |
 | `V_shodan_internetdb` | instrument | **OK** | - |
 | `W_greynoise_community` | instrument | **OK** | IP not observed as noise (HTTP 404 normal) |
 | `X_ripe_atlas` | instrument | **OK** | - |

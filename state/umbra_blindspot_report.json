@@ -1,21 +1,19 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2026-12-31T02:39:04.866054+00:00",
-  "coverage_pct": 57.1,
+  "generated_at": "2026-12-31T03:31:24.720592+00:00",
+  "coverage_pct": 53.6,
   "master_score": 100,
   "finding_count": 3,
   "semantic_check": {
     "primary_vs_media_cosine": 0.0,
     "primary_risk_hits": 4,
-    "media_risk_hits": 1,
+    "media_risk_hits": 0,
     "media_reassure_hits": 0,
-    "contradictions": [
-      "Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0)."
-    ]
+    "contradictions": []
   },
   "delta_summary": {
     "chronic_count": 10,
-    "transient_count": 0,
+    "transient_count": 1,
     "chronic_layers": [
       "A_crt_sh",
       "B_wayback_cdx",
@@ -35,14 +33,14 @@
   ],
   "findings": [
     {
-      "type": "semantic_contradiction",
-      "severity": "HIGH",
-      "detail": "Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0)."
-    },
-    {
       "type": "chronic_endpoint_outage",
       "severity": "HIGH",
       "detail": "Gangguan kronis (>=3 siklus berturut-turut): A_crt_sh, B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender."
+    },
+    {
+      "type": "transient_degradation",
+      "severity": "LOW",
+      "detail": "Gangguan sesaat (1-2 siklus): U_id_news_rss."
     },
     {
       "type": "high_risk_with_blind_sensors",

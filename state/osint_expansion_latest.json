@@ -1,32 +1,31 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-31T02:38:56.832552+00:00",
+  "generated_at": "2026-12-31T03:31:19.248953+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 72,
+    "expansion_score": 58,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
-      "T_fx_macro",
-      "U_id_news_rss"
+      "T_fx_macro"
     ],
-    "layer_count": 5,
+    "layer_count": 4,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 5,
+        "OK": 4,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 2
+        "ERROR": 3
       },
-      "coverage_pct": 55.6
+      "coverage_pct": 44.4
     },
     "layers": [
       {
@@ -60,18 +59,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 504.4
+        "latency_ms": 245.9
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 37.4,
-        "pm10": 37.4,
-        "us_aqi": 144,
-        "time": "2026-12-31T02:00",
-        "latency_ms": 552.2
+        "pm2_5": 33.3,
+        "pm10": 33.3,
+        "us_aqi": 143,
+        "time": "2026-12-31T03:00",
+        "latency_ms": 597.8
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +90,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 1066.4
+        "latency_ms": 204.2
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +111,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125404,
-            "content_sha256_16": "c7c8645d7893c556",
+            "bytes_read": 125481,
+            "content_sha256_16": "41fc49b7138c0bd3",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +151,14 @@
             ]
           }
         ],
-        "latency_ms": 8129.9
+        "latency_ms": 5039.4
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
-        "reason": "The read operation timed out",
-        "latency_ms": 98592.1
+        "reason": "HTTP Error 502: Bad Gateway",
+        "latency_ms": 96198.1
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +179,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1151.8
+        "latency_ms": 1170.7
       },
       {
         "layer": "T_fx_macro",
@@ -194,53 +193,14 @@
           "IDR": 18501,
           "SGD": 1.3023
         },
-        "latency_ms": 218.8
+        "latency_ms": 354.9
       },
       {
         "layer": "U_id_news_rss",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C2",
-        "headline_count": 6,
-        "headlines": [
-          {
-            "title": "Airlangga: RI Punya 182 Pusat Data, Kapasitas Tembus 800 MW - CNBC Indonesia",
-            "source": "CNBC Indonesia",
-            "pub_date": "Wed, 30 Dec 2026 11:40:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQV3NpVnFvTy1WNEw4bUJvenBDUnd5YlN3bktmV2FTVFgzcE9iUDhnam1vLTl2UkZmZmt6Rk1qcFdqQXNqb2pSMklVc1BKWVJSMTE5RzFMT2tkWUtpbzBxOWlod2NfelJXVHBMVTFZR3QyazRGcGU4SDZxNGdfSU0xV1JZblBORUNvSEJHMlVhNzBtSDZYckZmSG1aNlQ3XzYtX21DSVZfcXpxeWFzdElGOXhadkxaS3ox?oc=5"
-          },
-          {
-            "title": "Komdigi perkuat pengamanan Pusat Data Nasional dan Government Cloud jelang libur Nataru - Portal ERP",
-            "source": "Portal ERP",
-            "pub_date": "Wed, 30 Dec 2026 01:02:24 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcG1Kekt2VVRYOXVYT0NFMUZqZFhYWXpjVzNZR2IzWGpGa3prVWRieFdXcFVsNFdqTW8ydE9vQi14a0tTRWE0N3RlN2M2YUZTendZeE4yN2NvZ21HYlB1ZS0zMnJPZkdMamtiZ0hIZjRVeXRhTGFlcmliZG5aMmN4WG5oN0hyU2tVbTZZZmZBU3pZZW1Gd0t0RF85RE1Sc2xObkM0MnI2SENiTHVOcDNMbXBJRWdBZEpHTzZZ?oc=5"
-          },
-          {
-            "title": "Waspada Agen AI & Modus Menyamar Jadi Staf TI: 7 Tips Jaga Keamanan Siber Jelang 2027 - The Econopost",
-            "source": "The Econopost",
-            "pub_date": "Sat, 26 Dec 2026 13:29:36 GMT",
-            "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
-          },
-          {
-            "title": "Mengapa Indonesia Butuh Pusat Data Sendiri? Apakah Data Center Jamin Kedaulatan Digital? - TIMES Indonesia",
-            "source": "TIMES Indonesia",
-            "pub_date": "Fri, 25 Dec 2026 13:26:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VKNE04ZkR6dVUxMExhOTFadlZSOXRBY08yZkdVRzFqS09QQXRVNFNacWJYb1dnd0NZaS1tZ2VZSmFUMWhxaDR2M0ViM3ZyamJCcWNxc0dPWVNtNHVBaHNKRDJsWnNtR21UbjVIZjVVZGNad0JvaWtjQzQyRGVhNkZzVmZENU5Wc3g3R0FCX1JNMm14WXZVVExmeVl0TW1fOFBpYjU0QUgzQVVadDZielRtRjd4UEYzR3EwU3E1aURZcUhOcnZVdjdR?oc=5"
-          },
-          {
-            "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
-            "source": "Kementerian Komunikasi dan Digital",
-            "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
-          },
-          {
-            "title": "Komdigi Kaji Pembatasan Lokasi Pembangunan Data Center - TVRI News",
-            "source": "TVRI News",
-            "pub_date": "Tue, 22 Dec 2026 11:08:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbG1hNEhaLU1uUFdWNVYwM2Z5a1IxSmxUbTZUYmZGWTc5SExJNm1WWWdUSHNHaU5NU3lJSVlZc1F1Z3FwTFhURG5iUnRka2dKdjZFY25jX1JROUptMF9xeE5rNl96T2tlX3Q2MnNFOHdwSEp3VEtUcjZRcW5zM3dhTC1uczkxT3E1Y21aUFpKMDFNRGNxWXJCQ1p2bU1WdkFR?oc=5"
-          }
-        ],
-        "latency_ms": 527.0
+        "status": "error",
+        "health": "ERROR",
+        "reason": "HTTP Error 429: Too Many Requests",
+        "latency_ms": 1633.5
       }
     ]
   }
