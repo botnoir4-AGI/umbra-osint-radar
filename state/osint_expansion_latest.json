@@ -1,33 +1,32 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-30T22:42:02.767098+00:00",
+  "generated_at": "2026-12-31T00:38:54.951603+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 80,
+    "expansion_score": 72,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
-      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 6,
+    "layer_count": 5,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 6,
+        "OK": 5,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 2
       },
-      "coverage_pct": 66.7
+      "coverage_pct": 55.6
     },
     "layers": [
       {
@@ -61,18 +60,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 464.3
+        "latency_ms": 336.4
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 48.1,
-        "pm10": 49.5,
-        "us_aqi": 153,
-        "time": "2026-12-30T22:00",
-        "latency_ms": 374.4
+        "pm2_5": 71.0,
+        "pm10": 72.6,
+        "us_aqi": 146,
+        "time": "2026-12-31T00:00",
+        "latency_ms": 405.5
       },
       {
         "layer": "P_nvd_cve",
@@ -92,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 144.5
+        "latency_ms": 89.4
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,12 +112,11 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125345,
-            "content_sha256_16": "2c23f315ae571f7c",
+            "bytes_read": 125815,
+            "content_sha256_16": "6faed9b1a1432578",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
-              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -154,24 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 4592.6
+        "latency_ms": 4002.8
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "asns": [
-          {
-            "asn": "AS7713",
-            "v4_prefixes": 3504,
-            "v6_prefixes": 437,
-            "v4_ris_peers_seeing": 314,
-            "v4_total_ris_peers": 314,
-            "last_seen_time": "2026-12-30T16:00:00"
-          }
-        ],
-        "latency_ms": 313.1
+        "status": "error",
+        "health": "ERROR",
+        "reason": "The read operation timed out",
+        "latency_ms": 102482.8
       },
       {
         "layer": "S_lpse_tender",
@@ -192,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 987.5
+        "latency_ms": 1151.2
       },
       {
         "layer": "T_fx_macro",
@@ -206,7 +194,7 @@
           "IDR": 18501,
           "SGD": 1.3023
         },
-        "latency_ms": 236.1
+        "latency_ms": 168.3
       },
       {
         "layer": "U_id_news_rss",
@@ -216,16 +204,22 @@
         "headline_count": 6,
         "headlines": [
           {
+            "title": "Airlangga: RI Punya 182 Pusat Data, Kapasitas Tembus 800 MW - CNBC Indonesia",
+            "source": "CNBC Indonesia",
+            "pub_date": "Wed, 30 Dec 2026 11:40:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQV3NpVnFvTy1WNEw4bUJvenBDUnd5YlN3bktmV2FTVFgzcE9iUDhnam1vLTl2UkZmZmt6Rk1qcFdqQXNqb2pSMklVc1BKWVJSMTE5RzFMT2tkWUtpbzBxOWlod2NfelJXVHBMVTFZR3QyazRGcGU4SDZxNGdfSU0xV1JZblBORUNvSEJHMlVhNzBtSDZYckZmSG1aNlQ3XzYtX21DSVZfcXpxeWFzdElGOXhadkxaS3ox?oc=5"
+          },
+          {
             "title": "Komdigi perkuat pengamanan Pusat Data Nasional dan Government Cloud jelang libur Nataru - Portal ERP",
             "source": "Portal ERP",
             "pub_date": "Wed, 30 Dec 2026 01:02:24 GMT",
             "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcG1Kekt2VVRYOXVYT0NFMUZqZFhYWXpjVzNZR2IzWGpGa3prVWRieFdXcFVsNFdqTW8ydE9vQi14a0tTRWE0N3RlN2M2YUZTendZeE4yN2NvZ21HYlB1ZS0zMnJPZkdMamtiZ0hIZjRVeXRhTGFlcmliZG5aMmN4WG5oN0hyU2tVbTZZZmZBU3pZZW1Gd0t0RF85RE1Sc2xObkM0MnI2SENiTHVOcDNMbXBJRWdBZEpHTzZZ?oc=5"
           },
           {
-            "title": "Prediksi AI 2027: Sasaran Serangan Siber dan Profesi yang Digantikan - CNBC Indonesia",
+            "title": "Tak Kena Blokir Amerika, Chip AI Nvidia Tetap Bisa Masuk RI - CNBC Indonesia",
             "source": "CNBC Indonesia",
-            "pub_date": "Sun, 27 Dec 2026 23:50:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQWNXRElJX3ZYVHlGdDkzSTJ2b2h6cENRb0lzZGUxV2ZDMms3OXBDSlZIUC1RUms0S1RpTUYwbzcyQmlNbWcwOGlNTlgzVTQtS0dJcHpYZy1MbUpfUFRFZm15TmpXbkR3Nm1Ta0x5T3h5Vk9EVjkzOTlKcEs0VlI3WGhwdnpXYXlERGpDb0gzTTlIUVJMeWVSdkZPY29UaXZkLVJIQi1OUGpxd0t5NW9qZ1RUSThFc0xVZEFVOWlla2J6b3dkbGc?oc=5"
+            "pub_date": "Wed, 30 Dec 2026 12:10:08 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNY3o5bVAzeDZ2azB3Z255UXBlVFlNQ21VSTVaOEZ5WTB2VEdxMkFCM3R1REU1UlYxUFBwTkI0eE1teWlpSHZDcTNvRHlQa2Q1RVJURnZZeUYtanNwWnpVU0x0Y0VWakd6SjBFTXFKZUltNHc1M0FfX3JxQjQzSTFwSFpyamZBSWE3c054YzJYeVRLd01ZTDQwV3I3VTFLNXlEVmNFTDd1THQyUlZPWGFkbFhIc21vTmhQOGc?oc=5"
           },
           {
             "title": "Waspada Agen AI & Modus Menyamar Jadi Staf TI: 7 Tips Jaga Keamanan Siber Jelang 2027 - The Econopost",
@@ -244,15 +238,9 @@
             "source": "Kementerian Komunikasi dan Digital",
             "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
-          },
-          {
-            "title": "Komdigi Kaji Aturan Pusat Data dan Jaringan Kabel Laut - Peradaban.id",
-            "source": "Peradaban.id",
-            "pub_date": "Tue, 22 Dec 2026 10:26:05 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51VkRKRmFudlI3Sl93bC1BclIySFNqWm43OXpwOUNjNmhHLTlRVXJBZ3pucGJfQUtQVDNYUFI2cGNMMkNvQmpMR0I0SzZoZTZzVldEZXFGS1VScHhscmd6dw?oc=5"
           }
         ],
-        "latency_ms": 451.8
+        "latency_ms": 463.4
       }
     ]
   }

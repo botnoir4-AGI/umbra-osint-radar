@@ -2,27 +2,24 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmee2he",
-  "generated_at": "2026-12-30T22:41:55.094167+00:00",
+  "generated_at": "2026-12-31T00:37:05.715473+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
     "changed": 5
   },
   "fusion": {
-    "master_score": 100,
+    "master_score": 83,
     "severity": "CRITICAL",
     "components": {
-      "precursor_score": 94,
+      "precursor_score": 73,
       "geoint_score": 30,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 7
+      "adiguna_relevance_boost": 0
     },
-    "matched_profile_terms": [
-      "headscale"
-    ],
+    "matched_profile_terms": [],
     "cyber_layers": [
-      "B_wayback_drift",
       "C_cisa_kev",
       "D_arxiv_precedence"
     ],
@@ -38,27 +35,30 @@
         "Baseline historical frequency over >=30 days from sovereign vault"
       ],
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
-      "focus_terms": [
-        "headscale"
-      ],
+      "focus_terms": [],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "6b0ee073290b94f790bbd43e6f7b89b8d6fb0a448eb06d023412f2ddad273627"
+    "orchestrator_sha256": "74964e94b0ea1ca1bf0df4e92a4fae95cf5860ebd9fea41b67c57a0d38084a2c"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "fb433ce5bce34e9a00863886a4e622e2b8c4947cf638c91a26215a4218cd49f6"
+    "chain_tip": "8b1ba6a731a6a2c15f08966d449c495ff590bfa04c4b7a64a68162c98e6f099d"
   },
   "errors": [
     {
       "stage": "A_ct_logs",
       "target": "headscale.net",
-      "error": "The read operation timed out"
+      "error": "HTTP Error 502: Bad Gateway"
     },
     {
       "stage": "A_ct_logs",
       "target": "tailscale.com",
+      "error": "The read operation timed out"
+    },
+    {
+      "stage": "B_wayback_drift",
+      "target": "headscale.net/stable/",
       "error": "The read operation timed out"
     }
   ]

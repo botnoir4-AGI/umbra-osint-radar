@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-30T22:42:06.268350+00:00",
+  "generated_at": "2026-12-31T00:38:58.432623+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -34,9 +34,9 @@
         "SGD": 1.3023
       },
       "delta_7d_pct": {
-        "USD/IDR": 0.41,
-        "USD/SGD": 0.08,
-        "USD/CNY": -0.61
+        "USD/IDR": 0.39,
+        "USD/SGD": 0.25,
+        "USD/CNY": -0.25
       },
       "date": "2026-12-30"
     },
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 12,
+    "usgs_raw_count": 11,
     "usgs_features": [
       {
         "title": "M4.6 central Mid-Atlantic Ridge",
@@ -326,18 +326,6 @@
             140.8193,
             40.7188,
             10.321
-          ]
-        }
-      },
-      {
-        "title": "M4.9 South Sandwich Islands region",
-        "mag": 4.9,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -25.9346,
-            -60.7182,
-            10
           ]
         }
       }
