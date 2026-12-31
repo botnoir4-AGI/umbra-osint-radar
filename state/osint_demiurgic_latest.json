@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-31T06:40:38.816288+00:00",
+  "generated_at": "2026-12-31T07:38:23.151508+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 11,
+    "usgs_raw_count": 13,
     "usgs_features": [
+      {
+        "title": "M4.7 23 km ESE of Flor de Cacao, Mexico",
+        "mag": 4.7,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -90.2528,
+            16.0463,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.6 15 km SSW of Methóni, Greece",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            21.6329,
+            36.693,
+            10
+          ]
+        }
+      },
       {
         "title": "M6 144 km S of Boyolangu, Indonesia",
         "mag": 6,
