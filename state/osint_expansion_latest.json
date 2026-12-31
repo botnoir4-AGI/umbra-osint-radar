@@ -1,33 +1,32 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-31T03:38:41.908835+00:00",
+  "generated_at": "2026-12-31T06:38:43.078793+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 80,
+    "expansion_score": 72,
     "active_layers": [
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
-      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 6,
+    "layer_count": 5,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 6,
+        "OK": 5,
         "DEGRADED": 1,
         "NO_KEY": 1,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 2
       },
-      "coverage_pct": 66.7
+      "coverage_pct": 55.6
     },
     "layers": [
       {
@@ -61,18 +60,18 @@
             "cloud_cover": 99.026287
           }
         ],
-        "latency_ms": 380.1
+        "latency_ms": 141.5
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 33.3,
-        "pm10": 33.3,
-        "us_aqi": 143,
-        "time": "2026-12-31T03:00",
-        "latency_ms": 417.8
+        "pm2_5": 46.6,
+        "pm10": 46.7,
+        "us_aqi": 142,
+        "time": "2026-12-31T06:00",
+        "latency_ms": 383.5
       },
       {
         "layer": "P_nvd_cve",
@@ -92,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 18949.4
+        "latency_ms": 117.8
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,8 +112,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125481,
-            "content_sha256_16": "e305427803953b6c",
+            "bytes_read": 125446,
+            "content_sha256_16": "29f40966b5a108a4",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -153,24 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 6198.5
+        "latency_ms": 6992.2
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "asns": [
-          {
-            "asn": "AS7713",
-            "v4_prefixes": 3504,
-            "v6_prefixes": 437,
-            "v4_ris_peers_seeing": 316,
-            "v4_total_ris_peers": 316,
-            "last_seen_time": "2026-12-31T00:00:00"
-          }
-        ],
-        "latency_ms": 51889.2
+        "status": "error",
+        "health": "ERROR",
+        "reason": "The read operation timed out",
+        "latency_ms": 102431.6
       },
       {
         "layer": "S_lpse_tender",
@@ -191,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1069.1
+        "latency_ms": 855.3
       },
       {
         "layer": "T_fx_macro",
@@ -205,7 +194,7 @@
           "IDR": 18501,
           "SGD": 1.3023
         },
-        "latency_ms": 167.5
+        "latency_ms": 60.5
       },
       {
         "layer": "U_id_news_rss",
@@ -214,6 +203,12 @@
         "confidence": "C2",
         "headline_count": 6,
         "headlines": [
+          {
+            "title": "Indonesia Bidik Pusat Data AI, Kapasitas Tembus 2,1 GW - InvestorTrust",
+            "source": "InvestorTrust",
+            "pub_date": "Thu, 31 Dec 2026 06:20:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdWZqUXRfRVFEQmxzUVZZMmRUTnRsRDVwbDdteGhJa1hFQjB0ZGtPVWNRUnhCajI5ZHptanJlcklTZ29yR1JGdy02RGpxd013TGdJYVg3NDE3YlY0Ul8zbk9YX2FpQUtjWHhjRzhNNlE4aGFRZWdnS1pmN2FLaGo5d1MtVWZWaENJcm9PMmllTFJ0engyRFZzaG9B?oc=5"
+          },
           {
             "title": "Airlangga: RI Punya 182 Pusat Data, Kapasitas Tembus 800 MW - CNBC Indonesia",
             "source": "CNBC Indonesia",
@@ -227,6 +222,12 @@
             "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcG1Kekt2VVRYOXVYT0NFMUZqZFhYWXpjVzNZR2IzWGpGa3prVWRieFdXcFVsNFdqTW8ydE9vQi14a0tTRWE0N3RlN2M2YUZTendZeE4yN2NvZ21HYlB1ZS0zMnJPZkdMamtiZ0hIZjRVeXRhTGFlcmliZG5aMmN4WG5oN0hyU2tVbTZZZmZBU3pZZW1Gd0t0RF85RE1Sc2xObkM0MnI2SENiTHVOcDNMbXBJRWdBZEpHTzZZ?oc=5"
           },
           {
+            "title": "Tak Kena Blokir Amerika, Chip AI Nvidia Tetap Bisa Masuk RI - CNBC Indonesia",
+            "source": "CNBC Indonesia",
+            "pub_date": "Wed, 30 Dec 2026 12:10:08 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNY3o5bVAzeDZ2azB3Z255UXBlVFlNQ21VSTVaOEZ5WTB2VEdxMkFCM3R1REU1UlYxUFBwTkI0eE1teWlpSHZDcTNvRHlQa2Q1RVJURnZZeUYtanNwWnpVU0x0Y0VWakd6SjBFTXFKZUltNHc1M0FfX3JxQjQzSTFwSFpyamZBSWE3c054YzJYeVRLd01ZTDQwV3I3VTFLNXlEVmNFTDd1THQyUlZPWGFkbFhIc21vTmhQOGc?oc=5"
+          },
+          {
             "title": "Waspada Agen AI & Modus Menyamar Jadi Staf TI: 7 Tips Jaga Keamanan Siber Jelang 2027 - The Econopost",
             "source": "The Econopost",
             "pub_date": "Sat, 26 Dec 2026 13:29:36 GMT",
@@ -237,21 +238,9 @@
             "source": "TIMES Indonesia",
             "pub_date": "Fri, 25 Dec 2026 13:26:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VKNE04ZkR6dVUxMExhOTFadlZSOXRBY08yZkdVRzFqS09QQXRVNFNacWJYb1dnd0NZaS1tZ2VZSmFUMWhxaDR2M0ViM3ZyamJCcWNxc0dPWVNtNHVBaHNKRDJsWnNtR21UbjVIZjVVZGNad0JvaWtjQzQyRGVhNkZzVmZENU5Wc3g3R0FCX1JNMm14WXZVVExmeVl0TW1fOFBpYjU0QUgzQVVadDZielRtRjd4UEYzR3EwU3E1aURZcUhOcnZVdjdR?oc=5"
-          },
-          {
-            "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
-            "source": "Kementerian Komunikasi dan Digital",
-            "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
-          },
-          {
-            "title": "Prediksi AI 2027: Sasaran Serangan Siber dan Profesi yang Digantikan - CNBC Indonesia",
-            "source": "CNBC Indonesia",
-            "pub_date": "Sun, 27 Dec 2026 23:50:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQWNXRElJX3ZYVHlGdDkzSTJ2b2h6cENRb0lzZGUxV2ZDMms3OXBDSlZIUC1RUms0S1RpTUYwbzcyQmlNbWcwOGlNTlgzVTQtS0dJcHpYZy1MbUpfUFRFZm15TmpXbkR3Nm1Ta0x5T3h5Vk9EVjkzOTlKcEs0VlI3WGhwdnpXYXlERGpDb0gzTTlIUVJMeWVSdkZPY29UaXZkLVJIQi1OUGpxd0t5NW9qZ1RUSThFc0xVZEFVOWlla2J6b3dkbGc?oc=5"
           }
         ],
-        "latency_ms": 538.8
+        "latency_ms": 434.4
       }
     ]
   }

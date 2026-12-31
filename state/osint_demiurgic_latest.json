@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-31T03:38:50.774612+00:00",
+  "generated_at": "2026-12-31T06:40:38.816288+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 13,
+    "usgs_raw_count": 11,
     "usgs_features": [
       {
         "title": "M6 144 km S of Boyolangu, Indonesia",
@@ -326,30 +326,6 @@
             -66.7402,
             -23.9806,
             186.875
-          ]
-        }
-      },
-      {
-        "title": "M5.1 88 km S of Lata, Solomon Islands",
-        "mag": 5.1,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            165.6935,
-            -11.523,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M5 West Chile Rise",
-        "mag": 5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -86.1878,
-            -40.9735,
-            10
           ]
         }
       }

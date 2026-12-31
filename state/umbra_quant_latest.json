@@ -1,50 +1,50 @@
 {
   "schema": "umbra.quant.v1.0",
-  "generated_at": "2026-12-31T03:38:51.124479+00:00",
-  "samples": 24,
-  "window_days": 6.0,
+  "generated_at": "2026-12-31T06:40:39.031169+00:00",
+  "samples": 25,
+  "window_days": 6.25,
   "maturity": "COLD_START",
   "fx_alert": "FX_STABLE",
   "crypto_regime": "EXTREME_FEAR",
   "macro_posture_30_90d": "EASING_WINDOW",
   "current": {
-    "ts": "2026-12-31T03:38:51.124479+00:00",
+    "ts": "2026-12-31T06:40:39.031169+00:00",
     "usd_idr": 18501.0,
     "usd_idr_7d_pct": 0.39,
-    "btc_usd": 50923,
-    "btc_24h_pct": 5.91,
+    "btc_usd": 51157,
+    "btc_24h_pct": 5.4,
     "fng": 19,
     "macro_posture": "EASING_WINDOW",
     "chokepoint_alerts": 5
   },
   "rolling_stats": {
-    "usd_idr_ewma": 18499.22,
-    "usd_idr_std": 21.51,
-    "btc_usd_ewma": 50567.94,
-    "btc_usd_std": 1010.41
+    "usd_idr_ewma": 18499.75,
+    "usd_idr_std": 21.73,
+    "btc_usd_ewma": 50744.66,
+    "btc_usd_std": 1071.21
   },
   "crypto": {
     "status": "OK",
     "coins": {
       "BTC": {
-        "usd": 50923,
-        "idr": 941098490,
-        "chg_24h_pct": 5.91
+        "usd": 51157,
+        "idr": 945802124,
+        "chg_24h_pct": 5.4
       },
       "ETH": {
-        "usd": 1642.67,
-        "idr": 30358053,
-        "chg_24h_pct": 6.46
+        "usd": 1648.43,
+        "idr": 30476767,
+        "chg_24h_pct": 5.01
       },
       "SOL": {
-        "usd": 61.23,
-        "idr": 1131631,
-        "chg_24h_pct": 3.36
+        "usd": 61.35,
+        "idr": 1134171,
+        "chg_24h_pct": 2.29
       },
       "USDT": {
-        "usd": 0.999173,
-        "idr": 18465.67,
-        "chg_24h_pct": -0.01
+        "usd": 0.999149,
+        "idr": 18472.61,
+        "chg_24h_pct": -0.02
       }
     },
     "fear_and_greed": {
@@ -58,7 +58,7 @@
     {
       "domain": "CRYPTO",
       "severity": "WATCH",
-      "detail": "Regime=EXTREME_FEAR (BTC 24h=5.91%, F&G=19)."
+      "detail": "Regime=EXTREME_FEAR (BTC 24h=5.4%, F&G=19)."
     },
     {
       "domain": "LOGISTICS",
