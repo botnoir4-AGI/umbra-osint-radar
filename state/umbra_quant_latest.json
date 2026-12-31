@@ -1,49 +1,49 @@
 {
   "schema": "umbra.quant.v1.0",
-  "generated_at": "2026-12-31T01:40:46.121677+00:00",
-  "samples": 21,
-  "window_days": 5.25,
+  "generated_at": "2026-12-31T02:39:04.787304+00:00",
+  "samples": 22,
+  "window_days": 5.5,
   "maturity": "COLD_START",
   "fx_alert": "FX_STABLE",
   "crypto_regime": "EXTREME_FEAR",
   "macro_posture_30_90d": "EASING_WINDOW",
   "current": {
-    "ts": "2026-12-31T01:40:46.121677+00:00",
+    "ts": "2026-12-31T02:39:04.787304+00:00",
     "usd_idr": 18501.0,
     "usd_idr_7d_pct": 0.39,
-    "btc_usd": 51009,
-    "btc_24h_pct": 5.85,
+    "btc_usd": 50828,
+    "btc_24h_pct": 5.93,
     "fng": 19,
     "macro_posture": "EASING_WINDOW",
-    "chokepoint_alerts": 3
+    "chokepoint_alerts": 5
   },
   "rolling_stats": {
-    "usd_idr_ewma": 18495.8,
-    "usd_idr_std": 20.25,
-    "btc_usd_ewma": 49985.51,
-    "btc_usd_std": 801.96
+    "usd_idr_ewma": 18497.36,
+    "usd_idr_std": 20.8,
+    "btc_usd_ewma": 50238.25,
+    "btc_usd_std": 889.05
   },
   "crypto": {
     "status": "OK",
     "coins": {
       "BTC": {
-        "usd": 51009,
-        "idr": 942196242,
-        "chg_24h_pct": 5.85
+        "usd": 50828,
+        "idr": 939157538,
+        "chg_24h_pct": 5.93
       },
       "ETH": {
-        "usd": 1638.32,
-        "idr": 30261323,
-        "chg_24h_pct": 6.28
+        "usd": 1642.64,
+        "idr": 30351453,
+        "chg_24h_pct": 6.72
       },
       "SOL": {
-        "usd": 61.26,
-        "idr": 1131609,
-        "chg_24h_pct": 2.9
+        "usd": 61.15,
+        "idr": 1129890,
+        "chg_24h_pct": 3.24
       },
       "USDT": {
-        "usd": 0.99922,
-        "idr": 18456.59,
+        "usd": 0.999159,
+        "idr": 18461.68,
         "chg_24h_pct": -0.01
       }
     },
@@ -58,12 +58,12 @@
     {
       "domain": "CRYPTO",
       "severity": "WATCH",
-      "detail": "Regime=EXTREME_FEAR (BTC 24h=5.85%, F&G=19)."
+      "detail": "Regime=EXTREME_FEAR (BTC 24h=5.93%, F&G=19)."
     },
     {
       "domain": "LOGISTICS",
       "severity": "WATCH",
-      "detail": "3 peringatan aktif di chokepoint maritim."
+      "detail": "5 peringatan aktif di chokepoint maritim."
     }
   ],
   "scenarios_30_90d": {

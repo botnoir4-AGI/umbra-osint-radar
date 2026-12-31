@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2026-12-31T01:40:45.703684+00:00",
+  "generated_at": "2026-12-31T02:39:04.261982+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,44 @@
         }
       }
     ],
-    "usgs_raw_count": 11,
+    "usgs_raw_count": 13,
     "usgs_features": [
+      {
+        "title": "M6.1 145 km S of Boyolangu, Indonesia",
+        "mag": 6.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            111.8742,
+            -9.4371,
+            72.102
+          ]
+        }
+      },
+      {
+        "title": "M4.5 Southwest Indian Ridge",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            58.3831,
+            -31.2906,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.6 273 km E of Levuka, Fiji",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -178.1052,
+            -17.9585,
+            626.047
+          ]
+        }
+      },
       {
         "title": "M4.6 central Mid-Atlantic Ridge",
         "mag": 4.6,
@@ -316,22 +352,17 @@
             10
           ]
         }
-      },
-      {
-        "title": "M5.1 13 km SSE of Aomori, Japan",
-        "mag": 5.1,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            140.8193,
-            40.7188,
-            10.321
-          ]
-        }
       }
     ],
     "bmkg_raw_count": 8,
     "bmkg_events": [
+      {
+        "title": "BMKG M6.8 178 km Tenggara TRENGGALEK-JATIM",
+        "Tanggal": "31 Des 2026",
+        "Jam": "09:16:57 WIB",
+        "Coordinates": "-9.69,111.77",
+        "Wilayah": "178 km Tenggara TRENGGALEK-JATIM"
+      },
       {
         "title": "BMKG M5.2 17 km TimurLaut BURU-MALUKU",
         "Tanggal": "27 Des 2026",
@@ -380,13 +411,6 @@
         "Jam": "16:30:16 WIB",
         "Coordinates": "-6.18,104.31",
         "Wilayah": "87 km BaratDaya TANGGAMUS-LAMPUNG"
-      },
-      {
-        "title": "BMKG M5.9 201 km BaratDaya SERAMBAGIANTIMUR-MALUKU",
-        "Tanggal": "19 Des 2026",
-        "Jam": "13:03:03 WIB",
-        "Coordinates": "-4.92,130.44",
-        "Wilayah": "201 km BaratDaya SERAMBAGIANTIMUR-MALUKU"
       }
     ],
     "errors": [
@@ -395,7 +419,7 @@
   },
   "maritime_chokepoints": {
     "tracked_hubs": 5,
-    "alert_count": 3,
+    "alert_count": 5,
     "alerts": [
       {
         "chokepoint": "Selat_Sunda",
@@ -407,6 +431,18 @@
         "chokepoint": "Tanjung_Priok_Port",
         "event": "BMKG M5.1 87 km BaratDaya TANGGAMUS-LAMPUNG",
         "distance_km": 284.3,
+        "tier": "WATCH"
+      },
+      {
+        "chokepoint": "Lombok_Strait",
+        "event": "M6.1 145 km S of Boyolangu, Indonesia",
+        "distance_km": 428.0,
+        "tier": "WATCH"
+      },
+      {
+        "chokepoint": "Lombok_Strait",
+        "event": "BMKG M6.8 178 km Tenggara TRENGGALEK-JATIM",
+        "distance_km": 445.2,
         "tier": "WATCH"
       },
       {

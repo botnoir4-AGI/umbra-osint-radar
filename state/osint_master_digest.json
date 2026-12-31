@@ -1,24 +1,26 @@
 {
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
-  "node": "ip-10-0-130-80",
-  "generated_at": "2026-12-31T01:36:58.617093+00:00",
+  "node": "runnervmee2he",
+  "generated_at": "2026-12-31T02:37:05.972712+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
     "changed": 5
   },
   "fusion": {
-    "master_score": 83,
+    "master_score": 100,
     "severity": "CRITICAL",
     "components": {
       "precursor_score": 73,
-      "geoint_score": 30,
+      "geoint_score": 55,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 0
+      "adiguna_relevance_boost": 8
     },
-    "matched_profile_terms": [],
+    "matched_profile_terms": [
+      "post-quantum"
+    ],
     "cyber_layers": [
       "C_cisa_kev",
       "D_arxiv_precedence"
@@ -35,17 +37,24 @@
         "Baseline historical frequency over >=30 days from sovereign vault"
       ],
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
-      "focus_terms": [],
+      "focus_terms": [
+        "post-quantum"
+      ],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "74964e94b0ea1ca1bf0df4e92a4fae95cf5860ebd9fea41b67c57a0d38084a2c"
+    "orchestrator_sha256": "6a25bae048f31f63bf759f8a72f96e01ec081dccca849b60b2811c466885155d"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "cd6d43e554a6d0164938796d2e995031a797d5409959bd42649d7f2229ee728c"
+    "chain_tip": "34c6a9cb1adfd6f6c36818340e9dcd04c0cdad16bb69038ae2fd13463f148e3d"
   },
   "errors": [
+    {
+      "stage": "A_ct_logs",
+      "target": "headscale.net",
+      "error": "The read operation timed out"
+    },
     {
       "stage": "A_ct_logs",
       "target": "tailscale.com",
@@ -54,7 +63,7 @@
     {
       "stage": "B_wayback_drift",
       "target": "headscale.net/stable/",
-      "error": "<urlopen error timed out>"
+      "error": "The read operation timed out"
     }
   ]
 }
