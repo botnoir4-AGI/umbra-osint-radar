@@ -1,6 +1,6 @@
 {
   "schema": "umbra.osint.health_alert.v1.1",
-  "generated_at": "2027-01-01T20:38:09.171904+00:00",
+  "generated_at": "2027-01-01T21:39:15.161911+00:00",
   "total_endpoints": 28,
   "usable_endpoints": 19,
   "coverage_pct": 67.9,
@@ -93,107 +93,107 @@
     {
       "layer": "M_nasa_firms",
       "group": "expansion",
-      "health": "ERROR",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "latency_ms": 30849.2
+      "health": "OK",
+      "reason": "",
+      "latency_ms": 291.6
     },
     {
       "layer": "N_copernicus_stac",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 421.4
+      "latency_ms": 540.4
     },
     {
       "layer": "O_air_quality",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 491.8
+      "latency_ms": 527.3
     },
     {
       "layer": "P_nvd_cve",
       "group": "expansion",
       "health": "OK",
       "reason": "tanpa NVD_API_KEY (rate-limited)",
-      "latency_ms": 504.6
+      "latency_ms": 128.5
     },
     {
       "layer": "Q_jdih_regulation",
       "group": "expansion",
       "health": "DEGRADED",
       "reason": "",
-      "latency_ms": 4299.3
+      "latency_ms": 4585.8
     },
     {
       "layer": "R_bgp_ripestat",
       "group": "expansion",
-      "health": "OK",
-      "reason": "",
-      "latency_ms": 34855.5
+      "health": "ERROR",
+      "reason": "The read operation timed out",
+      "latency_ms": 102860.3
     },
     {
       "layer": "S_lpse_tender",
       "group": "expansion",
       "health": "ERROR",
       "reason": "",
-      "latency_ms": 1357.9
+      "latency_ms": 1128.6
     },
     {
       "layer": "T_fx_macro",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 345.0
+      "latency_ms": 380.3
     },
     {
       "layer": "U_id_news_rss",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 559.8
+      "latency_ms": 522.6
     },
     {
       "layer": "V_shodan_internetdb",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 122.9
+      "latency_ms": 104.0
     },
     {
       "layer": "W_greynoise_community",
       "group": "instrument",
       "health": "OK",
       "reason": "IP not observed as noise (HTTP 404 normal)",
-      "latency_ms": 218.6
+      "latency_ms": 161.2
     },
     {
       "layer": "X_ripe_atlas",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 367.1
+      "latency_ms": 508.4
     },
     {
       "layer": "Y_celestrak_tle",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 294.5
+      "latency_ms": 319.4
     },
     {
       "layer": "Z_noaa_swpc",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 165.6
+      "latency_ms": 205.4
     },
     {
       "layer": "AA_nasa_eonet",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 213.6
+      "latency_ms": 223.9
     }
   ]
 }

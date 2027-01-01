@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2027-01-01T20:38:09.098768+00:00",
+  "generated_at": "2027-01-01T21:39:15.087238+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -54,7 +54,7 @@
           "wireless.mohawkcollege.ca",
           "one.one.one.one"
         ],
-        "latency_ms": 122.9
+        "latency_ms": 104.0
       },
       {
         "layer": "W_greynoise_community",
@@ -66,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 218.6
+        "latency_ms": 161.2
       },
       {
         "layer": "X_ripe_atlas",
@@ -102,7 +102,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 367.1
+        "latency_ms": 508.4
       },
       {
         "layer": "Y_celestrak_tle",
@@ -142,18 +142,18 @@
             "inclination": 41.4677
           }
         ],
-        "latency_ms": 294.5
+        "latency_ms": 319.4
       },
       {
         "layer": "Z_noaa_swpc",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": "2027-01-01T15:00:00",
-        "kp_index": 3.33,
+        "time_tag": "2027-01-01T18:00:00",
+        "kp_index": 4.0,
         "storm_level": "QUIET",
         "station_count": 6,
-        "latency_ms": 165.6
+        "latency_ms": 205.4
       },
       {
         "layer": "AA_nasa_eonet",
@@ -199,7 +199,7 @@
             "date": "2026-12-15T10:30:00Z"
           }
         ],
-        "latency_ms": 213.6
+        "latency_ms": 223.9
       }
     ]
   }

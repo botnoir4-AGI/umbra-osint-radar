@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T20:38:17.918906+00:00",
+  "generated_at": "2027-01-01T21:39:17.778742+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,20 @@
         }
       }
     ],
-    "usgs_raw_count": 8,
+    "usgs_raw_count": 9,
     "usgs_features": [
+      {
+        "title": "M5.2 117 km SSE of Pangai, Tonga",
+        "mag": 5.2,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -173.8909,
+            -20.7776,
+            10
+          ]
+        }
+      },
       {
         "title": "M4.5 9 km N of Coihueco, Chile",
         "mag": 4.5,

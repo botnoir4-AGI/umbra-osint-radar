@@ -1,6 +1,6 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2027-01-01T20:38:18.327337+00:00",
+  "generated_at": "2027-01-01T21:39:18.275937+00:00",
   "coverage_pct": 67.9,
   "master_score": 100,
   "finding_count": 3,
@@ -42,7 +42,7 @@
     {
       "type": "transient_degradation",
       "severity": "LOW",
-      "detail": "Gangguan sesaat (1-2 siklus): M_nasa_firms."
+      "detail": "Gangguan sesaat (1-2 siklus): R_bgp_ripestat."
     }
   ],
   "private_fusion_boundary": "local_nuc_only"
