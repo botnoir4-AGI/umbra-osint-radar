@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T04:39:07.452252+00:00",
+  "generated_at": "2027-01-01T05:39:35.996632+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 5,
+    "usgs_raw_count": 4,
     "usgs_features": [
       {
         "title": "M4.8 92 km SSE of Lakatoro, Vanuatu",
@@ -241,18 +241,6 @@
           "coordinates": [
             -90.2528,
             16.0463,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M4.6 15 km SSW of Methóni, Greece",
-        "mag": 4.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            21.6329,
-            36.693,
             10
           ]
         }

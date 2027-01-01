@@ -1,7 +1,7 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2027-01-01T04:39:07.860821+00:00",
-  "coverage_pct": 60.7,
+  "generated_at": "2027-01-01T05:39:36.514385+00:00",
+  "coverage_pct": 64.3,
   "master_score": 100,
   "finding_count": 3,
   "semantic_check": {
@@ -14,10 +14,9 @@
     ]
   },
   "delta_summary": {
-    "chronic_count": 9,
+    "chronic_count": 8,
     "transient_count": 0,
     "chronic_layers": [
-      "B_wayback_cdx",
       "E_osv_dev",
       "F_openalex",
       "J_open_meteo",
@@ -41,7 +40,7 @@
     {
       "type": "chronic_endpoint_outage",
       "severity": "HIGH",
-      "detail": "Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender."
+      "detail": "Gangguan kronis (>=3 siklus berturut-turut): E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender."
     },
     {
       "type": "high_risk_with_blind_sensors",

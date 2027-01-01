@@ -1,33 +1,33 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2027-01-01T04:39:07.860837+00:00",
-  "samples": 43,
+  "generated_at": "2027-01-01T05:39:36.514403+00:00",
+  "samples": 44,
   "sample_maturity": "CALIBRATED",
-  "effective_window_days": 10.75,
+  "effective_window_days": 11.0,
   "calibration_warning": null,
   "current": {
-    "ts": "2027-01-01T04:39:07.860837+00:00",
+    "ts": "2027-01-01T05:39:36.514403+00:00",
     "master_score": 100,
-    "coverage_pct": 60.7,
+    "coverage_pct": 64.3,
     "error_count": 2,
     "total_layers": 28,
     "kp_index": 2.67,
     "eonet_open": 8
   },
   "stats": {
-    "avg_master_score": 92.9,
-    "ewma_master_score": 97.82,
+    "avg_master_score": 93.0,
+    "ewma_master_score": 98.58,
     "rolling_std": 2.5,
-    "delta_last_cycle": 5.0,
-    "ols_slope_per_cycle": -0.105
+    "delta_last_cycle": 0.0,
+    "ols_slope_per_cycle": 0.105
   },
   "model": "logistic_calibrated_ewma_v2",
   "escalation_prob_24h": 0.7,
   "confidence_interval_95": {
-    "p_low": 0.542,
-    "p_mid": 0.699,
-    "p_high": 0.856,
-    "half_width": 0.157
+    "p_low": 0.548,
+    "p_mid": 0.703,
+    "p_high": 0.858,
+    "half_width": 0.155
   },
   "qls_branches": {
     "optimistic": {
@@ -44,12 +44,12 @@
     }
   },
   "seasonality": {
-    "hour_utc": 4.65,
-    "hour_wib": 11.65,
+    "hour_utc": 5.65,
+    "hour_wib": 12.65,
     "day_of_week": 4,
     "is_weekend": false,
-    "diurnal_sin": 0.092,
-    "diurnal_cos": -0.996,
+    "diurnal_sin": -0.169,
+    "diurnal_cos": -0.986,
     "weekly_sin": -0.434,
     "weekly_cos": -0.901
   },
@@ -57,76 +57,76 @@
     "kp_to_errors": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 34,
-          "pearson_r": -0.11,
+          "pairs": 35,
+          "pearson_r": -0.108,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 33,
-          "pearson_r": -0.013,
+          "pairs": 34,
+          "pearson_r": -0.012,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 31,
+          "pairs": 32,
           "pearson_r": 0.037,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 6,
-      "strongest_r": -0.11
+      "strongest_r": -0.108
     },
     "kp_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 34,
-          "pearson_r": -0.242,
+          "pairs": 35,
+          "pearson_r": -0.257,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 33,
-          "pearson_r": -0.236,
+          "pairs": 34,
+          "pearson_r": -0.252,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 31,
-          "pearson_r": -0.132,
+          "pairs": 32,
+          "pearson_r": -0.163,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 6,
-      "strongest_r": -0.242
+      "strongest_r": -0.257
     },
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 42,
-          "pearson_r": -0.066,
+          "pairs": 43,
+          "pearson_r": -0.06,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 41,
-          "pearson_r": -0.144,
+          "pairs": 42,
+          "pearson_r": -0.137,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 39,
-          "pearson_r": -0.043,
+          "pairs": 40,
+          "pearson_r": -0.038,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 12,
-      "strongest_r": -0.144
+      "strongest_r": -0.137
     }
   },
   "backtest": {
     "status": "BACKTEST_ACTIVE",
-    "evaluated_pairs": 39,
+    "evaluated_pairs": 40,
     "min_required_pairs": 8,
-    "brier_score": 0.2801,
-    "mean_predicted": 0.698,
-    "observed_rate": 0.59,
-    "calibration_bias": 0.1087,
-    "bias_correction_applied": -0.196
+    "brier_score": 0.2751,
+    "mean_predicted": 0.699,
+    "observed_rate": 0.6,
+    "calibration_bias": 0.0989,
+    "bias_correction_applied": -0.178
   },
-  "regime": "WATCH"
+  "regime": "ELEVATED"
 }
