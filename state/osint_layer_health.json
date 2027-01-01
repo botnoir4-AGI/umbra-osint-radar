@@ -1,15 +1,15 @@
 {
   "schema": "umbra.osint.health_alert.v1.1",
-  "generated_at": "2027-01-01T01:39:28.292086+00:00",
+  "generated_at": "2027-01-01T03:37:52.356296+00:00",
   "total_endpoints": 28,
   "usable_endpoints": 16,
   "coverage_pct": 57.1,
   "counts": {
     "OK": 16,
-    "DEGRADED": 7,
+    "DEGRADED": 8,
     "NO_KEY": 2,
     "FALLBACK": 0,
-    "ERROR": 3
+    "ERROR": 2
   },
   "layers": [
     {
@@ -21,8 +21,8 @@
     {
       "layer": "A_crt_sh",
       "group": "cyber",
-      "health": "OK",
-      "reason": ""
+      "health": "DEGRADED",
+      "reason": "tidak aktif di output"
     },
     {
       "layer": "B_wayback_cdx",
@@ -102,98 +102,98 @@
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 371.3
+      "latency_ms": 2742.8
     },
     {
       "layer": "O_air_quality",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 568.8
+      "latency_ms": 561.6
     },
     {
       "layer": "P_nvd_cve",
       "group": "expansion",
       "health": "OK",
       "reason": "tanpa NVD_API_KEY (rate-limited)",
-      "latency_ms": 304.8
+      "latency_ms": 225.3
     },
     {
       "layer": "Q_jdih_regulation",
       "group": "expansion",
       "health": "DEGRADED",
       "reason": "",
-      "latency_ms": 4557.4
+      "latency_ms": 4201.6
     },
     {
       "layer": "R_bgp_ripestat",
       "group": "expansion",
       "health": "ERROR",
-      "reason": "HTTP Error 502: Bad Gateway",
-      "latency_ms": 95853.2
+      "reason": "The read operation timed out",
+      "latency_ms": 102838.4
     },
     {
       "layer": "S_lpse_tender",
       "group": "expansion",
       "health": "ERROR",
       "reason": "",
-      "latency_ms": 1107.4
+      "latency_ms": 3328.9
     },
     {
       "layer": "T_fx_macro",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 402.3
+      "latency_ms": 141.4
     },
     {
       "layer": "U_id_news_rss",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 434.4
+      "latency_ms": 440.2
     },
     {
       "layer": "V_shodan_internetdb",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 169.3
+      "latency_ms": 79.9
     },
     {
       "layer": "W_greynoise_community",
       "group": "instrument",
       "health": "OK",
       "reason": "IP not observed as noise (HTTP 404 normal)",
-      "latency_ms": 261.9
+      "latency_ms": 180.1
     },
     {
       "layer": "X_ripe_atlas",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 527.8
+      "latency_ms": 557.7
     },
     {
       "layer": "Y_celestrak_tle",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 249.1
+      "latency_ms": 206.1
     },
     {
       "layer": "Z_noaa_swpc",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 113.7
+      "latency_ms": 3219.3
     },
     {
       "layer": "AA_nasa_eonet",
       "group": "instrument",
-      "health": "ERROR",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "latency_ms": 36852.1
+      "health": "OK",
+      "reason": "",
+      "latency_ms": 387.3
     }
   ]
 }

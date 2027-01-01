@@ -1,30 +1,31 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2027-01-01T01:39:28.218022+00:00",
+  "generated_at": "2027-01-01T03:37:52.285034+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
   "fusion": {
-    "instrument_score": 60,
+    "instrument_score": 80,
     "active_layers": [
       "V_shodan_internetdb",
       "W_greynoise_community",
       "X_ripe_atlas",
       "Y_celestrak_tle",
-      "Z_noaa_swpc"
+      "Z_noaa_swpc",
+      "AA_nasa_eonet"
     ],
-    "layer_count": 5,
+    "layer_count": 6,
     "health_summary": {
       "total_layers": 6,
       "counts": {
-        "OK": 5,
+        "OK": 6,
         "DEGRADED": 0,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 0
       },
-      "coverage_pct": 83.3
+      "coverage_pct": 100.0
     },
     "layers": [
       {
@@ -54,7 +55,7 @@
           "one.one.one.one",
           "scadboxoffice.com"
         ],
-        "latency_ms": 169.3
+        "latency_ms": 79.9
       },
       {
         "layer": "W_greynoise_community",
@@ -66,7 +67,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 261.9
+        "latency_ms": 180.1
       },
       {
         "layer": "X_ripe_atlas",
@@ -102,7 +103,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 527.8
+        "latency_ms": 557.7
       },
       {
         "layer": "Y_celestrak_tle",
@@ -142,25 +143,64 @@
             "inclination": 41.4685
           }
         ],
-        "latency_ms": 249.1
+        "latency_ms": 206.1
       },
       {
         "layer": "Z_noaa_swpc",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": "2026-12-31T21:00:00",
-        "kp_index": 2.33,
+        "time_tag": "2027-01-01T00:00:00",
+        "kp_index": 2.67,
         "storm_level": "QUIET",
         "station_count": 6,
-        "latency_ms": 113.7
+        "latency_ms": 3219.3
       },
       {
         "layer": "AA_nasa_eonet",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "<urlopen error [Errno 101] Network is unreachable>",
-        "latency_ms": 36852.1
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "open_event_count": 8,
+        "sample_events": [
+          {
+            "id": "EONET_27375",
+            "title": "Prescribed Fire Rx Newton 0510, Newton, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-19T11:11:00Z"
+          },
+          {
+            "id": "EONET_27297",
+            "title": "Prescribed Fire TPR Texas Point RX, Jefferson, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T16:30:00Z"
+          },
+          {
+            "id": "EONET_27298",
+            "title": "Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T13:49:00Z"
+          },
+          {
+            "id": "EONET_27299",
+            "title": "Prescribed Fire BRR Brood Pond RX, Matagorda, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T13:49:00Z"
+          },
+          {
+            "id": "EONET_27300",
+            "title": "Prescribed Fire BRR Middle Bayou RX, Brazoria, Texas",
+            "category": "Wildfires",
+            "date": "2026-12-15T13:48:00Z"
+          },
+          {
+            "id": "EONET_27421",
+            "title": "Prescribed Fire RX - Spruce 2, Saguache, Colorado",
+            "category": "Wildfires",
+            "date": "2026-12-15T10:30:00Z"
+          }
+        ],
+        "latency_ms": 387.3
       }
     ]
   }

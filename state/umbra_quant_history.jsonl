@@ -34,3 +34,4 @@
 {"ts": "2026-12-31T22:32:32.210763+00:00", "usd_idr": 18522.0, "usd_idr_7d_pct": 0.5, "btc_usd": 49526, "btc_24h_pct": -0.04, "fng": 19, "macro_posture": "EASING_WINDOW", "chokepoint_alerts": 3}
 {"ts": "2027-01-01T00:39:16.935018+00:00", "usd_idr": 18522.0, "usd_idr_7d_pct": 0.5, "btc_usd": 49369, "btc_24h_pct": -2.59, "fng": 19, "macro_posture": "EASING_WINDOW", "chokepoint_alerts": 3}
 {"ts": "2027-01-01T01:39:46.405238+00:00", "usd_idr": 18522.0, "usd_idr_7d_pct": 0.5, "btc_usd": 49153, "btc_24h_pct": -3.6, "fng": 19, "macro_posture": "EASING_WINDOW", "chokepoint_alerts": 3}
+{"ts": "2027-01-01T03:37:57.487876+00:00", "usd_idr": 18522.0, "usd_idr_7d_pct": 0.5, "btc_usd": 49246, "btc_24h_pct": -3.29, "fng": 19, "macro_posture": "EASING_WINDOW", "chokepoint_alerts": 2}
