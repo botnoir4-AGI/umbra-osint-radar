@@ -1,8 +1,8 @@
 {
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
-  "node": "runnervmtxfie",
-  "generated_at": "2026-12-31T22:30:27.611840+00:00",
+  "node": "ip-10-0-135-226",
+  "generated_at": "2027-01-01T00:37:22.713175+00:00",
   "status": "PARTIAL",
   "collector_summary": {
     "collected": 5,
@@ -47,7 +47,7 @@
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "b7f223453b61ff2f4d1c6205a35893e54d818178339ec84153c4481a7df553de"
+    "chain_tip": "0852db4492da4f26481028cdcd168389497a69d6251b155681df893a12eb986a"
   },
   "errors": [
     {
@@ -58,7 +58,7 @@
     {
       "stage": "B_wayback_drift",
       "target": "headscale.net/stable/",
-      "error": "HTTP Error 503: Service Unavailable"
+      "error": "<urlopen error timed out>"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2026-12-31T22:32:21.399939+00:00",
+  "generated_at": "2027-01-01T00:39:11.113592+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 502.3
+        "latency_ms": 120.2
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 44.7,
-        "pm10": 45.2,
-        "us_aqi": 112,
-        "time": "2026-12-31T22:00",
-        "latency_ms": 558.7
+        "pm2_5": 59.8,
+        "pm10": 60.1,
+        "us_aqi": 110,
+        "time": "2027-01-01T00:00",
+        "latency_ms": 727.7
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 156.7
+        "latency_ms": 186.8
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +112,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125346,
-            "content_sha256_16": "5ca1051852cb2a2d",
+            "bytes_read": 125726,
+            "content_sha256_16": "32e5f86052e5e448",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 9720.2
+        "latency_ms": 2356.9
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 100558.0
+        "latency_ms": 103044.2
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1293.0
+        "latency_ms": 1148.4
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +194,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 349.9
+        "latency_ms": 275.8
       },
       {
         "layer": "U_id_news_rss",
@@ -228,19 +228,19 @@
             "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           },
           {
-            "title": "Mengapa Indonesia Butuh Pusat Data Sendiri? Apakah Data Center Jamin Kedaulatan Digital? - TIMES Indonesia",
-            "source": "TIMES Indonesia",
-            "pub_date": "Fri, 25 Dec 2026 13:26:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VKNE04ZkR6dVUxMExhOTFadlZSOXRBY08yZkdVRzFqS09QQXRVNFNacWJYb1dnd0NZaS1tZ2VZSmFUMWhxaDR2M0ViM3ZyamJCcWNxc0dPWVNtNHVBaHNKRDJsWnNtR21UbjVIZjVVZGNad0JvaWtjQzQyRGVhNkZzVmZENU5Wc3g3R0FCX1JNMm14WXZVVExmeVl0TW1fOFBpYjU0QUgzQVVadDZielRtRjd4UEYzR3EwU3E1aURZcUhOcnZVdjdR?oc=5"
-          },
-          {
             "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
             "source": "Kementerian Komunikasi dan Digital",
             "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
+          },
+          {
+            "title": "Mengapa Indonesia Butuh Pusat Data Sendiri? Apakah Data Center Jamin Kedaulatan Digital? - TIMES Indonesia",
+            "source": "TIMES Indonesia",
+            "pub_date": "Fri, 25 Dec 2026 13:26:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNa3VKNE04ZkR6dVUxMExhOTFadlZSOXRBY08yZkdVRzFqS09QQXRVNFNacWJYb1dnd0NZaS1tZ2VZSmFUMWhxaDR2M0ViM3ZyamJCcWNxc0dPWVNtNHVBaHNKRDJsWnNtR21UbjVIZjVVZGNad0JvaWtjQzQyRGVhNkZzVmZENU5Wc3g3R0FCX1JNMm14WXZVVExmeVl0TW1fOFBpYjU0QUgzQVVadDZielRtRjd4UEYzR3EwU3E1aURZcUhOcnZVdjdR?oc=5"
           }
         ],
-        "latency_ms": 574.4
+        "latency_ms": 455.2
       }
     ]
   }
