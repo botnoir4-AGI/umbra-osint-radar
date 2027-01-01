@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T11:39:02.514783+00:00",
+  "generated_at": "2027-01-01T13:29:46.740851+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 6,
+    "usgs_raw_count": 5,
     "usgs_features": [
       {
         "title": "M4.6 257 km WNW of Houma, Tonga",
@@ -254,18 +254,6 @@
             167.8677,
             -16.8127,
             72.812
-          ]
-        }
-      },
-      {
-        "title": "M4.7 73 km SW of Lixoúri, Greece",
-        "mag": 4.7,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            19.781,
-            37.7929,
-            10
           ]
         }
       }

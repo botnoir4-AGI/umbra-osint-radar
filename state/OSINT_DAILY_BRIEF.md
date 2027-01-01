@@ -1,16 +1,16 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T11:36Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T13:27Z
 
-- **Coverage:** **19/28 (67.9%)**
+- **Coverage:** **18/28 (64.3%)**
 - **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.67)**
-- **Health Breakdown:** `OK=19 | DEGRADED=7 | NO_KEY=0 | FALLBACK=0 | ERROR=2`
+- **Health Breakdown:** `OK=18 | DEGRADED=8 | NO_KEY=0 | FALLBACK=0 | ERROR=2`
 
 ## umbra-blindspot (3 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
 - **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): E_osv_dev, F_openalex, G_threatfox, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): R_bgp_ripestat.
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): B_wayback_cdx, Y_celestrak_tle.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `50` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.67`**
+- Samples: `51` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.67`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -24,7 +24,7 @@
 | :--- | :--- | :--- | :--- |
 | `GH_collector` | cyber | **OK** | - |
 | `A_crt_sh` | cyber | **OK** | - |
-| `B_wayback_cdx` | cyber | **OK** | - |
+| `B_wayback_cdx` | cyber | **DEGRADED** | HTTP/timeout di siklus ini |
 | `C_cisa_kev` | cyber | **OK** | - |
 | `D_arxiv_precedence` | cyber | **OK** | - |
 | `E_osv_dev` | cyber | **DEGRADED** | tidak aktif di output |
@@ -40,13 +40,13 @@
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **OK** | - |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
 | `V_shodan_internetdb` | instrument | **OK** | - |
 | `W_greynoise_community` | instrument | **OK** | IP not observed as noise (HTTP 404 normal) |
 | `X_ripe_atlas` | instrument | **OK** | - |
-| `Y_celestrak_tle` | instrument | **OK** | - |
+| `Y_celestrak_tle` | instrument | **ERROR** | <urlopen error timed out> |
 | `Z_noaa_swpc` | instrument | **OK** | - |
 | `AA_nasa_eonet` | instrument | **OK** | - |
