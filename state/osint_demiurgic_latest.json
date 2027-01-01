@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T05:39:35.996632+00:00",
+  "generated_at": "2027-01-01T07:38:40.426935+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 4,
+    "usgs_raw_count": 5,
     "usgs_features": [
+      {
+        "title": "M5 southeast of the Loyalty Islands",
+        "mag": 5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            172.7618,
+            -22.9587,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M5.1 Macquarie Island region",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            157.412,
+            -57.3748,
+            10
+          ]
+        }
+      },
       {
         "title": "M4.8 92 km SSE of Lakatoro, Vanuatu",
         "mag": 4.8,
@@ -230,18 +254,6 @@
             138.0829,
             -2.1748,
             25.572
-          ]
-        }
-      },
-      {
-        "title": "M4.7 23 km ESE of Flor de Cacao, Mexico",
-        "mag": 4.7,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -90.2528,
-            16.0463,
-            10
           ]
         }
       }

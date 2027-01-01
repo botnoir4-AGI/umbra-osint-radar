@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-01T05:39:26.281212+00:00",
+  "generated_at": "2027-01-01T07:38:36.063717+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 205.2
+        "latency_ms": 236.1
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 29.8,
-        "pm10": 30.3,
-        "us_aqi": 119,
-        "time": "2027-01-01T05:00",
-        "latency_ms": 666.2
+        "pm2_5": 43.4,
+        "pm10": 43.8,
+        "us_aqi": 120,
+        "time": "2027-01-01T07:00",
+        "latency_ms": 636.7
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 178.0
+        "latency_ms": 213.0
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +112,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125799,
-            "content_sha256_16": "9ddbaa6476c1a463",
+            "bytes_read": 125860,
+            "content_sha256_16": "4266e2dbba260d28",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 4949.0
+        "latency_ms": 4085.0
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 102736.8
+        "latency_ms": 102996.0
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1261.8
+        "latency_ms": 1244.6
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +194,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 236.1
+        "latency_ms": 200.2
       },
       {
         "layer": "U_id_news_rss",
@@ -203,6 +203,12 @@
         "confidence": "C2",
         "headline_count": 6,
         "headlines": [
+          {
+            "title": "Ancaman Siber 2027 Dikuasai Penipuan AI, Ransomware, dan Kebocoran Data - Inilah.com",
+            "source": "Inilah.com",
+            "pub_date": "Fri, 01 Jan 2027 01:22:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRFZndkhLRXFYVU5UTHdESTMwQW50T1pfQ19Ub1JfMEk5ajR2cUhtU2N6ZUFadW9jVHgwU0dMSkU5a2FReTBXYkpJOWNrUWdZbFNOV25oRF92YTNaLVpBaU9PQ1IxNDV2SEdjS0NzSzRCbWJ0ZFVmNmo0aG5QQnd6TURidm9kbnYtdVJwN211SnRhMnlCaHAw?oc=5"
+          },
           {
             "title": "Komdigi perkuat pengamanan Pusat Data Nasional dan Government Cloud jelang libur Nataru - Portal ERP",
             "source": "Portal ERP",
@@ -232,15 +238,9 @@
             "source": "Pemerintah Kabupaten Pesisir Selatan",
             "pub_date": "Fri, 23 Oct 2026 07:00:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQanloZ0ZFd3lGRXYxSVRRNWNJeGdXU280bURJVzFIeDdfNEgteWgydlRCYVhnZVFscVZ4QmVFQVNYYzF1Q3hmRzJUaHJaX1FfMmxEbFJnYl9VUEtFSnpjS1JKSlNRRm84ZTUtbzkzNkFEcWJuME1Hc25WZ0pKNG5hcy1idVNoSFBZSnBjanpEWDhiZzk5RmI3OVQ5TWYwVUhncGYzTlJDMzJncG13WEVNcHppWQ?oc=5"
-          },
-          {
-            "title": "Waspada Agen AI & Modus Menyamar Jadi Staf TI: 7 Tips Jaga Keamanan Siber Jelang 2027 - The Econopost",
-            "source": "The Econopost",
-            "pub_date": "Sat, 26 Dec 2026 13:29:36 GMT",
-            "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           }
         ],
-        "latency_ms": 493.3
+        "latency_ms": 434.9
       }
     ]
   }
