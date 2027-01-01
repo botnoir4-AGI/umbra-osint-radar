@@ -2,8 +2,8 @@
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
   "node": "runnervmtxfie",
-  "generated_at": "2027-01-01T13:27:38.264297+00:00",
-  "status": "PARTIAL",
+  "generated_at": "2027-01-01T13:36:44.086359+00:00",
+  "status": "SUCCESS",
   "collector_summary": {
     "collected": 5,
     "changed": 5
@@ -16,14 +16,16 @@
       "geoint_score": 40,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 13
+      "adiguna_relevance_boost": 20
     },
     "matched_profile_terms": [
+      "headscale",
       "post-quantum",
       "tailscale"
     ],
     "cyber_layers": [
       "A_ct_logs",
+      "B_wayback_drift",
       "C_cisa_kev",
       "D_arxiv_precedence"
     ],
@@ -40,23 +42,18 @@
       ],
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
       "focus_terms": [
+        "headscale",
         "post-quantum",
         "tailscale"
       ],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "e4ec877b7a62aba6614a6221c96891d3c9c10fff3110c3be3c9154bd56109eeb"
+    "orchestrator_sha256": "46ab003730640a7d79020959c2d06b68bb935e6d9115bcd59e11a389e0a49604"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "d68a2e748384978c5e05993e58638876d7c16b6193a2bcc85108864278d36965"
+    "chain_tip": "88ddaac999cccdfbf96559851f895918aec71c210f8b0034c35ffca8c36bb8f1"
   },
-  "errors": [
-    {
-      "stage": "B_wayback_drift",
-      "target": "headscale.net/stable/",
-      "error": "The read operation timed out"
-    }
-  ]
+  "errors": []
 }
