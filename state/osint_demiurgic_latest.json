@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T21:39:17.778742+00:00",
+  "generated_at": "2027-01-01T22:39:08.311820+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,20 @@
         }
       }
     ],
-    "usgs_raw_count": 9,
+    "usgs_raw_count": 10,
     "usgs_features": [
+      {
+        "title": "M4.5 8 km SSE of Piedecuesta, Colombia",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.0178,
+            6.9137,
+            142.272
+          ]
+        }
+      },
       {
         "title": "M5.2 117 km SSE of Pangai, Tonga",
         "mag": 5.2,

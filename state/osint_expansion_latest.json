@@ -1,43 +1,40 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-01T21:39:13.493486+00:00",
+  "generated_at": "2027-01-01T22:38:53.037555+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 80,
+    "expansion_score": 72,
     "active_layers": [
-      "M_nasa_firms",
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 6,
+    "layer_count": 5,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 6,
+        "OK": 5,
         "DEGRADED": 1,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 2
+        "ERROR": 3
       },
-      "coverage_pct": 66.7
+      "coverage_pct": 55.6
     },
     "layers": [
       {
         "layer": "M_nasa_firms",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "bbox": "107.119,-7.418,108.119,-6.418",
-        "hotspots": 0,
-        "latency_ms": 291.6
+        "status": "error",
+        "health": "ERROR",
+        "reason": "<urlopen error [Errno 101] Network is unreachable>",
+        "latency_ms": 30839.0
       },
       {
         "layer": "N_copernicus_stac",
@@ -62,18 +59,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 540.4
+        "latency_ms": 152.5
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 148.5,
-        "pm10": 149.9,
-        "us_aqi": 168,
-        "time": "2027-01-01T21:00",
-        "latency_ms": 527.3
+        "pm2_5": 112.5,
+        "pm10": 114.3,
+        "us_aqi": 174,
+        "time": "2027-01-01T22:00",
+        "latency_ms": 729.9
       },
       {
         "layer": "P_nvd_cve",
@@ -93,7 +90,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 128.5
+        "latency_ms": 2437.0
       },
       {
         "layer": "Q_jdih_regulation",
@@ -114,11 +111,12 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125837,
-            "content_sha256_16": "179a2207f8b02640",
+            "bytes_read": 125535,
+            "content_sha256_16": "0aa689fdc8b8a6eb",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
+              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -154,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 4585.8
+        "latency_ms": 2416.6
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 102860.3
+        "latency_ms": 103049.3
       },
       {
         "layer": "S_lpse_tender",
@@ -182,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1128.6
+        "latency_ms": 1077.9
       },
       {
         "layer": "T_fx_macro",
@@ -196,7 +194,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 380.3
+        "latency_ms": 72.5
       },
       {
         "layer": "U_id_news_rss",
@@ -242,7 +240,7 @@
             "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
           }
         ],
-        "latency_ms": 522.6
+        "latency_ms": 488.7
       }
     ]
   }

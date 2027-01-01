@@ -1,50 +1,50 @@
 {
   "schema": "umbra.quant.v1.0",
-  "generated_at": "2027-01-01T21:39:18.213884+00:00",
-  "samples": 50,
-  "window_days": 12.5,
+  "generated_at": "2027-01-01T22:39:08.853678+00:00",
+  "samples": 51,
+  "window_days": 12.75,
   "maturity": "WARMING_30D",
   "fx_alert": "FX_STABLE",
   "crypto_regime": "EXTREME_FEAR",
   "macro_posture_30_90d": "EASING_WINDOW",
   "current": {
-    "ts": "2027-01-01T21:39:18.213884+00:00",
+    "ts": "2027-01-01T22:39:08.853678+00:00",
     "usd_idr": 18522.0,
     "usd_idr_7d_pct": 0.5,
-    "btc_usd": 48043,
-    "btc_24h_pct": -2.68,
+    "btc_usd": 47792,
+    "btc_24h_pct": -3.52,
     "fng": 19,
     "macro_posture": "EASING_WINDOW",
     "chokepoint_alerts": 2
   },
   "rolling_stats": {
     "usd_idr_ewma": 18521.98,
-    "usd_idr_std": 9.99,
-    "btc_usd_ewma": 48866.33,
-    "btc_usd_std": 855.81
+    "usd_idr_std": 9.66,
+    "btc_usd_ewma": 48544.03,
+    "btc_usd_std": 913.68
   },
   "crypto": {
     "status": "OK",
     "coins": {
       "BTC": {
-        "usd": 48043,
-        "idr": 890274553,
-        "chg_24h_pct": -2.68
+        "usd": 47792,
+        "idr": 885419614,
+        "chg_24h_pct": -3.52
       },
       "ETH": {
-        "usd": 1574.64,
-        "idr": 29179290,
-        "chg_24h_pct": -1.27
+        "usd": 1570.94,
+        "idr": 29103932,
+        "chg_24h_pct": -2.13
       },
       "SOL": {
-        "usd": 59.47,
-        "idr": 1102074,
-        "chg_24h_pct": -0.82
+        "usd": 59.39,
+        "idr": 1100227,
+        "chg_24h_pct": -1.45
       },
       "USDT": {
-        "usd": 0.999244,
-        "idr": 18516.73,
-        "chg_24h_pct": 0.03
+        "usd": 0.999377,
+        "idr": 18514.96,
+        "chg_24h_pct": 0.04
       }
     },
     "fear_and_greed": {
@@ -58,7 +58,7 @@
     {
       "domain": "CRYPTO",
       "severity": "WATCH",
-      "detail": "Regime=EXTREME_FEAR (BTC 24h=-2.68%, F&G=19)."
+      "detail": "Regime=EXTREME_FEAR (BTC 24h=-3.52%, F&G=19)."
     },
     {
       "domain": "LOGISTICS",
