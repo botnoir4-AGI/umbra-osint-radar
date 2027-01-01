@@ -1,16 +1,16 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T10:17Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T10:36Z
 
-- **Coverage:** **19/28 (67.9%)**
+- **Coverage:** **18/28 (64.3%)**
 - **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.68)**
-- **Health Breakdown:** `OK=19 | DEGRADED=7 | NO_KEY=1 | FALLBACK=0 | ERROR=1`
+- **Health Breakdown:** `OK=18 | DEGRADED=8 | NO_KEY=0 | FALLBACK=0 | ERROR=2`
 
 ## umbra-blindspot (3 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
-- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender.
-- **[CRITICAL] high_risk_with_blind_sensors:** Master score 100/100 saat sensor G_threatfox tanpa API key.
+- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, G_threatfox, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender.
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): R_bgp_ripestat.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `47` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.68`**
+- Samples: `48` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.68`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -29,7 +29,7 @@
 | `D_arxiv_precedence` | cyber | **OK** | - |
 | `E_osv_dev` | cyber | **DEGRADED** | tidak aktif di output |
 | `F_openalex` | cyber | **DEGRADED** | tidak aktif di output |
-| `G_threatfox` | cyber | **NO_KEY** | ABUSECH_AUTH_KEY belum diisi |
+| `G_threatfox` | cyber | **DEGRADED** | tidak aktif di output |
 | `H_bmkg_seismic` | geoint | **OK** | - |
 | `I_usgs_seismic` | geoint | **OK** | - |
 | `J_open_meteo` | geoint | **DEGRADED** | tidak aktif di output |
@@ -40,7 +40,7 @@
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **OK** | - |
+| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
