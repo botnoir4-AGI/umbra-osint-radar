@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T22:39:08.311820+00:00",
+  "generated_at": "2027-01-01T23:39:14.072622+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 10,
+    "usgs_raw_count": 11,
     "usgs_features": [
+      {
+        "title": "M5.4 80 km WNW of Kirakira, Solomon Islands",
+        "mag": 5.4,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            161.2215,
+            -10.2383,
+            48.88
+          ]
+        }
+      },
+      {
+        "title": "M4.9 202 km NW of Oula Xiuma, China",
+        "mag": 4.9,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            99.4624,
+            35.4575,
+            10
+          ]
+        }
+      },
       {
         "title": "M4.5 8 km SSE of Piedecuesta, Colombia",
         "mag": 4.5,
@@ -302,18 +326,6 @@
             157.412,
             -57.3748,
             10
-          ]
-        }
-      },
-      {
-        "title": "M4.8 92 km SSE of Lakatoro, Vanuatu",
-        "mag": 4.8,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            167.8677,
-            -16.8127,
-            72.812
           ]
         }
       }

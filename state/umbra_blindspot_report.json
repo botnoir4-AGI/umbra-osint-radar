@@ -1,8 +1,8 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2027-01-01T22:39:08.907583+00:00",
-  "coverage_pct": 60.7,
-  "master_score": 100,
+  "generated_at": "2027-01-01T23:39:14.550422+00:00",
+  "coverage_pct": 64.3,
+  "master_score": 95,
   "finding_count": 3,
   "semantic_check": {
     "primary_vs_media_cosine": 0.0,
@@ -15,7 +15,7 @@
   },
   "delta_summary": {
     "chronic_count": 8,
-    "transient_count": 3,
+    "transient_count": 2,
     "chronic_layers": [
       "E_osv_dev",
       "F_openalex",
@@ -42,7 +42,7 @@
     {
       "type": "transient_degradation",
       "severity": "LOW",
-      "detail": "Gangguan sesaat (1-2 siklus): B_wayback_cdx, M_nasa_firms, R_bgp_ripestat."
+      "detail": "Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx."
     }
   ],
   "private_fusion_boundary": "local_nuc_only"

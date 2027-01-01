@@ -1,40 +1,44 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-01T22:38:53.037555+00:00",
+  "generated_at": "2027-01-01T23:39:07.426544+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 72,
+    "expansion_score": 88,
     "active_layers": [
+      "M_nasa_firms",
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
+      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 5,
+    "layer_count": 7,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 5,
+        "OK": 7,
         "DEGRADED": 1,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 3
+        "ERROR": 1
       },
-      "coverage_pct": 55.6
+      "coverage_pct": 77.8
     },
     "layers": [
       {
         "layer": "M_nasa_firms",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "<urlopen error [Errno 101] Network is unreachable>",
-        "latency_ms": 30839.0
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "bbox": "107.119,-7.418,108.119,-6.418",
+        "hotspots": 0,
+        "latency_ms": 392.4
       },
       {
         "layer": "N_copernicus_stac",
@@ -59,18 +63,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 152.5
+        "latency_ms": 123.5
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 112.5,
-        "pm10": 114.3,
-        "us_aqi": 174,
-        "time": "2027-01-01T22:00",
-        "latency_ms": 729.9
+        "pm2_5": 82.7,
+        "pm10": 83.1,
+        "us_aqi": 176,
+        "time": "2027-01-01T23:00",
+        "latency_ms": 704.9
       },
       {
         "layer": "P_nvd_cve",
@@ -90,7 +94,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 2437.0
+        "latency_ms": 1874.7
       },
       {
         "layer": "Q_jdih_regulation",
@@ -111,12 +115,11 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125535,
-            "content_sha256_16": "0aa689fdc8b8a6eb",
+            "bytes_read": 125544,
+            "content_sha256_16": "a9385839bac8f400",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
-              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -152,14 +155,24 @@
             ]
           }
         ],
-        "latency_ms": 2416.6
+        "latency_ms": 2549.8
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "The read operation timed out",
-        "latency_ms": 103049.3
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "asns": [
+          {
+            "asn": "AS7713",
+            "v4_prefixes": 3504,
+            "v6_prefixes": 437,
+            "v4_ris_peers_seeing": 316,
+            "v4_total_ris_peers": 316,
+            "last_seen_time": "2027-01-01T16:00:00"
+          }
+        ],
+        "latency_ms": 102678.3
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +193,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1077.9
+        "latency_ms": 1195.1
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +207,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 72.5
+        "latency_ms": 109.3
       },
       {
         "layer": "U_id_news_rss",
@@ -228,19 +241,19 @@
             "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdWZqUXRfRVFEQmxzUVZZMmRUTnRsRDVwbDdteGhJa1hFQjB0ZGtPVWNRUnhCajI5ZHptanJlcklTZ29yR1JGdy02RGpxd013TGdJYVg3NDE3YlY0Ul8zbk9YX2FpQUtjWHhjRzhNNlE4aGFRZWdnS1pmN2FLaGo5d1MtVWZWaENJcm9PMmllTFJ0engyRFZzaG9B?oc=5"
           },
           {
-            "title": "Pemerintah Siapkan Peta Jalan Pemerataan Pusat Data AI hingga Indonesia Timur - Kementerian Komunikasi dan Digital",
+            "title": "Menkomdigi: Diplomasi Presiden Prabowo di Miami Buka Penguatan Industri Keamanan Siber - Kementerian Komunikasi dan Digital",
             "source": "Kementerian Komunikasi dan Digital",
-            "pub_date": "Tue, 20 Oct 2026 07:00:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
+            "pub_date": "Sat, 19 Dec 2026 03:25:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSThfUHBmZVJQd21fajU2UzMtclRWN1FrY3hrUWlMLVl6YzdzSVZYbnhVc3B4bFF4Z3AwSFp5VjZxWDdfdExPMk9WaTdmdktNTG1ZNWJzaW9OeTZRUXp5OEROSzNVNHhDUV85dXdQOVJ4Mlkxb3hmdURzNWl3WGJoT0laV09KYW00cFFSNVlTQ2IxZVVJVkx5VmNva3ZQUkxJQl9CV3ZKRGhiam9JTlQ4ZTdxT19KNUl5TmpjVlNkX2hlQjhPLXZNNEVYVkN5NWZPcmVKVmln?oc=5"
           },
           {
-            "title": "Waspada Agen AI & Modus Menyamar Jadi Staf TI: 7 Tips Jaga Keamanan Siber Jelang 2027 - The Econopost",
-            "source": "The Econopost",
-            "pub_date": "Sat, 26 Dec 2026 13:29:36 GMT",
-            "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMXN0Xzhra3lJU2QxcDJSOFpiU3JudUVWUTMzQ3NBTVZmT0pxUVdTdWVKU3lSOTI1TVpaRGp5eV9Yb2JmYVNrcmtoQTBybTJjZDNMMkdQdWtiOG5MdU1uY3dDaEJ6UlJmVGQyM2JoY1FyWmMyY2xHaExaU1dUdF9KWmR2ODl5VURyUENzM0FDeGI1TXRwOTBrMGNBZWFvZlFzMW1DQ3ZSOTdMb2RZc1hYa2Zn?oc=5"
+            "title": "Tingkatkan Keamanan Siber, Diskominfo Pessel Tindak Lanjuti Imbauan Komdigi. - Pemerintah Kabupaten Pesisir Selatan",
+            "source": "Pemerintah Kabupaten Pesisir Selatan",
+            "pub_date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQanloZ0ZFd3lGRXYxSVRRNWNJeGdXU280bURJVzFIeDdfNEgteWgydlRCYVhnZVFscVZ4QmVFQVNYYzF1Q3hmRzJUaHJaX1FfMmxEbFJnYl9VUEtFSnpjS1JKSlNRRm84ZTUtbzkzNkFEcWJuME1Hc25WZ0pKNG5hcy1idVNoSFBZSnBjanpEWDhiZzk5RmI3OVQ5TWYwVUhncGYzTlJDMzJncG13WEVNcHppWQ?oc=5"
           }
         ],
-        "latency_ms": 488.7
+        "latency_ms": 508.8
       }
     ]
   }

@@ -1,16 +1,16 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T22:36Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T23:37Z
 
-- **Coverage:** **17/28 (60.7%)**
-- **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.68)**
-- **Health Breakdown:** `OK=17 | DEGRADED=8 | NO_KEY=0 | FALLBACK=0 | ERROR=3`
+- **Coverage:** **18/28 (64.3%)**
+- **Master Score:** **95/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.63)**
+- **Health Breakdown:** `OK=18 | DEGRADED=9 | NO_KEY=0 | FALLBACK=0 | ERROR=1`
 
 ## umbra-blindspot (3 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
 - **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): E_osv_dev, F_openalex, G_threatfox, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): B_wayback_cdx, M_nasa_firms, R_bgp_ripestat.
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `56` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.68`**
+- Samples: `57` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.63`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -23,7 +23,7 @@
 | Layer | Group | Health | Catatan |
 | :--- | :--- | :--- | :--- |
 | `GH_collector` | cyber | **OK** | - |
-| `A_crt_sh` | cyber | **OK** | - |
+| `A_crt_sh` | cyber | **DEGRADED** | tidak aktif di output |
 | `B_wayback_cdx` | cyber | **DEGRADED** | HTTP/timeout di siklus ini |
 | `C_cisa_kev` | cyber | **OK** | - |
 | `D_arxiv_precedence` | cyber | **OK** | - |
@@ -35,12 +35,12 @@
 | `J_open_meteo` | geoint | **DEGRADED** | HTTP/timeout di siklus ini |
 | `K_osm_overpass` | geoint | **DEGRADED** | tidak aktif di output |
 | `L_opensky` | geoint | **DEGRADED** | tidak aktif di output |
-| `M_nasa_firms` | expansion | **ERROR** | <urlopen error [Errno 101] Network is unreachable> |
+| `M_nasa_firms` | expansion | **OK** | - |
 | `N_copernicus_stac` | expansion | **OK** | - |
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **OK** | - |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
