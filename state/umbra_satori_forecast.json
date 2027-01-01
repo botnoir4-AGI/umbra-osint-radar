@@ -1,33 +1,33 @@
 {
   "schema": "umbra.satori.forecast.v2.0",
-  "generated_at": "2027-01-01T10:56:53.262314+00:00",
-  "samples": 49,
+  "generated_at": "2027-01-01T11:39:03.002045+00:00",
+  "samples": 50,
   "sample_maturity": "CALIBRATED",
-  "effective_window_days": 12.25,
+  "effective_window_days": 12.5,
   "calibration_warning": null,
   "current": {
-    "ts": "2027-01-01T10:56:53.262314+00:00",
+    "ts": "2027-01-01T11:39:03.002045+00:00",
     "master_score": 100,
-    "coverage_pct": 64.3,
+    "coverage_pct": 67.9,
     "error_count": 2,
     "total_layers": 28,
     "kp_index": 2.67,
     "eonet_open": 8
   },
   "stats": {
-    "avg_master_score": 93.8,
-    "ewma_master_score": 99.83,
-    "rolling_std": 2.5,
+    "avg_master_score": 93.9,
+    "ewma_master_score": 99.89,
+    "rolling_std": 2.394,
     "delta_last_cycle": 0.0,
-    "ols_slope_per_cycle": 0.332
+    "ols_slope_per_cycle": 0.437
   },
   "model": "logistic_calibrated_ewma_v2",
   "escalation_prob_24h": 0.67,
   "confidence_interval_95": {
     "p_low": 0.523,
-    "p_mid": 0.674,
-    "p_high": 0.825,
-    "half_width": 0.151
+    "p_mid": 0.672,
+    "p_high": 0.821,
+    "half_width": 0.149
   },
   "qls_branches": {
     "optimistic": {
@@ -44,12 +44,12 @@
     }
   },
   "seasonality": {
-    "hour_utc": 10.93,
-    "hour_wib": 17.93,
+    "hour_utc": 11.65,
+    "hour_wib": 18.65,
     "day_of_week": 4,
     "is_weekend": false,
-    "diurnal_sin": -1.0,
-    "diurnal_cos": -0.017,
+    "diurnal_sin": -0.986,
+    "diurnal_cos": 0.169,
     "weekly_sin": -0.434,
     "weekly_cos": -0.901
   },
@@ -57,17 +57,17 @@
     "kp_to_errors": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 40,
-          "pearson_r": -0.069,
+          "pairs": 41,
+          "pearson_r": -0.068,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 39,
+          "pairs": 40,
           "pearson_r": 0.022,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 37,
+          "pairs": 38,
           "pearson_r": 0.07,
           "status": "READY"
         }
@@ -78,55 +78,55 @@
     "kp_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 40,
-          "pearson_r": -0.316,
+          "pairs": 41,
+          "pearson_r": -0.325,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 39,
-          "pearson_r": -0.311,
+          "pairs": 40,
+          "pearson_r": -0.32,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 37,
-          "pearson_r": -0.241,
+          "pairs": 38,
+          "pearson_r": -0.251,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 6,
-      "strongest_r": -0.316
+      "strongest_r": -0.325
     },
     "eonet_to_master_score": {
       "lags": {
         "lag_1_c (6h)": {
-          "pairs": 48,
-          "pearson_r": -0.035,
+          "pairs": 49,
+          "pearson_r": -0.031,
           "status": "READY"
         },
         "lag_2_c (12h)": {
-          "pairs": 47,
-          "pearson_r": -0.108,
+          "pairs": 48,
+          "pearson_r": -0.104,
           "status": "READY"
         },
         "lag_4_c (24h)": {
-          "pairs": 45,
-          "pearson_r": -0.105,
+          "pairs": 46,
+          "pearson_r": -0.1,
           "status": "READY"
         }
       },
       "strongest_lag_hours": 12,
-      "strongest_r": -0.108
+      "strongest_r": -0.104
     }
   },
   "backtest": {
     "status": "BACKTEST_ACTIVE",
-    "evaluated_pairs": 45,
+    "evaluated_pairs": 46,
     "min_required_pairs": 8,
-    "brier_score": 0.2937,
-    "mean_predicted": 0.702,
-    "observed_rate": 0.556,
-    "calibration_bias": 0.1464,
-    "bias_correction_applied": -0.264
+    "brier_score": 0.299,
+    "mean_predicted": 0.703,
+    "observed_rate": 0.543,
+    "calibration_bias": 0.1591,
+    "bias_correction_applied": -0.286
   },
   "regime": "WATCH"
 }

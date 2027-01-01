@@ -1,34 +1,33 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-01T10:54:53.457556+00:00",
+  "generated_at": "2027-01-01T11:38:56.956644+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 88,
+    "expansion_score": 80,
     "active_layers": [
       "M_nasa_firms",
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
-      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 7,
+    "layer_count": 6,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 7,
+        "OK": 6,
         "DEGRADED": 1,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 2
       },
-      "coverage_pct": 77.8
+      "coverage_pct": 66.7
     },
     "layers": [
       {
@@ -38,7 +37,7 @@
         "confidence": "C1",
         "bbox": "107.119,-7.418,108.119,-6.418",
         "hotspots": 0,
-        "latency_ms": 461.4
+        "latency_ms": 346.6
       },
       {
         "layer": "N_copernicus_stac",
@@ -63,18 +62,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 117.9
+        "latency_ms": 276.4
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 68.7,
-        "pm10": 68.9,
-        "us_aqi": 117,
-        "time": "2027-01-01T10:00",
-        "latency_ms": 717.8
+        "pm2_5": 87.8,
+        "pm10": 88.2,
+        "us_aqi": 119,
+        "time": "2027-01-01T11:00",
+        "latency_ms": 604.2
       },
       {
         "layer": "P_nvd_cve",
@@ -94,7 +93,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 1008.6
+        "latency_ms": 19465.7
       },
       {
         "layer": "Q_jdih_regulation",
@@ -115,8 +114,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125725,
-            "content_sha256_16": "4e6a79e064394367",
+            "bytes_read": 125905,
+            "content_sha256_16": "8e9439ac60619872",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -155,24 +154,14 @@
             ]
           }
         ],
-        "latency_ms": 2483.1
+        "latency_ms": 4262.9
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "asns": [
-          {
-            "asn": "AS7713",
-            "v4_prefixes": 3504,
-            "v6_prefixes": 437,
-            "v4_ris_peers_seeing": 316,
-            "v4_total_ris_peers": 316,
-            "last_seen_time": "2027-01-01T08:00:00"
-          }
-        ],
-        "latency_ms": 614.4
+        "status": "error",
+        "health": "ERROR",
+        "reason": "The read operation timed out",
+        "latency_ms": 102930.1
       },
       {
         "layer": "S_lpse_tender",
@@ -193,7 +182,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1064.6
+        "latency_ms": 1185.9
       },
       {
         "layer": "T_fx_macro",
@@ -207,7 +196,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 94.7
+        "latency_ms": 187.6
       },
       {
         "layer": "U_id_news_rss",
@@ -247,13 +236,13 @@
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
           },
           {
-            "title": "Jalur Cepat Lapor ke BSSN Jika Bank Hingga Badan Publik Kena Serang Siber Saat Libur - The Econopost",
-            "source": "The Econopost",
-            "pub_date": "Fri, 25 Dec 2026 12:05:26 GMT",
-            "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjU1V2k2YmVieFN3T2szN0lTSGRSdUtCazl2UkNwTE9OVEFJZHVVbGpmckFVbHEwaXd3dEpyNDFjYW90dl92Sy05Tk9OS2lIWElRN3VjQ0ktQVpCVTBCc0RBZHhTa21ReTkwelJaWWVtdm1HYm1RSTNUcERXLXFNQXIyNDljXzZhb2lzd1VuaUVJQzlubHNQcEY5QlNQMDBJenJtVnRaa01lX1k5Vy1BSUdGNkc?oc=5"
+            "title": "Tingkatkan Keamanan Siber, Diskominfo Pessel Tindak Lanjuti Imbauan Komdigi. - Pemerintah Kabupaten Pesisir Selatan",
+            "source": "Pemerintah Kabupaten Pesisir Selatan",
+            "pub_date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQanloZ0ZFd3lGRXYxSVRRNWNJeGdXU280bURJVzFIeDdfNEgteWgydlRCYVhnZVFscVZ4QmVFQVNYYzF1Q3hmRzJUaHJaX1FfMmxEbFJnYl9VUEtFSnpjS1JKSlNRRm84ZTUtbzkzNkFEcWJuME1Hc25WZ0pKNG5hcy1idVNoSFBZSnBjanpEWDhiZzk5RmI3OVQ5TWYwVUhncGYzTlJDMzJncG13WEVNcHppWQ?oc=5"
           }
         ],
-        "latency_ms": 463.7
+        "latency_ms": 426.7
       }
     ]
   }

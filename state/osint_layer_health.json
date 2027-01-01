@@ -1,12 +1,12 @@
 {
   "schema": "umbra.osint.health_alert.v1.1",
-  "generated_at": "2027-01-01T10:56:49.493131+00:00",
+  "generated_at": "2027-01-01T11:38:59.187652+00:00",
   "total_endpoints": 28,
-  "usable_endpoints": 18,
-  "coverage_pct": 64.3,
+  "usable_endpoints": 19,
+  "coverage_pct": 67.9,
   "counts": {
-    "OK": 18,
-    "DEGRADED": 8,
+    "OK": 19,
+    "DEGRADED": 7,
     "NO_KEY": 0,
     "FALLBACK": 0,
     "ERROR": 2
@@ -21,8 +21,8 @@
     {
       "layer": "A_crt_sh",
       "group": "cyber",
-      "health": "DEGRADED",
-      "reason": "tidak aktif di output"
+      "health": "OK",
+      "reason": ""
     },
     {
       "layer": "B_wayback_cdx",
@@ -95,105 +95,105 @@
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 461.4
+      "latency_ms": 346.6
     },
     {
       "layer": "N_copernicus_stac",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 117.9
+      "latency_ms": 276.4
     },
     {
       "layer": "O_air_quality",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 717.8
+      "latency_ms": 604.2
     },
     {
       "layer": "P_nvd_cve",
       "group": "expansion",
       "health": "OK",
       "reason": "tanpa NVD_API_KEY (rate-limited)",
-      "latency_ms": 1008.6
+      "latency_ms": 19465.7
     },
     {
       "layer": "Q_jdih_regulation",
       "group": "expansion",
       "health": "DEGRADED",
       "reason": "",
-      "latency_ms": 2483.1
+      "latency_ms": 4262.9
     },
     {
       "layer": "R_bgp_ripestat",
       "group": "expansion",
-      "health": "OK",
-      "reason": "",
-      "latency_ms": 614.4
+      "health": "ERROR",
+      "reason": "The read operation timed out",
+      "latency_ms": 102930.1
     },
     {
       "layer": "S_lpse_tender",
       "group": "expansion",
       "health": "ERROR",
       "reason": "",
-      "latency_ms": 1064.6
+      "latency_ms": 1185.9
     },
     {
       "layer": "T_fx_macro",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 94.7
+      "latency_ms": 187.6
     },
     {
       "layer": "U_id_news_rss",
       "group": "expansion",
       "health": "OK",
       "reason": "",
-      "latency_ms": 463.7
+      "latency_ms": 426.7
     },
     {
       "layer": "V_shodan_internetdb",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 44.3
+      "latency_ms": 45.1
     },
     {
       "layer": "W_greynoise_community",
       "group": "instrument",
       "health": "OK",
       "reason": "IP not observed as noise (HTTP 404 normal)",
-      "latency_ms": 173.5
+      "latency_ms": 357.0
     },
     {
       "layer": "X_ripe_atlas",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 884.5
+      "latency_ms": 541.1
     },
     {
       "layer": "Y_celestrak_tle",
       "group": "instrument",
-      "health": "ERROR",
-      "reason": "<urlopen error timed out>",
-      "latency_ms": 113729.4
+      "health": "OK",
+      "reason": "",
+      "latency_ms": 128.3
     },
     {
       "layer": "Z_noaa_swpc",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 92.0
+      "latency_ms": 124.3
     },
     {
       "layer": "AA_nasa_eonet",
       "group": "instrument",
       "health": "OK",
       "reason": "",
-      "latency_ms": 983.9
+      "latency_ms": 889.9
     }
   ]
 }

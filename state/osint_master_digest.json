@@ -1,9 +1,9 @@
 {
   "schema": "umbra.osint.orchestrator.v1.0",
   "mode": "live",
-  "node": "ip-10-0-134-198",
-  "generated_at": "2027-01-01T10:54:46.351189+00:00",
-  "status": "PARTIAL",
+  "node": "runnervmtxfie",
+  "generated_at": "2027-01-01T11:36:47.132374+00:00",
+  "status": "SUCCESS",
   "collector_summary": {
     "collected": 5,
     "changed": 5
@@ -12,17 +12,19 @@
     "master_score": 100,
     "severity": "CRITICAL",
     "components": {
-      "precursor_score": 94,
+      "precursor_score": 100,
       "geoint_score": 40,
       "collector_delta_bonus": 15,
       "cross_domain_bonus": 12,
-      "adiguna_relevance_boost": 15
+      "adiguna_relevance_boost": 20
     },
     "matched_profile_terms": [
       "headscale",
-      "post-quantum"
+      "post-quantum",
+      "tailscale"
     ],
     "cyber_layers": [
+      "A_ct_logs",
       "B_wayback_drift",
       "C_cisa_kev",
       "D_arxiv_precedence"
@@ -41,22 +43,17 @@
       "falsification_check": "Re-poll identical targets on next scheduled cycle; downgrade if delta clears or remains single-layer.",
       "focus_terms": [
         "headscale",
-        "post-quantum"
+        "post-quantum",
+        "tailscale"
       ],
       "confidence": "C2"
     },
-    "orchestrator_sha256": "08c144751537bf5d32fe4a567c72404b334222272fb2969266fc4bb5598b170f"
+    "orchestrator_sha256": "46ab003730640a7d79020959c2d06b68bb935e6d9115bcd59e11a389e0a49604"
   },
   "vault_chain": {
     "valid": true,
     "rows_checked": 6,
-    "chain_tip": "05906705d584040bb46978ea27b20fe714226116ea79c880936848f92c47ddeb"
+    "chain_tip": "390491f8a2c617dbc5fa7300b3f62f1d37a9735c03dc45e60dd3d74b6b50f850"
   },
-  "errors": [
-    {
-      "stage": "A_ct_logs",
-      "target": "tailscale.com",
-      "error": "HTTP Error 502: Bad Gateway"
-    }
-  ]
+  "errors": []
 }

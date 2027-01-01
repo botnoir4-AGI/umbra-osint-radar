@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T10:56:52.740803+00:00",
+  "generated_at": "2027-01-01T11:39:02.514783+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,7 +195,7 @@
         }
       }
     ],
-    "usgs_raw_count": 7,
+    "usgs_raw_count": 6,
     "usgs_features": [
       {
         "title": "M4.6 257 km WNW of Houma, Tonga",
@@ -266,18 +266,6 @@
             19.781,
             37.7929,
             10
-          ]
-        }
-      },
-      {
-        "title": "M5.1 248 km ESE of Biak, Indonesia",
-        "mag": 5.1,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            138.0829,
-            -2.1748,
-            25.572
           ]
         }
       }
