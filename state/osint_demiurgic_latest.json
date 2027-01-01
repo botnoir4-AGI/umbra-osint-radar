@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T00:39:16.483245+00:00",
+  "generated_at": "2027-01-01T01:39:45.822996+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -48,153 +48,8 @@
     "status": "OK",
     "reliefweb_count": 0,
     "reliefweb_reports": [],
-    "eonet_raw_count": 12,
-    "eonet_events": [
-      {
-        "id": "EONET_27375",
-        "title": "Prescribed Fire Rx Newton 0510, Newton, Texas",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -93.79166667,
-            31.12416667
-          ]
-        }
-      },
-      {
-        "id": "EONET_27297",
-        "title": "Prescribed Fire TPR Texas Point RX, Jefferson, Texas",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -93.939825,
-            29.692123
-          ]
-        }
-      },
-      {
-        "id": "EONET_27298",
-        "title": "Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -95.566083,
-            28.91415
-          ]
-        }
-      },
-      {
-        "id": "EONET_27299",
-        "title": "Prescribed Fire BRR Brood Pond RX, Matagorda, Texas",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -95.822778,
-            28.761167
-          ]
-        }
-      },
-      {
-        "id": "EONET_27300",
-        "title": "Prescribed Fire BRR Middle Bayou RX, Brazoria, Texas",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -95.271117,
-            29.098483
-          ]
-        }
-      },
-      {
-        "id": "EONET_27421",
-        "title": "Prescribed Fire RX - Spruce 2, Saguache, Colorado",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -106.524031,
-            38.001956
-          ]
-        }
-      },
-      {
-        "id": "EONET_27422",
-        "title": "Prescribed Fire RX - Spruce Stewardship Sub 1, Saguache, Colorado",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -106.37187,
-            38.032249
-          ]
-        }
-      },
-      {
-        "id": "EONET_27140",
-        "title": "Wildfire Marsh 2, Yuma, Arizona",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -114.455283,
-            32.871133
-          ]
-        }
-      },
-      {
-        "id": "EONET_27141",
-        "title": "Prescribed Fire NP RX - KINGS LAKE TS, Pend Oreille, Washington",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -117.206955,
-            48.41652
-          ]
-        }
-      },
-      {
-        "id": "EONET_27005",
-        "title": "Prescribed Fire SL RX - CEDAR SMACKOUT, Pend Oreille, Washington",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -117.531232,
-            48.808126
-          ]
-        }
-      },
-      {
-        "id": "EONET_27142",
-        "title": "Prescribed Fire RX - Race Piles, Rio Grande, Colorado",
-        "category": "Wildfires",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -106.603477,
-            37.509806
-          ]
-        }
-      },
-      {
-        "id": "EONET_27010",
-        "title": "Karangtang Volcano, Indonesia",
-        "category": "Volcanoes",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            125.407,
-            2.781
-          ]
-        }
-      }
-    ],
+    "eonet_raw_count": 0,
+    "eonet_events": [],
     "usgs_raw_count": 7,
     "usgs_features": [
       {
@@ -342,7 +197,8 @@
       }
     ],
     "errors": [
-      "reliefweb:HTTP_410"
+      "reliefweb:HTTP_410",
+      "eonet:URLError: <urlopen error [Errno 101] Network is unreachable>"
     ]
   },
   "maritime_chokepoints": {

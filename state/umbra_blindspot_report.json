@@ -1,12 +1,12 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2027-01-01T00:39:16.991183+00:00",
+  "generated_at": "2027-01-01T01:39:46.482467+00:00",
   "coverage_pct": 57.1,
-  "master_score": 95,
+  "master_score": 100,
   "finding_count": 4,
   "semantic_check": {
     "primary_vs_media_cosine": 0.0,
-    "primary_risk_hits": 4,
+    "primary_risk_hits": 3,
     "media_risk_hits": 1,
     "media_reassure_hits": 0,
     "contradictions": [
@@ -14,9 +14,10 @@
     ]
   },
   "delta_summary": {
-    "chronic_count": 8,
-    "transient_count": 2,
+    "chronic_count": 9,
+    "transient_count": 1,
     "chronic_layers": [
+      "B_wayback_cdx",
       "E_osv_dev",
       "F_openalex",
       "J_open_meteo",
@@ -40,17 +41,17 @@
     {
       "type": "chronic_endpoint_outage",
       "severity": "HIGH",
-      "detail": "Gangguan kronis (>=3 siklus berturut-turut): E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender."
+      "detail": "Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender."
     },
     {
       "type": "transient_degradation",
       "severity": "LOW",
-      "detail": "Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx."
+      "detail": "Gangguan sesaat (1-2 siklus): AA_nasa_eonet."
     },
     {
       "type": "high_risk_with_blind_sensors",
       "severity": "CRITICAL",
-      "detail": "Master score 95/100 saat sensor G_threatfox, M_nasa_firms tanpa API key."
+      "detail": "Master score 100/100 saat sensor G_threatfox, M_nasa_firms tanpa API key."
     }
   ],
   "private_fusion_boundary": "local_nuc_only"

@@ -1,30 +1,30 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T00:37Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T01:37Z
 
 - **Coverage:** **16/28 (57.1%)**
-- **Master Score:** **95/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.67)**
-- **Health Breakdown:** `OK=16 | DEGRADED=8 | NO_KEY=2 | FALLBACK=0 | ERROR=2`
+- **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.67)**
+- **Health Breakdown:** `OK=16 | DEGRADED=7 | NO_KEY=2 | FALLBACK=0 | ERROR=3`
 
 ## umbra-blindspot (4 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
-- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh, B_wayback_cdx.
-- **[CRITICAL] high_risk_with_blind_sensors:** Master score 95/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
+- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender.
+- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): AA_nasa_eonet.
+- **[CRITICAL] high_risk_with_blind_sensors:** Master score 100/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `40` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.67`**
+- Samples: `41` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.67`**
 
-## umbra-maps (25 titik terlacak)
+## umbra-maps (16 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
-- `Prescribed Fire Rx Newton 0510, Newton, Texas` → nearest `Surabaya_Node` (`16188.5 km`, **GLOBAL**)
-- `Prescribed Fire TPR Texas Point RX, Jefferson, Texas` → nearest `Surabaya_Node` (`16273.9 km`, **GLOBAL**)
-- `Prescribed Fire TXBRR-HFR-FY26-RX-Austin Bayou, Brazoria, Texas` → nearest `Surabaya_Node` (`16194.3 km`, **GLOBAL**)
-- `Prescribed Fire BRR Brood Pond RX, Matagorda, Texas` → nearest `Surabaya_Node` (`16182.7 km`, **GLOBAL**)
+- `M4.8 92 km SSE of Lakatoro, Vanuatu` → nearest `Surabaya_Node` (`6068.5 km`, **GLOBAL**)
+- `M4.7 73 km SW of Lixoúri, Greece` → nearest `Prabumulih_ATCS` (`9755.6 km`, **GLOBAL**)
+- `M5.1 248 km ESE of Biak, Indonesia` → nearest `Surabaya_Node` (`2862.4 km`, **GLOBAL**)
+- `M4.7 23 km ESE of Flor de Cacao, Mexico` → nearest `Surabaya_Node` (`17329.2 km`, **GLOBAL**)
 
 ## Status Kesehatan 28 Endpoint
 | Layer | Group | Health | Catatan |
 | :--- | :--- | :--- | :--- |
 | `GH_collector` | cyber | **OK** | - |
-| `A_crt_sh` | cyber | **DEGRADED** | tidak aktif di output |
+| `A_crt_sh` | cyber | **OK** | - |
 | `B_wayback_cdx` | cyber | **DEGRADED** | HTTP/timeout di siklus ini |
 | `C_cisa_kev` | cyber | **OK** | - |
 | `D_arxiv_precedence` | cyber | **OK** | - |
@@ -33,7 +33,7 @@
 | `G_threatfox` | cyber | **NO_KEY** | ABUSECH_AUTH_KEY belum diisi |
 | `H_bmkg_seismic` | geoint | **OK** | - |
 | `I_usgs_seismic` | geoint | **OK** | - |
-| `J_open_meteo` | geoint | **DEGRADED** | HTTP/timeout di siklus ini |
+| `J_open_meteo` | geoint | **DEGRADED** | tidak aktif di output |
 | `K_osm_overpass` | geoint | **DEGRADED** | tidak aktif di output |
 | `L_opensky` | geoint | **DEGRADED** | tidak aktif di output |
 | `M_nasa_firms` | expansion | **NO_KEY** | NASA_FIRMS_MAP_KEY belum diisi di environment / GitHub Secrets. |
@@ -41,7 +41,7 @@
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **ERROR** | HTTP Error 502: Bad Gateway |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
@@ -50,4 +50,4 @@
 | `X_ripe_atlas` | instrument | **OK** | - |
 | `Y_celestrak_tle` | instrument | **OK** | - |
 | `Z_noaa_swpc` | instrument | **OK** | - |
-| `AA_nasa_eonet` | instrument | **OK** | - |
+| `AA_nasa_eonet` | instrument | **ERROR** | <urlopen error [Errno 101] Network is unreachable> |
