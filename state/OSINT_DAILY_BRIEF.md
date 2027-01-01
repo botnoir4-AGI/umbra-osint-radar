@@ -1,4 +1,4 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T07:36Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T08:37Z
 
 - **Coverage:** **17/28 (60.7%)**
 - **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.69)**
@@ -11,7 +11,7 @@
 - **[CRITICAL] high_risk_with_blind_sensors:** Master score 100/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `45` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.69`**
+- Samples: `46` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.69`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)

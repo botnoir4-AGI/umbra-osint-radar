@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T07:38:40.426935+00:00",
+  "generated_at": "2027-01-01T08:39:08.454803+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,20 @@
         }
       }
     ],
-    "usgs_raw_count": 5,
+    "usgs_raw_count": 6,
     "usgs_features": [
+      {
+        "title": "M4.6 257 km WNW of Houma, Tonga",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -177.6007,
+            -20.3165,
+            483.218
+          ]
+        }
+      },
       {
         "title": "M5 southeast of the Loyalty Islands",
         "mag": 5,

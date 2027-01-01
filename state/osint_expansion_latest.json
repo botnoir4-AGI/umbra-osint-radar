@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-01T07:38:36.063717+00:00",
+  "generated_at": "2027-01-01T08:39:03.405992+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -60,18 +60,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 236.1
+        "latency_ms": 155.8
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 43.4,
-        "pm10": 43.8,
+        "pm2_5": 54.8,
+        "pm10": 55.2,
         "us_aqi": 120,
-        "time": "2027-01-01T07:00",
-        "latency_ms": 636.7
+        "time": "2027-01-01T08:00",
+        "latency_ms": 716.5
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +91,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 213.0
+        "latency_ms": 217.6
       },
       {
         "layer": "Q_jdih_regulation",
@@ -113,7 +113,7 @@
             "mode": "html_get",
             "http_status": 200,
             "bytes_read": 125860,
-            "content_sha256_16": "4266e2dbba260d28",
+            "content_sha256_16": "19ab8b3b74a50358",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +152,14 @@
             ]
           }
         ],
-        "latency_ms": 4085.0
+        "latency_ms": 2423.4
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 102996.0
+        "latency_ms": 103027.0
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +180,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1244.6
+        "latency_ms": 1034.9
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +194,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 200.2
+        "latency_ms": 108.0
       },
       {
         "layer": "U_id_news_rss",
@@ -234,13 +234,13 @@
             "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNNWQxZEZPRDVJMGxlOUVyUm12QnZXRVpaczRpTW5VRHJjOTlPT0prano3Q20tVXh2SElGYWJ5czV3SUFRMm16UnJvYkNjb0lyQVJSOGdsRFM5OGd0VFJ3STZ3MkNkWFNiRWZRTFRxbE1qZWEzUTdXRGgteXh3LTBXZG0yRWx5LTY0QnhMSGNhNlRsN3czcXNNZnpFa0FFWkJFRmNOOXlCSWNKR1oyT203OVdJWXp3RTJpdUMteDlqUWh3d015SjBDXw?oc=5"
           },
           {
-            "title": "Tingkatkan Keamanan Siber, Diskominfo Pessel Tindak Lanjuti Imbauan Komdigi. - Pemerintah Kabupaten Pesisir Selatan",
-            "source": "Pemerintah Kabupaten Pesisir Selatan",
-            "pub_date": "Fri, 23 Oct 2026 07:00:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQanloZ0ZFd3lGRXYxSVRRNWNJeGdXU280bURJVzFIeDdfNEgteWgydlRCYVhnZVFscVZ4QmVFQVNYYzF1Q3hmRzJUaHJaX1FfMmxEbFJnYl9VUEtFSnpjS1JKSlNRRm84ZTUtbzkzNkFEcWJuME1Hc25WZ0pKNG5hcy1idVNoSFBZSnBjanpEWDhiZzk5RmI3OVQ5TWYwVUhncGYzTlJDMzJncG13WEVNcHppWQ?oc=5"
+            "title": "Jalur Cepat Lapor ke BSSN Jika Bank Hingga Badan Publik Kena Serang Siber Saat Libur - The Econopost",
+            "source": "The Econopost",
+            "pub_date": "Fri, 25 Dec 2026 12:05:26 GMT",
+            "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjU1V2k2YmVieFN3T2szN0lTSGRSdUtCazl2UkNwTE9OVEFJZHVVbGpmckFVbHEwaXd3dEpyNDFjYW90dl92Sy05Tk9OS2lIWElRN3VjQ0ktQVpCVTBCc0RBZHhTa21ReTkwelJaWWVtdm1HYm1RSTNUcERXLXFNQXIyNDljXzZhb2lzd1VuaUVJQzlubHNQcEY5QlNQMDBJenJtVnRaa01lX1k5Vy1BSUdGNkc?oc=5"
           }
         ],
-        "latency_ms": 434.9
+        "latency_ms": 438.1
       }
     ]
   }
