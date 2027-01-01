@@ -1,33 +1,34 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-01T10:38:34.935084+00:00",
+  "generated_at": "2027-01-01T10:54:53.457556+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 80,
+    "expansion_score": 88,
     "active_layers": [
       "M_nasa_firms",
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
+      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 6,
+    "layer_count": 7,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 6,
+        "OK": 7,
         "DEGRADED": 1,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 2
+        "ERROR": 1
       },
-      "coverage_pct": 66.7
+      "coverage_pct": 77.8
     },
     "layers": [
       {
@@ -37,7 +38,7 @@
         "confidence": "C1",
         "bbox": "107.119,-7.418,108.119,-6.418",
         "hotspots": 0,
-        "latency_ms": 378.0
+        "latency_ms": 461.4
       },
       {
         "layer": "N_copernicus_stac",
@@ -62,7 +63,7 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 216.6
+        "latency_ms": 117.9
       },
       {
         "layer": "O_air_quality",
@@ -73,7 +74,7 @@
         "pm10": 68.9,
         "us_aqi": 117,
         "time": "2027-01-01T10:00",
-        "latency_ms": 614.3
+        "latency_ms": 717.8
       },
       {
         "layer": "P_nvd_cve",
@@ -93,7 +94,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 178.7
+        "latency_ms": 1008.6
       },
       {
         "layer": "Q_jdih_regulation",
@@ -115,7 +116,7 @@
             "mode": "html_get",
             "http_status": 200,
             "bytes_read": 125725,
-            "content_sha256_16": "2662280258023ee1",
+            "content_sha256_16": "4e6a79e064394367",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -154,14 +155,24 @@
             ]
           }
         ],
-        "latency_ms": 3993.8
+        "latency_ms": 2483.1
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "The read operation timed out",
-        "latency_ms": 102860.3
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "asns": [
+          {
+            "asn": "AS7713",
+            "v4_prefixes": 3504,
+            "v6_prefixes": 437,
+            "v4_ris_peers_seeing": 316,
+            "v4_total_ris_peers": 316,
+            "last_seen_time": "2027-01-01T08:00:00"
+          }
+        ],
+        "latency_ms": 614.4
       },
       {
         "layer": "S_lpse_tender",
@@ -182,7 +193,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1223.2
+        "latency_ms": 1064.6
       },
       {
         "layer": "T_fx_macro",
@@ -196,7 +207,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 212.2
+        "latency_ms": 94.7
       },
       {
         "layer": "U_id_news_rss",
@@ -242,7 +253,7 @@
             "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjU1V2k2YmVieFN3T2szN0lTSGRSdUtCazl2UkNwTE9OVEFJZHVVbGpmckFVbHEwaXd3dEpyNDFjYW90dl92Sy05Tk9OS2lIWElRN3VjQ0ktQVpCVTBCc0RBZHhTa21ReTkwelJaWWVtdm1HYm1RSTNUcERXLXFNQXIyNDljXzZhb2lzd1VuaUVJQzlubHNQcEY5QlNQMDBJenJtVnRaa01lX1k5Vy1BSUdGNkc?oc=5"
           }
         ],
-        "latency_ms": 442.7
+        "latency_ms": 463.7
       }
     ]
   }
