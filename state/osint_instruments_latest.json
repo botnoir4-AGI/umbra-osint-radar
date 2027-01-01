@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2027-01-01T13:38:37.905719+00:00",
+  "generated_at": "2027-01-01T16:39:37.976108+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -54,7 +54,7 @@
           "wireless.mohawkcollege.ca",
           "one.one.one.one"
         ],
-        "latency_ms": 48.5
+        "latency_ms": 42.1
       },
       {
         "layer": "W_greynoise_community",
@@ -66,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 249.0
+        "latency_ms": 184.5
       },
       {
         "layer": "X_ripe_atlas",
@@ -102,7 +102,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 635.6
+        "latency_ms": 652.8
       },
       {
         "layer": "Y_celestrak_tle",
@@ -114,7 +114,7 @@
           {
             "name": "ISS (ZARYA)",
             "norad_id": 25544,
-            "epoch": "2027-01-01T03:35:39.230304",
+            "epoch": "2027-01-01T09:46:59.937888",
             "inclination": 51.6329
           },
           {
@@ -126,34 +126,34 @@
           {
             "name": "CSS (TIANHE)",
             "norad_id": 48274,
-            "epoch": "2026-12-31T22:36:38.615904",
-            "inclination": 41.4679
+            "epoch": "2027-01-01T10:54:21.504384",
+            "inclination": 41.4677
           },
           {
             "name": "ISS (NAUKA)",
             "norad_id": 49044,
-            "epoch": "2027-01-01T03:35:39.230304",
+            "epoch": "2027-01-01T09:46:59.937888",
             "inclination": 51.6329
           },
           {
             "name": "CSS (WENTIAN)",
             "norad_id": 53239,
-            "epoch": "2026-12-31T22:36:38.615904",
-            "inclination": 41.4679
+            "epoch": "2027-01-01T10:54:21.505248",
+            "inclination": 41.4677
           }
         ],
-        "latency_ms": 140.0
+        "latency_ms": 101.3
       },
       {
         "layer": "Z_noaa_swpc",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": "2027-01-01T09:00:00",
+        "time_tag": "2027-01-01T12:00:00",
         "kp_index": 2.0,
         "storm_level": "QUIET",
         "station_count": 6,
-        "latency_ms": 162.3
+        "latency_ms": 135.1
       },
       {
         "layer": "AA_nasa_eonet",
@@ -199,7 +199,7 @@
             "date": "2026-12-15T10:30:00Z"
           }
         ],
-        "latency_ms": 2323.9
+        "latency_ms": 1287.7
       }
     ]
   }
