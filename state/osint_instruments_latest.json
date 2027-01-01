@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2027-01-01T03:37:52.285034+00:00",
+  "generated_at": "2027-01-01T04:39:04.546152+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -55,7 +55,7 @@
           "one.one.one.one",
           "scadboxoffice.com"
         ],
-        "latency_ms": 79.9
+        "latency_ms": 141.2
       },
       {
         "layer": "W_greynoise_community",
@@ -67,7 +67,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 180.1
+        "latency_ms": 185.1
       },
       {
         "layer": "X_ripe_atlas",
@@ -75,7 +75,7 @@
         "health": "OK",
         "confidence": "C1",
         "country_code": "ID",
-        "connected_probe_count": 126,
+        "connected_probe_count": 125,
         "sample_probes": [
           {
             "id": 6521,
@@ -103,7 +103,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 557.7
+        "latency_ms": 393.3
       },
       {
         "layer": "Y_celestrak_tle",
@@ -143,7 +143,7 @@
             "inclination": 41.4685
           }
         ],
-        "latency_ms": 206.1
+        "latency_ms": 314.4
       },
       {
         "layer": "Z_noaa_swpc",
@@ -154,7 +154,7 @@
         "kp_index": 2.67,
         "storm_level": "QUIET",
         "station_count": 6,
-        "latency_ms": 3219.3
+        "latency_ms": 179.1
       },
       {
         "layer": "AA_nasa_eonet",
@@ -200,7 +200,7 @@
             "date": "2026-12-15T10:30:00Z"
           }
         ],
-        "latency_ms": 387.3
+        "latency_ms": 207.7
       }
     ]
   }
