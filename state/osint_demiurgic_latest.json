@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-01T16:39:41.561967+00:00",
+  "generated_at": "2027-01-01T20:38:17.918906+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,44 @@
         }
       }
     ],
-    "usgs_raw_count": 5,
+    "usgs_raw_count": 8,
     "usgs_features": [
+      {
+        "title": "M4.5 9 km N of Coihueco, Chile",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -71.8433,
+            -36.5458,
+            82.156
+          ]
+        }
+      },
+      {
+        "title": "M4.5 92 km SE of Vilyuchinsk, Russia",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            159.2178,
+            52.2598,
+            74.549
+          ]
+        }
+      },
+      {
+        "title": "M4.5 south of the Fiji Islands",
+        "mag": 4.5,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            179.9625,
+            -23.5374,
+            543.112
+          ]
+        }
+      },
       {
         "title": "M4.6 257 km WNW of Houma, Tonga",
         "mag": 4.6,
