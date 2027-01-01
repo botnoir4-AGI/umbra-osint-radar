@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2027-01-01T08:39:06.235507+00:00",
+  "generated_at": "2027-01-01T10:19:30.559448+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -50,12 +50,11 @@
           "pqc"
         ],
         "hostnames": [
-          "bounce.scadboxoffice.com",
-          "guestwifi.subaru.com",
-          "one.one.one.one",
-          "scadboxoffice.com"
+          "guest.nikonprecision.com",
+          "wireless.mohawkcollege.ca",
+          "one.one.one.one"
         ],
-        "latency_ms": 44.7
+        "latency_ms": 183.2
       },
       {
         "layer": "W_greynoise_community",
@@ -67,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 210.5
+        "latency_ms": 338.4
       },
       {
         "layer": "X_ripe_atlas",
@@ -75,7 +74,7 @@
         "health": "OK",
         "confidence": "C1",
         "country_code": "ID",
-        "connected_probe_count": 125,
+        "connected_probe_count": 126,
         "sample_probes": [
           {
             "id": 6521,
@@ -103,7 +102,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 736.1
+        "latency_ms": 604.3
       },
       {
         "layer": "Y_celestrak_tle",
@@ -143,18 +142,18 @@
             "inclination": 41.4685
           }
         ],
-        "latency_ms": 1270.2
+        "latency_ms": 125.6
       },
       {
         "layer": "Z_noaa_swpc",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": "2027-01-01T03:00:00",
+        "time_tag": "2027-01-01T06:00:00",
         "kp_index": 2.67,
         "storm_level": "QUIET",
         "station_count": 6,
-        "latency_ms": 47.1
+        "latency_ms": 103.8
       },
       {
         "layer": "AA_nasa_eonet",
@@ -200,7 +199,7 @@
             "date": "2026-12-15T10:30:00Z"
           }
         ],
-        "latency_ms": 457.7
+        "latency_ms": 5548.8
       }
     ]
   }

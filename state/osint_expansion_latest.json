@@ -1,41 +1,44 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-01T08:39:03.405992+00:00",
+  "generated_at": "2027-01-01T10:19:23.569453+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 72,
+    "expansion_score": 88,
     "active_layers": [
+      "M_nasa_firms",
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
+      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 5,
+    "layer_count": 7,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 5,
+        "OK": 7,
         "DEGRADED": 1,
-        "NO_KEY": 1,
+        "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 2
+        "ERROR": 1
       },
-      "coverage_pct": 55.6
+      "coverage_pct": 77.8
     },
     "layers": [
       {
         "layer": "M_nasa_firms",
-        "status": "skipped_missing_key",
-        "health": "NO_KEY",
-        "reason": "NASA_FIRMS_MAP_KEY belum diisi di environment / GitHub Secrets.",
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "bbox": "107.119,-7.418,108.119,-6.418",
         "hotspots": 0,
-        "latency_ms": 0.0
+        "latency_ms": 431.5
       },
       {
         "layer": "N_copernicus_stac",
@@ -60,18 +63,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 155.8
+        "latency_ms": 215.0
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 54.8,
-        "pm10": 55.2,
-        "us_aqi": 120,
-        "time": "2027-01-01T08:00",
-        "latency_ms": 716.5
+        "pm2_5": 68.7,
+        "pm10": 68.9,
+        "us_aqi": 117,
+        "time": "2027-01-01T10:00",
+        "latency_ms": 665.8
       },
       {
         "layer": "P_nvd_cve",
@@ -91,7 +94,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 217.6
+        "latency_ms": 1689.0
       },
       {
         "layer": "Q_jdih_regulation",
@@ -112,8 +115,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125860,
-            "content_sha256_16": "19ab8b3b74a50358",
+            "bytes_read": 125725,
+            "content_sha256_16": "8bbbe1279d4da79e",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -152,14 +155,24 @@
             ]
           }
         ],
-        "latency_ms": 2423.4
+        "latency_ms": 4041.4
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "error",
-        "health": "ERROR",
-        "reason": "The read operation timed out",
-        "latency_ms": 103027.0
+        "status": "ok",
+        "health": "OK",
+        "confidence": "C1",
+        "asns": [
+          {
+            "asn": "AS7713",
+            "v4_prefixes": 3504,
+            "v6_prefixes": 437,
+            "v4_ris_peers_seeing": 316,
+            "v4_total_ris_peers": 316,
+            "last_seen_time": "2027-01-01T08:00:00"
+          }
+        ],
+        "latency_ms": 78590.9
       },
       {
         "layer": "S_lpse_tender",
@@ -180,7 +193,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1034.9
+        "latency_ms": 1156.3
       },
       {
         "layer": "T_fx_macro",
@@ -194,7 +207,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 108.0
+        "latency_ms": 162.5
       },
       {
         "layer": "U_id_news_rss",
@@ -240,7 +253,7 @@
             "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbjU1V2k2YmVieFN3T2szN0lTSGRSdUtCazl2UkNwTE9OVEFJZHVVbGpmckFVbHEwaXd3dEpyNDFjYW90dl92Sy05Tk9OS2lIWElRN3VjQ0ktQVpCVTBCc0RBZHhTa21ReTkwelJaWWVtdm1HYm1RSTNUcERXLXFNQXIyNDljXzZhb2lzd1VuaUVJQzlubHNQcEY5QlNQMDBJenJtVnRaa01lX1k5Vy1BSUdGNkc?oc=5"
           }
         ],
-        "latency_ms": 438.1
+        "latency_ms": 360.3
       }
     ]
   }

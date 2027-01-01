@@ -1,17 +1,16 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T08:37Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-01T10:17Z
 
-- **Coverage:** **17/28 (60.7%)**
-- **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.69)**
-- **Health Breakdown:** `OK=17 | DEGRADED=7 | NO_KEY=2 | FALLBACK=0 | ERROR=2`
+- **Coverage:** **19/28 (67.9%)**
+- **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.68)**
+- **Health Breakdown:** `OK=19 | DEGRADED=7 | NO_KEY=1 | FALLBACK=0 | ERROR=1`
 
-## umbra-blindspot (4 temuan)
+## umbra-blindspot (3 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
-- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): B_wayback_cdx.
-- **[CRITICAL] high_risk_with_blind_sensors:** Master score 100/100 saat sensor G_threatfox, M_nasa_firms tanpa API key.
+- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender.
+- **[CRITICAL] high_risk_with_blind_sensors:** Master score 100/100 saat sensor G_threatfox tanpa API key.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `46` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.69`**
+- Samples: `47` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.68`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -36,12 +35,12 @@
 | `J_open_meteo` | geoint | **DEGRADED** | tidak aktif di output |
 | `K_osm_overpass` | geoint | **DEGRADED** | tidak aktif di output |
 | `L_opensky` | geoint | **DEGRADED** | tidak aktif di output |
-| `M_nasa_firms` | expansion | **NO_KEY** | NASA_FIRMS_MAP_KEY belum diisi di environment / GitHub Secrets. |
+| `M_nasa_firms` | expansion | **OK** | - |
 | `N_copernicus_stac` | expansion | **OK** | - |
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **OK** | - |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
