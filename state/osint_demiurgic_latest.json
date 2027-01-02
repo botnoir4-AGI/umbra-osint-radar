@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-02T03:11:43.065493+00:00",
+  "generated_at": "2027-01-02T07:39:48.079843+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -15,10 +15,6 @@
         }
       },
       "gdp_growth_yoy": {
-        "IDN": {
-          "year": "2025",
-          "value": 5.11
-        },
         "USA": {
           "year": "2025",
           "value": 2.16
@@ -42,7 +38,9 @@
     },
     "inflation_spread_id_minus_us": -1.04,
     "macro_posture_30_90d": "EASING_WINDOW",
-    "errors": []
+    "errors": [
+      "wb_IDN_NY.GDP.MKTP.KD.ZG:TimeoutError: The read operation timed out"
+    ]
   },
   "humanitarian_hydromet": {
     "status": "OK",
@@ -198,6 +196,30 @@
     "usgs_raw_count": 12,
     "usgs_features": [
       {
+        "title": "M4.6 203 km S of Burica, Panama",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -82.7056,
+            6.1973,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M5.1 Southwest Indian Ridge",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            58.4697,
+            -31.2736,
+            10
+          ]
+        }
+      },
+      {
         "title": "M4.9 19 km NNE of Nanxi, China",
         "mag": 4.9,
         "geometry": {
@@ -314,30 +336,6 @@
             125.3039,
             -5.5896,
             9.654
-          ]
-        }
-      },
-      {
-        "title": "M5 southeast of the Loyalty Islands",
-        "mag": 5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            172.7618,
-            -22.9587,
-            10
-          ]
-        }
-      },
-      {
-        "title": "M5.1 Macquarie Island region",
-        "mag": 5.1,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            157.412,
-            -57.3748,
-            10
           ]
         }
       }
