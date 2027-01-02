@@ -1,54 +1,54 @@
 {
   "schema": "umbra.quant.v1.0",
-  "generated_at": "2027-01-01T23:39:14.492394+00:00",
-  "samples": 52,
-  "window_days": 13.0,
+  "generated_at": "2027-01-02T00:38:55.295297+00:00",
+  "samples": 53,
+  "window_days": 13.25,
   "maturity": "WARMING_30D",
   "fx_alert": "FX_STABLE",
   "crypto_regime": "EXTREME_FEAR",
   "macro_posture_30_90d": "EASING_WINDOW",
   "current": {
-    "ts": "2027-01-01T23:39:14.492394+00:00",
+    "ts": "2027-01-02T00:38:55.295297+00:00",
     "usd_idr": 18522.0,
     "usd_idr_7d_pct": 0.5,
-    "btc_usd": 47180,
-    "btc_24h_pct": -4.09,
-    "fng": 19,
+    "btc_usd": 46678,
+    "btc_24h_pct": -5.43,
+    "fng": 12,
     "macro_posture": "EASING_WINDOW",
     "chokepoint_alerts": 2
   },
   "rolling_stats": {
     "usd_idr_ewma": 18521.99,
-    "usd_idr_std": 9.26,
-    "btc_usd_ewma": 48134.84,
-    "btc_usd_std": 999.68
+    "usd_idr_std": 8.77,
+    "btc_usd_ewma": 47697.79,
+    "btc_usd_std": 1091.78
   },
   "crypto": {
     "status": "OK",
     "coins": {
       "BTC": {
-        "usd": 47180,
-        "idr": 874073235,
-        "chg_24h_pct": -4.09
+        "usd": 46678,
+        "idr": 864784181,
+        "chg_24h_pct": -5.43
       },
       "ETH": {
-        "usd": 1542.79,
-        "idr": 28582513,
-        "chg_24h_pct": -3.25
+        "usd": 1530.93,
+        "idr": 28362800,
+        "chg_24h_pct": -4.22
       },
       "SOL": {
-        "usd": 58.41,
-        "idr": 1082046,
-        "chg_24h_pct": -2.02
+        "usd": 57.42,
+        "idr": 1063873,
+        "chg_24h_pct": -4.12
       },
       "USDT": {
-        "usd": 0.999325,
-        "idr": 18514.0,
-        "chg_24h_pct": 0.03
+        "usd": 0.999133,
+        "idr": 18510.44,
+        "chg_24h_pct": 0.01
       }
     },
     "fear_and_greed": {
-      "value": 19,
+      "value": 12,
       "classification": "Extreme Fear"
     },
     "errors": []
@@ -58,7 +58,7 @@
     {
       "domain": "CRYPTO",
       "severity": "WATCH",
-      "detail": "Regime=EXTREME_FEAR (BTC 24h=-4.09%, F&G=19)."
+      "detail": "Regime=EXTREME_FEAR (BTC 24h=-5.43%, F&G=12)."
     },
     {
       "domain": "LOGISTICS",
