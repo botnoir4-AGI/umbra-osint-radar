@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-02T07:39:48.079843+00:00",
+  "generated_at": "2027-01-02T12:01:16.693114+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -15,6 +15,10 @@
         }
       },
       "gdp_growth_yoy": {
+        "IDN": {
+          "year": "2025",
+          "value": 5.11
+        },
         "USA": {
           "year": "2025",
           "value": 2.16
@@ -38,9 +42,7 @@
     },
     "inflation_spread_id_minus_us": -1.04,
     "macro_posture_30_90d": "EASING_WINDOW",
-    "errors": [
-      "wb_IDN_NY.GDP.MKTP.KD.ZG:TimeoutError: The read operation timed out"
-    ]
+    "errors": []
   },
   "humanitarian_hydromet": {
     "status": "OK",
@@ -193,8 +195,44 @@
         }
       }
     ],
-    "usgs_raw_count": 12,
+    "usgs_raw_count": 13,
     "usgs_features": [
+      {
+        "title": "M4.9 13 km W of Pataypampa, Peru",
+        "mag": 4.9,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -72.7933,
+            -14.1954,
+            94.134
+          ]
+        }
+      },
+      {
+        "title": "M4.6 Southwest Indian Ridge",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            58.4873,
+            -31.1721,
+            10
+          ]
+        }
+      },
+      {
+        "title": "M4.6 Southwest Indian Ridge",
+        "mag": 4.6,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            58.4647,
+            -31.1345,
+            10
+          ]
+        }
+      },
       {
         "title": "M4.6 203 km S of Burica, Panama",
         "mag": 4.6,
@@ -312,30 +350,6 @@
             179.9625,
             -23.5374,
             543.112
-          ]
-        }
-      },
-      {
-        "title": "M4.6 257 km WNW of Houma, Tonga",
-        "mag": 4.6,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            -177.6007,
-            -20.3165,
-            483.218
-          ]
-        }
-      },
-      {
-        "title": "M4.5 297 km ESE of Katobu, Indonesia",
-        "mag": 4.5,
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            125.3039,
-            -5.5896,
-            9.654
           ]
         }
       }
