@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.instruments.v1.0",
   "mode": "live",
-  "generated_at": "2027-01-02T14:37:11.644155+00:00",
+  "generated_at": "2027-01-02T16:38:51.105497+00:00",
   "status": "SUCCESS",
   "target_ip": "1.1.1.1",
   "country_code": "ID",
@@ -54,7 +54,7 @@
           "wireless.mohawkcollege.ca",
           "one.one.one.one"
         ],
-        "latency_ms": 69.4
+        "latency_ms": 76.4
       },
       {
         "layer": "W_greynoise_community",
@@ -66,7 +66,7 @@
         "riot": null,
         "classification": "not_observed",
         "reason": "IP not observed as noise (HTTP 404 normal)",
-        "latency_ms": 188.7
+        "latency_ms": 264.4
       },
       {
         "layer": "X_ripe_atlas",
@@ -74,7 +74,7 @@
         "health": "OK",
         "confidence": "C1",
         "country_code": "ID",
-        "connected_probe_count": 124,
+        "connected_probe_count": 123,
         "sample_probes": [
           {
             "id": 6521,
@@ -102,7 +102,7 @@
             "is_anchor": true
           }
         ],
-        "latency_ms": 552.6
+        "latency_ms": 640.6
       },
       {
         "layer": "Y_celestrak_tle",
@@ -114,7 +114,7 @@
           {
             "name": "ISS (ZARYA)",
             "norad_id": 25544,
-            "epoch": "2027-01-02T04:21:01.725408",
+            "epoch": "2027-01-02T10:32:22.233408",
             "inclination": 51.633
           },
           {
@@ -142,18 +142,18 @@
             "inclination": 41.4677
           }
         ],
-        "latency_ms": 224.7
+        "latency_ms": 185.4
       },
       {
         "layer": "Z_noaa_swpc",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "time_tag": "2027-01-02T09:00:00",
+        "time_tag": "2027-01-02T12:00:00",
         "kp_index": 1.67,
         "storm_level": "QUIET",
         "station_count": 6,
-        "latency_ms": 92.5
+        "latency_ms": 169.5
       },
       {
         "layer": "AA_nasa_eonet",
@@ -199,7 +199,7 @@
             "date": "2026-12-15T10:30:00Z"
           }
         ],
-        "latency_ms": 374.5
+        "latency_ms": 6339.3
       }
     ]
   }

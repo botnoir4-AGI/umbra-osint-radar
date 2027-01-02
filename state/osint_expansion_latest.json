@@ -1,34 +1,33 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-02T14:37:10.057973+00:00",
+  "generated_at": "2027-01-02T16:38:43.358371+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
     "lon": 107.6191
   },
   "fusion": {
-    "expansion_score": 88,
+    "expansion_score": 80,
     "active_layers": [
       "M_nasa_firms",
       "N_copernicus_stac",
       "O_air_quality",
       "P_nvd_cve",
-      "R_bgp_ripestat",
       "T_fx_macro",
       "U_id_news_rss"
     ],
-    "layer_count": 7,
+    "layer_count": 6,
     "health_summary": {
       "total_layers": 9,
       "counts": {
-        "OK": 7,
+        "OK": 6,
         "DEGRADED": 1,
         "NO_KEY": 0,
         "FALLBACK": 0,
-        "ERROR": 1
+        "ERROR": 2
       },
-      "coverage_pct": 77.8
+      "coverage_pct": 66.7
     },
     "layers": [
       {
@@ -38,7 +37,7 @@
         "confidence": "C1",
         "bbox": "107.119,-7.418,108.119,-6.418",
         "hotspots": 0,
-        "latency_ms": 349.7
+        "latency_ms": 391.6
       },
       {
         "layer": "N_copernicus_stac",
@@ -63,18 +62,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 355.8
+        "latency_ms": 274.8
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 107.6,
-        "pm10": 107.8,
-        "us_aqi": 173,
-        "time": "2027-01-02T14:00",
-        "latency_ms": 567.9
+        "pm2_5": 139.7,
+        "pm10": 140.6,
+        "us_aqi": 171,
+        "time": "2027-01-02T16:00",
+        "latency_ms": 604.0
       },
       {
         "layer": "P_nvd_cve",
@@ -94,7 +93,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 2840.0
+        "latency_ms": 7288.8
       },
       {
         "layer": "Q_jdih_regulation",
@@ -115,8 +114,8 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125446,
-            "content_sha256_16": "9f8b1a0348493c0d",
+            "bytes_read": 125607,
+            "content_sha256_16": "f6ff8a930959a1ef",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
@@ -155,24 +154,14 @@
             ]
           }
         ],
-        "latency_ms": 5384.7
+        "latency_ms": 4062.2
       },
       {
         "layer": "R_bgp_ripestat",
-        "status": "ok",
-        "health": "OK",
-        "confidence": "C1",
-        "asns": [
-          {
-            "asn": "AS7713",
-            "v4_prefixes": 3504,
-            "v6_prefixes": 437,
-            "v4_ris_peers_seeing": 316,
-            "v4_total_ris_peers": 316,
-            "last_seen_time": "2027-01-02T08:00:00"
-          }
-        ],
-        "latency_ms": 487.3
+        "status": "error",
+        "health": "ERROR",
+        "reason": "The read operation timed out",
+        "latency_ms": 102992.4
       },
       {
         "layer": "S_lpse_tender",
@@ -193,7 +182,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1153.7
+        "latency_ms": 1134.0
       },
       {
         "layer": "T_fx_macro",
@@ -207,7 +196,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 399.0
+        "latency_ms": 163.9
       },
       {
         "layer": "U_id_news_rss",
@@ -216,12 +205,6 @@
         "confidence": "C2",
         "headline_count": 6,
         "headlines": [
-          {
-            "title": "Indonesia Bidik Pusat Data AI, Kapasitas Tembus 2,1 GW - InvestorTrust",
-            "source": "InvestorTrust",
-            "pub_date": "Thu, 31 Dec 2026 06:20:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdWZqUXRfRVFEQmxzUVZZMmRUTnRsRDVwbDdteGhJa1hFQjB0ZGtPVWNRUnhCajI5ZHptanJlcklTZ29yR1JGdy02RGpxd013TGdJYVg3NDE3YlY0Ul8zbk9YX2FpQUtjWHhjRzhNNlE4aGFRZWdnS1pmN2FLaGo5d1MtVWZWaENJcm9PMmllTFJ0engyRFZzaG9B?oc=5"
-          },
           {
             "title": "Ancaman Siber 2027 Dikuasai Penipuan AI, Ransomware, dan Kebocoran Data - Inilah.com",
             "source": "Inilah.com",
@@ -235,25 +218,31 @@
             "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcG1Kekt2VVRYOXVYT0NFMUZqZFhYWXpjVzNZR2IzWGpGa3prVWRieFdXcFVsNFdqTW8ydE9vQi14a0tTRWE0N3RlN2M2YUZTendZeE4yN2NvZ21HYlB1ZS0zMnJPZkdMamtiZ0hIZjRVeXRhTGFlcmliZG5aMmN4WG5oN0hyU2tVbTZZZmZBU3pZZW1Gd0t0RF85RE1Sc2xObkM0MnI2SENiTHVOcDNMbXBJRWdBZEpHTzZZ?oc=5"
           },
           {
-            "title": "Menkomdigi: Diplomasi Presiden Prabowo di Miami Buka Penguatan Industri Keamanan Siber - Kementerian Komunikasi dan Digital",
-            "source": "Kementerian Komunikasi dan Digital",
-            "pub_date": "Sat, 19 Dec 2026 03:25:00 GMT",
-            "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSThfUHBmZVJQd21fajU2UzMtclRWN1FrY3hrUWlMLVl6YzdzSVZYbnhVc3B4bFF4Z3AwSFp5VjZxWDdfdExPMk9WaTdmdktNTG1ZNWJzaW9OeTZRUXp5OEROSzNVNHhDUV85dXdQOVJ4Mlkxb3hmdURzNWl3WGJoT0laV09KYW00cFFSNVlTQ2IxZVVJVkx5VmNva3ZQUkxJQl9CV3ZKRGhiam9JTlQ4ZTdxT19KNUl5TmpjVlNkX2hlQjhPLXZNNEVYVkN5NWZPcmVKVmln?oc=5"
-          },
-          {
             "title": "Airlangga: RI Punya 182 Pusat Data, Kapasitas Tembus 800 MW - CNBC Indonesia",
             "source": "CNBC Indonesia",
             "pub_date": "Wed, 30 Dec 2026 11:40:00 GMT",
             "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQV3NpVnFvTy1WNEw4bUJvenBDUnd5YlN3bktmV2FTVFgzcE9iUDhnam1vLTl2UkZmZmt6Rk1qcFdqQXNqb2pSMklVc1BKWVJSMTE5RzFMT2tkWUtpbzBxOWlod2NfelJXVHBMVTFZR3QyazRGcGU4SDZxNGdfSU0xV1JZblBORUNvSEJHMlVhNzBtSDZYckZmSG1aNlQ3XzYtX21DSVZfcXpxeWFzdElGOXhadkxaS3ox?oc=5"
           },
           {
-            "title": "Indonesia Pacu Pusat Data untuk Perkuat Infrastruktur AI - cwibc.co.id",
-            "source": "cwibc.co.id",
-            "pub_date": "Sat, 05 Dec 2026 09:14:18 GMT",
-            "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMVUVrT1htS0JlQXhfWU81dnEtZzQ5Ti1wU2R1dUdxZXBwdU9hRTU4OVc2bnpZMkdOX0M5LUx2WVl4cTh5cnhCTkk5V2NyZ0dpbkoyM0RzNkQ1SDFO?oc=5"
+            "title": "Menkomdigi: Diplomasi Presiden Prabowo di Miami Buka Penguatan Industri Keamanan Siber - Kementerian Komunikasi dan Digital",
+            "source": "Kementerian Komunikasi dan Digital",
+            "pub_date": "Sat, 19 Dec 2026 03:25:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPSThfUHBmZVJQd21fajU2UzMtclRWN1FrY3hrUWlMLVl6YzdzSVZYbnhVc3B4bFF4Z3AwSFp5VjZxWDdfdExPMk9WaTdmdktNTG1ZNWJzaW9OeTZRUXp5OEROSzNVNHhDUV85dXdQOVJ4Mlkxb3hmdURzNWl3WGJoT0laV09KYW00cFFSNVlTQ2IxZVVJVkx5VmNva3ZQUkxJQl9CV3ZKRGhiam9JTlQ4ZTdxT19KNUl5TmpjVlNkX2hlQjhPLXZNNEVYVkN5NWZPcmVKVmln?oc=5"
+          },
+          {
+            "title": "Indonesia Bidik Pusat Data AI, Kapasitas Tembus 2,1 GW - InvestorTrust",
+            "source": "InvestorTrust",
+            "pub_date": "Thu, 31 Dec 2026 06:20:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdWZqUXRfRVFEQmxzUVZZMmRUTnRsRDVwbDdteGhJa1hFQjB0ZGtPVWNRUnhCajI5ZHptanJlcklTZ29yR1JGdy02RGpxd013TGdJYVg3NDE3YlY0Ul8zbk9YX2FpQUtjWHhjRzhNNlE4aGFRZWdnS1pmN2FLaGo5d1MtVWZWaENJcm9PMmllTFJ0engyRFZzaG9B?oc=5"
+          },
+          {
+            "title": "Tingkatkan Keamanan Siber, Diskominfo Pessel Tindak Lanjuti Imbauan Komdigi. - Pemerintah Kabupaten Pesisir Selatan",
+            "source": "Pemerintah Kabupaten Pesisir Selatan",
+            "pub_date": "Fri, 23 Oct 2026 07:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQanloZ0ZFd3lGRXYxSVRRNWNJeGdXU280bURJVzFIeDdfNEgteWgydlRCYVhnZVFscVZ4QmVFQVNYYzF1Q3hmRzJUaHJaX1FfMmxEbFJnYl9VUEtFSnpjS1JKSlNRRm84ZTUtbzkzNkFEcWJuME1Hc25WZ0pKNG5hcy1idVNoSFBZSnBjanpEWDhiZzk5RmI3OVQ5TWYwVUhncGYzTlJDMzJncG13WEVNcHppWQ?oc=5"
           }
         ],
-        "latency_ms": 527.8
+        "latency_ms": 485.4
       }
     ]
   }

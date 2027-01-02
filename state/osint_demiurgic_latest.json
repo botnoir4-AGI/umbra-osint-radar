@@ -1,6 +1,6 @@
 {
   "schema": "umbra.demiurgic.v1.0",
-  "generated_at": "2027-01-02T14:37:17.692175+00:00",
+  "generated_at": "2027-01-02T16:38:53.281055+00:00",
   "macro_divergence": {
     "status": "OK",
     "world_bank": {
@@ -195,8 +195,32 @@
         }
       }
     ],
-    "usgs_raw_count": 13,
+    "usgs_raw_count": 15,
     "usgs_features": [
+      {
+        "title": "M5.1 149 km SSW of Hihifo, Tonga",
+        "mag": 5.1,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -174.1651,
+            -17.259,
+            100.81
+          ]
+        }
+      },
+      {
+        "title": "M5.7 243 km S of Mata-Utu, Wallis and Futuna",
+        "mag": 5.7,
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -176.1397,
+            -15.482,
+            10
+          ]
+        }
+      },
       {
         "title": "M4.9 13 km W of Pataypampa, Peru",
         "mag": 4.9,
