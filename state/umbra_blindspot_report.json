@@ -1,9 +1,9 @@
 {
   "schema": "umbra.blindspot.v2.0",
-  "generated_at": "2027-01-02T12:01:17.043506+00:00",
-  "coverage_pct": 64.3,
-  "master_score": 100,
-  "finding_count": 2,
+  "generated_at": "2027-01-02T13:39:13.244816+00:00",
+  "coverage_pct": 60.7,
+  "master_score": 95,
+  "finding_count": 3,
   "semantic_check": {
     "primary_vs_media_cosine": 0.0,
     "primary_risk_hits": 4,
@@ -15,7 +15,7 @@
   },
   "delta_summary": {
     "chronic_count": 10,
-    "transient_count": 0,
+    "transient_count": 1,
     "chronic_layers": [
       "B_wayback_cdx",
       "E_osv_dev",
@@ -40,6 +40,11 @@
       "type": "chronic_endpoint_outage",
       "severity": "HIGH",
       "detail": "Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, G_threatfox, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender."
+    },
+    {
+      "type": "transient_degradation",
+      "severity": "LOW",
+      "detail": "Gangguan sesaat (1-2 siklus): A_crt_sh."
     }
   ],
   "private_fusion_boundary": "local_nuc_only"

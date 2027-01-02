@@ -1,50 +1,50 @@
 {
   "schema": "umbra.quant.v1.0",
-  "generated_at": "2027-01-02T12:01:16.971187+00:00",
-  "samples": 56,
-  "window_days": 14.0,
+  "generated_at": "2027-01-02T13:39:13.175437+00:00",
+  "samples": 57,
+  "window_days": 14.25,
   "maturity": "WARMING_30D",
   "fx_alert": "FX_STABLE",
   "crypto_regime": "EXTREME_FEAR",
   "macro_posture_30_90d": "EASING_WINDOW",
   "current": {
-    "ts": "2027-01-02T12:01:16.971187+00:00",
+    "ts": "2027-01-02T13:39:13.175437+00:00",
     "usd_idr": 18522.0,
     "usd_idr_7d_pct": 0.5,
-    "btc_usd": 47136,
-    "btc_24h_pct": -4.64,
+    "btc_usd": 47075,
+    "btc_24h_pct": -4.91,
     "fng": 12,
     "macro_posture": "EASING_WINDOW",
     "chokepoint_alerts": 2
   },
   "rolling_stats": {
     "usd_idr_ewma": 18522.0,
-    "usd_idr_std": 6.61,
-    "btc_usd_ewma": 47286.12,
-    "btc_usd_std": 1171.12
+    "usd_idr_std": 5.51,
+    "btc_usd_ewma": 47222.79,
+    "btc_usd_std": 1163.68
   },
   "crypto": {
     "status": "OK",
     "coins": {
       "BTC": {
-        "usd": 47136,
-        "idr": 873270946,
-        "chg_24h_pct": -4.64
+        "usd": 47075,
+        "idr": 872139447,
+        "chg_24h_pct": -4.91
       },
       "ETH": {
-        "usd": 1530.71,
-        "idr": 28358761,
-        "chg_24h_pct": -5.09
+        "usd": 1528.87,
+        "idr": 28324626,
+        "chg_24h_pct": -5.76
       },
       "SOL": {
-        "usd": 57.63,
-        "idr": 1067679,
-        "chg_24h_pct": -4.97
+        "usd": 57.53,
+        "idr": 1065856,
+        "chg_24h_pct": -5.63
       },
       "USDT": {
-        "usd": 0.999242,
-        "idr": 18512.46,
-        "chg_24h_pct": 0.01
+        "usd": 0.999271,
+        "idr": 18512.99,
+        "chg_24h_pct": 0.02
       }
     },
     "fear_and_greed": {
@@ -58,7 +58,7 @@
     {
       "domain": "CRYPTO",
       "severity": "WATCH",
-      "detail": "Regime=EXTREME_FEAR (BTC 24h=-4.64%, F&G=12)."
+      "detail": "Regime=EXTREME_FEAR (BTC 24h=-4.91%, F&G=12)."
     },
     {
       "domain": "LOGISTICS",
