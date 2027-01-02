@@ -1,7 +1,7 @@
 {
   "schema": "umbra.osint.expansion.v2.0",
   "mode": "live",
-  "generated_at": "2027-01-02T00:38:47.882864+00:00",
+  "generated_at": "2027-01-02T03:11:34.770350+00:00",
   "status": "SUCCESS",
   "coords": {
     "lat": -6.9175,
@@ -37,7 +37,7 @@
         "confidence": "C1",
         "bbox": "107.119,-7.418,108.119,-6.418",
         "hotspots": 0,
-        "latency_ms": 359.7
+        "latency_ms": 380.0
       },
       {
         "layer": "N_copernicus_stac",
@@ -62,18 +62,18 @@
             "cloud_cover": 44.06001
           }
         ],
-        "latency_ms": 147.6
+        "latency_ms": 288.7
       },
       {
         "layer": "O_air_quality",
         "status": "ok",
         "health": "OK",
         "confidence": "C1",
-        "pm2_5": 71.7,
-        "pm10": 71.9,
-        "us_aqi": 177,
-        "time": "2027-01-02T00:00",
-        "latency_ms": 605.7
+        "pm2_5": 36.2,
+        "pm10": 36.3,
+        "us_aqi": 178,
+        "time": "2027-01-02T03:00",
+        "latency_ms": 594.1
       },
       {
         "layer": "P_nvd_cve",
@@ -93,7 +93,7 @@
             "published": "2026-06-08T20:17:01.437"
           }
         ],
-        "latency_ms": 1144.4
+        "latency_ms": 181.1
       },
       {
         "layer": "Q_jdih_regulation",
@@ -114,11 +114,12 @@
             "url": "https://jdih.komdigi.go.id/",
             "mode": "html_get",
             "http_status": 200,
-            "bytes_read": 125404,
-            "content_sha256_16": "c385282c16cb065c",
+            "bytes_read": 125525,
+            "content_sha256_16": "660fcd657a5b3d98",
             "last_modified": null,
             "page_title": "JDIH Kemkomdigi - Beranda",
             "matched_keywords": [
+              "kecerdasan artifisial",
               "data pribadi",
               "telekomunikasi",
               "elektronik",
@@ -154,14 +155,14 @@
             ]
           }
         ],
-        "latency_ms": 4091.8
+        "latency_ms": 3202.6
       },
       {
         "layer": "R_bgp_ripestat",
         "status": "error",
         "health": "ERROR",
         "reason": "The read operation timed out",
-        "latency_ms": 102940.6
+        "latency_ms": 102989.1
       },
       {
         "layer": "S_lpse_tender",
@@ -182,7 +183,7 @@
             "error": "HTTP Error 403: Forbidden"
           }
         ],
-        "latency_ms": 1294.1
+        "latency_ms": 1235.0
       },
       {
         "layer": "T_fx_macro",
@@ -196,7 +197,7 @@
           "IDR": 18522,
           "SGD": 1.3032
         },
-        "latency_ms": 293.0
+        "latency_ms": 349.7
       },
       {
         "layer": "U_id_news_rss",
@@ -242,7 +243,7 @@
             "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQanloZ0ZFd3lGRXYxSVRRNWNJeGdXU280bURJVzFIeDdfNEgteWgydlRCYVhnZVFscVZ4QmVFQVNYYzF1Q3hmRzJUaHJaX1FfMmxEbFJnYl9VUEtFSnpjS1JKSlNRRm84ZTUtbzkzNkFEcWJuME1Hc25WZ0pKNG5hcy1idVNoSFBZSnBjanpEWDhiZzk5RmI3OVQ5TWYwVUhncGYzTlJDMzJncG13WEVNcHppWQ?oc=5"
           }
         ],
-        "latency_ms": 417.1
+        "latency_ms": 473.4
       }
     ]
   }
