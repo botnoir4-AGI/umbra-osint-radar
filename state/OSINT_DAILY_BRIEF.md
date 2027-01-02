@@ -1,16 +1,15 @@
-# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-02T13:37Z
+# UMBRA OSINT v3.0 Autonomous Fusion Brief — 2027-01-02T14:36Z
 
-- **Coverage:** **17/28 (60.7%)**
-- **Master Score:** **95/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.58)**
-- **Health Breakdown:** `OK=17 | DEGRADED=9 | NO_KEY=0 | FALLBACK=0 | ERROR=2`
+- **Coverage:** **19/28 (67.9%)**
+- **Master Score:** **100/100 (CRITICAL)** | **Satori Regime:** **WATCH (P24h=0.61)**
+- **Health Breakdown:** `OK=19 | DEGRADED=8 | NO_KEY=0 | FALLBACK=0 | ERROR=1`
 
-## umbra-blindspot (3 temuan)
+## umbra-blindspot (2 temuan)
 - **[HIGH] semantic_contradiction:** Keterkaitan semantik primer vs media lokal sangat rendah (cosine=0.0).
-- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, G_threatfox, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, R_bgp_ripestat, S_lpse_tender.
-- **[LOW] transient_degradation:** Gangguan sesaat (1-2 siklus): A_crt_sh.
+- **[HIGH] chronic_endpoint_outage:** Gangguan kronis (>=3 siklus berturut-turut): B_wayback_cdx, E_osv_dev, F_openalex, G_threatfox, J_open_meteo, K_osm_overpass, L_opensky, Q_jdih_regulation, S_lpse_tender.
 
 ## umbra-satori (Rolling Time-Series)
-- Samples: `62` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.58`**
+- Samples: `63` | Avg Score: `None` | Delta: `None` | P(eskalasi 24j): **`0.61`**
 
 ## umbra-maps (25 titik terlacak)
 - `Primary Target` → nearest `Bandung_HQ` (`0.0 km`, **NEAR**)
@@ -23,7 +22,7 @@
 | Layer | Group | Health | Catatan |
 | :--- | :--- | :--- | :--- |
 | `GH_collector` | cyber | **OK** | - |
-| `A_crt_sh` | cyber | **DEGRADED** | tidak aktif di output |
+| `A_crt_sh` | cyber | **OK** | - |
 | `B_wayback_cdx` | cyber | **DEGRADED** | HTTP/timeout di siklus ini |
 | `C_cisa_kev` | cyber | **OK** | - |
 | `D_arxiv_precedence` | cyber | **OK** | - |
@@ -40,7 +39,7 @@
 | `O_air_quality` | expansion | **OK** | - |
 | `P_nvd_cve` | expansion | **OK** | tanpa NVD_API_KEY (rate-limited) |
 | `Q_jdih_regulation` | expansion | **DEGRADED** | - |
-| `R_bgp_ripestat` | expansion | **ERROR** | The read operation timed out |
+| `R_bgp_ripestat` | expansion | **OK** | - |
 | `S_lpse_tender` | expansion | **ERROR** | - |
 | `T_fx_macro` | expansion | **OK** | - |
 | `U_id_news_rss` | expansion | **OK** | - |
